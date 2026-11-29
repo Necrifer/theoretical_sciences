@@ -1091,6 +1091,75 @@ public final class QHContentList {
         new BlockDef("cosmic_neutronium_block", "simple", 3, 8.0F, "diamond", ""),
         new BlockDef("dilithium_block", "simple", 3, 8.0F, "diamond", ""),
         new BlockDef("void_lattice_block", "simple", 3, 8.0F, "diamond", ""),
+        new BlockDef("aluminium_block", "simple", 0, 5.0F, "iron", ""),          // 1.4.2 storage block
+        new BlockDef("antigold_block", "simple", 3, 8.0F, "diamond", ""),          // 1.4.2 storage block
+        new BlockDef("antiiron_block", "simple", 3, 8.0F, "diamond", ""),          // 1.4.2 storage block
+        new BlockDef("bloomery_steel_block", "simple", 0, 5.0F, "iron", ""),          // 1.4.2 storage block
+        new BlockDef("flerovium_block", "simple", 3, 8.0F, "diamond", ""),          // 1.4.2 storage block
+        new BlockDef("hypernova_alloy_block", "simple", 9, 8.0F, "diamond", ""),          // 1.4.2 storage block
+        new BlockDef("lithium_block", "simple", 0, 5.0F, "iron", ""),          // 1.4.2 storage block
+        new BlockDef("lithium_6_block", "simple", 0, 5.0F, "iron", ""),          // 1.4.2 storage block
+        new BlockDef("metallic_hydrogen_block", "simple", 3, 8.0F, "diamond", ""),          // 1.4.2 storage block
+        new BlockDef("mirror_alloy_block", "simple", 3, 8.0F, "diamond", ""),          // 1.4.2 storage block
+        new BlockDef("stellar_iron_block", "simple", 0, 8.0F, "diamond", ""),          // 1.4.2 storage block
+        new BlockDef("unbihexium_block", "simple", 3, 8.0F, "diamond", ""),          // 1.4.2 storage block
+        new BlockDef("tidal_alloy_block", "simple", 0, 8.0F, "diamond", ""),          // 1.4.2 storage block
+        new BlockDef("apeiron_block", "simple", 6, 8.0F, "diamond", ""),          // 1.4.2 storage block
+        new BlockDef("crystalline_matrix_block", "simple", 4, 8.0F, "diamond", ""),          // 1.4.2 storage block
+        new BlockDef("diagonal_block", "simple", 3, 8.0F, "diamond", ""),          // 1.4.2 storage block
+        new BlockDef("negative_mass_block", "simple", 3, 8.0F, "diamond", ""),          // 1.4.2 storage block
+        new BlockDef("omnipotent_block", "simple", 10, 8.0F, "diamond", ""),          // 1.4.2 storage block
+        new BlockDef("pure_concept_block", "simple", 6, 8.0F, "diamond", ""),          // 1.4.2 storage block
+        new BlockDef("transcendent_metal_block", "simple", 7, 8.0F, "diamond", ""),          // 1.4.2 storage block
+        new BlockDef("corundum_block", "simple", 0, 5.0F, "iron", ""),          // 1.4.2 storage block
+        new BlockDef("garnet_block", "simple", 0, 5.0F, "iron", ""),          // 1.4.2 storage block
+        new BlockDef("peridot_block", "simple", 0, 5.0F, "iron", ""),          // 1.4.2 storage block
+        new BlockDef("moissanite_block", "simple", 0, 5.0F, "iron", ""),          // 1.4.2 storage block
+        new BlockDef("fluorspar_block", "simple", 0, 5.0F, "iron", ""),          // 1.4.2 storage block
+        new BlockDef("anticarbon_block", "simple", 3, 8.0F, "diamond", ""),          // 1.4.2 storage block
+        new BlockDef("raw_amber_block", "simple", 0, 5.0F, "iron", ""),          // 1.4.2 storage block
+        new BlockDef("antisilicon_block", "simple", 3, 8.0F, "diamond", ""),          // 1.4.2 storage block
+        new BlockDef("cardinal_block", "simple", 4, 8.0F, "diamond", ""),          // 1.4.2 storage block
+        new BlockDef("cosmic_ray_block", "simple", 3, 8.0F, "diamond", ""),          // 1.4.2 storage block
+        new BlockDef("dilaton_block", "simple", 4, 8.0F, "diamond", ""),          // 1.4.2 storage block
+        new BlockDef("einstein_ring_block", "simple", 4, 8.0F, "diamond", ""),          // 1.4.2 storage block
+        new BlockDef("euclidean_block", "simple", 3, 8.0F, "diamond", ""),          // 1.4.2 storage block
+        new BlockDef("frozen_photon_block", "simple", 12, 8.0F, "diamond", ""),          // 1.4.2 storage block
+        new BlockDef("hypersphere_block", "simple", 4, 8.0F, "diamond", ""),          // 1.4.2 storage block
+        new BlockDef("kaluza_klein_block", "simple", 4, 8.0F, "diamond", ""),          // 1.4.2 storage block
+        new BlockDef("moduli_block", "simple", 4, 8.0F, "diamond", ""),          // 1.4.2 storage block
+        new BlockDef("ordinal_block", "simple", 4, 8.0F, "diamond", ""),          // 1.4.2 storage block
+        new BlockDef("prime_block", "simple", 3, 8.0F, "diamond", ""),          // 1.4.2 storage block
+        new BlockDef("pulsar_timing_block", "simple", 6, 8.0F, "diamond", ""),          // 1.4.2 storage block
+        new BlockDef("retrocausal_block", "simple", 4, 8.0F, "diamond", ""),          // 1.4.2 storage block
+        new BlockDef("tautology_block", "simple", 3, 8.0F, "diamond", ""),          // 1.4.2 storage block
+        new BlockDef("transcendental_block", "simple", 5, 8.0F, "diamond", ""),          // 1.4.2 storage block
+        new BlockDef("virtual_graviton_block", "simple", 5, 8.0F, "diamond", ""),          // 1.4.2 storage block
+        new BlockDef("virtual_monopole_block", "simple", 5, 8.0F, "diamond", ""),          // 1.4.2 storage block
+        new BlockDef("virtual_photon_block", "simple", 11, 8.0F, "diamond", ""),          // 1.4.2 storage block
+        new BlockDef("virtual_quark_block", "simple", 5, 8.0F, "diamond", ""),          // 1.4.2 storage block
+        new BlockDef("raw_antigold_block", "simple", 0, 8.0F, "diamond", ""),          // 1.4.2 storage block
+        new BlockDef("raw_antiiron_block", "simple", 0, 8.0F, "diamond", ""),          // 1.4.2 storage block
+        new BlockDef("raw_pitchblende_block", "simple", 0, 5.0F, "iron", ""),          // 1.4.2 storage block
+        new BlockDef("rich_copper_block", "simple", 0, 5.0F, "iron", ""),          // 1.4.2 storage block
+        new BlockDef("rich_gold_block", "simple", 0, 5.0F, "iron", ""),          // 1.4.2 storage block
+        new BlockDef("rich_iron_block", "simple", 0, 5.0F, "iron", ""),          // 1.4.2 storage block
+        new BlockDef("bridgmanite_block", "simple", 0, 8.0F, "diamond", ""),          // 1.4.2 storage block
+        new BlockDef("ringwoodite_block", "simple", 0, 5.0F, "iron", ""),          // 1.4.2 storage block
+        new BlockDef("accretion_disk_block", "simple", 9, 8.0F, "diamond", ""),          // 1.4.2 storage block
+        new BlockDef("brown_dwarf_block", "simple", 7, 8.0F, "diamond", ""),          // 1.4.2 storage block
+        new BlockDef("degenerate_matter_block", "simple", 0, 8.0F, "diamond", ""),          // 1.4.2 storage block
+        new BlockDef("magnetar_crust_block", "simple", 3, 8.0F, "diamond", ""),          // 1.4.2 storage block
+        new BlockDef("exoplanet_core_block", "simple", 0, 8.0F, "diamond", ""),          // 1.4.2 storage block
+        new BlockDef("primordial_ejecta_block", "simple", 4, 8.0F, "diamond", ""),          // 1.4.2 storage block
+        new BlockDef("fission_fragment_block", "simple", 3, 8.0F, "diamond", ""),          // 1.4.2 storage block
+        new BlockDef("geodesic_thread_block", "simple", 0, 5.0F, "iron", ""),          // 1.4.2 storage block
+        new BlockDef("interstellar_dust_block", "simple", 0, 5.0F, "iron", ""),          // 1.4.2 storage block
+        new BlockDef("epsilon_dust_block", "simple", 3, 8.0F, "diamond", ""),          // 1.4.2 storage block
+        new BlockDef("fractal_dust_block", "simple", 3, 8.0F, "diamond", ""),          // 1.4.2 storage block
+        new BlockDef("fossil_fragment_block", "simple", 0, 5.0F, "iron", ""),          // 1.4.2 storage block
+        new BlockDef("stromatolite_block", "simple", 0, 5.0F, "iron", ""),          // 1.4.2 storage block
+        new BlockDef("organic_evaporite_block", "simple", 0, 5.0F, "iron", ""),          // 1.4.2 storage block
         new BlockDef("neutronium_plating", "deco", 0, 6.0F, "iron", ""),
         new BlockDef("neutronium_plating_stairs", "deco_stairs", 0, 6.0F, "iron", "neutronium_plating"),
         new BlockDef("neutronium_plating_slab", "deco_slab", 0, 6.0F, "iron", "neutronium_plating"),

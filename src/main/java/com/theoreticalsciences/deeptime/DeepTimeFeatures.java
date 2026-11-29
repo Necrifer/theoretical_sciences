@@ -52,6 +52,8 @@ public final class DeepTimeFeatures {
 
         @Override
         public boolean place(FeaturePlaceContext<NoneFeatureConfiguration> ctx) {
+            ctx = com.theoreticalsciences.world.UndergroundBuildings.redirect(ctx, 7, 8);      // 1.4.2: underground, if the config says so
+            if (ctx == null) return false;
             WorldGenLevel level = ctx.level();
             RandomSource r = ctx.random();
             BlockPos o = ctx.origin();
@@ -106,6 +108,8 @@ public final class DeepTimeFeatures {
 
         @Override
         public boolean place(FeaturePlaceContext<NoneFeatureConfiguration> ctx) {
+            ctx = com.theoreticalsciences.world.UndergroundBuildings.redirect(ctx, 8, 9);      // 1.4.2: underground, if the config says so
+            if (ctx == null) return false;
             WorldGenLevel level = ctx.level();
             RandomSource r = ctx.random();
             BlockPos o = ctx.origin();

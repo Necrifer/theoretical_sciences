@@ -54,6 +54,9 @@ public final class QHConfig {
     public static final ModConfigSpec.BooleanValue FANCY_SKY;
     public static final ModConfigSpec.IntValue PARTICLE_DENSITY;
     public static final ModConfigSpec.BooleanValue STRUCTURE_DISTORTION;
+    public static final ModConfigSpec.BooleanValue STRIP_CREATIVE_RECIPES;
+    public static final ModConfigSpec.ConfigValue<java.util.List<? extends String>> KEEP_CREATIVE_RECIPES;
+    public static final ModConfigSpec.BooleanValue UNDERGROUND_BUILDINGS;
 
     /** Whether space bends inside higher-dimensional structures (safe default before the config loads). */
     public static boolean distortionEnabled() {
@@ -119,6 +122,16 @@ public final class QHConfig {
                 .define("animaMundiNeedsModEssences", true);
         ANIMA_SKIP_MODS = b.comment("1.16.3: mods whose Essence Anima Mundi does not need, by mod id (the part before the colon in their item names, for example \"mekanism\" or \"gtceu\"). Their Essence can still be distilled. Leave empty to need every mod's. Takes effect after a restart.")
                 .defineListAllowEmpty("animaMundiSkipMods", java.util.List.of(), () -> "modid", o -> o instanceof String);
+        b.pop();
+        b.push("creative_items");
+        STRIP_CREATIVE_RECIPES = b.comment("1.4.2: the creative items the Core's Forge makes (every mod's creative items, and Avaritia's infinity gear) are made only there. With this on, any recipe one mod adds for another mod's creative item (Avaritia's Extreme Crafting recipes for Mekanism's, AE2's or Botania's creative items, for example) is removed when recipes load, so it no longer shows in JEI or EMI. A mod's recipe for its own item is always kept. Items tagged theoreticalsciences:forge_exempt keep all their recipes.")
+                .define("removeOtherCreativeRecipes", true);
+        KEEP_CREATIVE_RECIPES = b.comment("Recipes that are kept anyway: a recipe id (\"modid:path\"), or \"modid:*\" for every recipe of that mod or pack. Recipes made by KubeJS scripts are kept by default, so a pack can still add its own routes.")
+                .defineListAllowEmpty("keepCreativeRecipesFrom", java.util.List.of("kubejs:*"), () -> "modid:*", o -> o instanceof String);
+        b.pop();
+        b.push("worldgen");
+        UNDERGROUND_BUILDINGS = b.comment("1.4.2: if true, this mod's buildings in the Overworld (the abandoned observatory, the crashed satellite, the magnetic anomaly site, the meteorite crater, the observatory, greenhouse and library ruins, the dig sites, the buried tells, the BSL4 field stations and the anomaly vaults) are built underground, in caverns deep in the stone, instead of on the surface. The survey benchmarks stay on the surface, where surveyors set them. Only newly generated chunks change; restart the world after changing it.")
+                .define("buildingsUnderground", false);
         b.pop();
         b.push("chronal_accelerator");
         CHRONAL_MAX_SPEED = b.comment("Highest time acceleration the Chronal Accelerator may be set to (2..256).").defineInRange("maxSpeed", 256, 2, 256);
