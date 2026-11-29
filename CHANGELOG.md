@@ -3,14 +3,18 @@
 ## 1.4.2: Creative items, buildings underground and storage blocks
 
 ### Creative items are made only in the Core's Forge
-* **Other mods' recipes for creative items are removed.** The Core's Forge makes every mod's creative items (and
-  Avaritia's infinity gear) from Simulated Universes. Avaritia also adds Extreme Crafting recipes for some of them
-  (Mekanism's creative tanks, bin and energy cube, AE2's creative energy cell, Botania's creative pool, Ender IO's
-  creative power, Draconic Evolution's creative capacitors and more), which skipped the Forge. Now, whenever recipes
-  load (the world starting, or /reload), any recipe one mod adds for another mod's creative item is taken out, so it
-  no longer shows in JEI or EMI and cannot be crafted.
-* Kept: a mod's own recipes for its own items (Avaritia keeps its recipes for the infinity gear), this mod's recipes,
-  recipes made by KubeJS scripts, and every recipe for an item tagged `theoreticalsciences:forge_exempt`.
+* **Every other recipe for the creative items the Core's Forge makes is removed.** The Forge makes every mod's creative
+  items (and Avaritia's infinity gear) from Simulated Universes, but other recipes skipped it: Avaritia's Extreme
+  Crafting recipes for Mekanism's creative tanks and energy cube, AE2's creative energy cell, Botania's Everlasting
+  Guilty Pool, Ender IO's creative power and more, Avaritia's own recipes for its infinity gear, and the creative
+  recipes mods give their own items (Botania's Everlasting Guilty Pool, Creative Corporea Spark and Infrangible
+  Platform on the Terrestrial Agglomeration Plate and the Extreme Crafting Table). Now, whenever recipes load (the
+  world starting, or /reload), all of them are taken out, so they no longer show in JEI or EMI and cannot be crafted.
+* Avaritia's Eternal Singularity is among the Forge's relics too, so Avaritia's Infinity Catalyst, and with it the
+  Infinity Ingot, now goes through the Forge as well. Tag the Eternal Singularity `theoreticalsciences:forge_exempt`
+  to give Avaritia back its own route.
+* Kept: this mod's recipes, recipes made by KubeJS scripts, and every recipe for an item tagged
+  `theoreticalsciences:forge_exempt`.
 * Config (`theoreticalsciences-common.toml`, section `creative_items`): `removeOtherCreativeRecipes` (on by default)
   turns this off; `keepCreativeRecipesFrom` lists recipes to keep anyway, by recipe id or as `modid:*` for a whole
   mod or pack (`kubejs:*` by default). The server log names every recipe removed.

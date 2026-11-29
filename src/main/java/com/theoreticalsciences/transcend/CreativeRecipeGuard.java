@@ -2,7 +2,6 @@ package com.theoreticalsciences.transcend;
 
 import com.theoreticalsciences.QHConfig;
 import com.theoreticalsciences.TheoreticalSciences;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.world.item.Item;
@@ -21,13 +20,14 @@ import java.util.List;
 import java.util.Set;
 
 /**
- * 1.4.2: the creative items the Core's Forge makes are made only there. When recipes load (the world starting, and
- * every /reload), any recipe one mod adds for another mod's creative item is taken out of the recipe list, before the
- * list is sent to players, so JEI and EMI never show it. Avaritia, for one, adds Extreme Crafting recipes for
- * Mekanism's, AE2's, Botania's, Ender IO's and Draconic Evolution's creative items.
- * <p>Kept: a mod's recipe for its own item (Avaritia's infinity gear keeps Avaritia's recipes), this mod's recipes,
- * recipes the config lists (KubeJS's by default), and every recipe for an item tagged theoreticalsciences:forge_exempt
- * (such items are not on the Forge's list at all).
+ * 1.4.2: the creative items the Core's Forge makes (every mod's creative items and Avaritia's infinity gear) are made
+ * only there. When recipes load (the world starting, and every /reload), every other recipe for them is taken out of
+ * the recipe list, before the list is sent to players, so JEI and EMI never show it: Avaritia's Extreme Crafting
+ * recipes for Mekanism's, AE2's, Botania's or Ender IO's creative items and for its own infinity gear, and the
+ * creative recipes mods give their own items (Botania's Everlasting Guilty Pool on the Terrestrial Agglomeration
+ * Plate and the Extreme Crafting Table, say).
+ * <p>Kept: this mod's recipes, recipes the config lists (KubeJS's by default), and every recipe for an item tagged
+ * theoreticalsciences:forge_exempt (such items are not on the Forge's list at all).
  */
 @EventBusSubscriber(modid = TheoreticalSciences.MODID)
 public final class CreativeRecipeGuard {
@@ -81,8 +81,7 @@ public final class CreativeRecipeGuard {
         if (out == null || out.isEmpty() || !creative.contains(out.getItem())) return false;
         ResourceLocation id = h.id();
         String recipeMod = id.getNamespace();
-        String itemMod = BuiltInRegistries.ITEM.getKey(out.getItem()).getNamespace();
-        if (recipeMod.equals(itemMod) || recipeMod.equals(TheoreticalSciences.MODID)) return false;
+        if (recipeMod.equals(TheoreticalSciences.MODID)) return false;
         for (String k : keep) {
             if (k.equals(id.toString())) return false;
             if (k.endsWith(":*") && k.substring(0, k.length() - 2).equals(recipeMod)) return false;
