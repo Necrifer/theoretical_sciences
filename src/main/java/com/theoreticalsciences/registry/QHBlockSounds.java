@@ -6,6 +6,17 @@ import net.minecraft.world.level.block.SoundType;
 public final class QHBlockSounds {
     public static SoundType of(String id) {
         return switch (id) {
+            case "apeiron_block", "crystalline_matrix_block", "pure_concept_block", "corundum_block", "garnet_block", "peridot_block", "moissanite_block", "fluorspar_block", "anticarbon_block", "antisilicon_block", "cardinal_block", "cosmic_ray_block", "dilaton_block", "euclidean_block", "hypersphere_block", "kaluza_klein_block", "moduli_block", "ordinal_block", "prime_block", "pulsar_timing_block", "retrocausal_block", "tautology_block", "transcendental_block", "virtual_graviton_block", "virtual_monopole_block", "virtual_photon_block", "virtual_quark_block" -> SoundType.AMETHYST;          // 1.4.2 storage blocks
+            case "accretion_disk_block", "brown_dwarf_block" -> SoundType.BASALT;          // 1.4.2 storage blocks
+            case "fossil_fragment_block" -> SoundType.BONE_BLOCK;          // 1.4.2 storage blocks
+            case "raw_amber_block", "organic_evaporite_block" -> SoundType.CALCITE;          // 1.4.2 storage blocks
+            case "einstein_ring_block", "frozen_photon_block" -> SoundType.GLASS;          // 1.4.2 storage blocks
+            case "aluminium_block", "antigold_block", "antiiron_block", "bloomery_steel_block", "lithium_block", "lithium_6_block", "metallic_hydrogen_block", "mirror_alloy_block", "stellar_iron_block", "tidal_alloy_block", "diagonal_block", "negative_mass_block", "magnetar_crust_block", "exoplanet_core_block" -> SoundType.METAL;          // 1.4.2 storage blocks
+            case "flerovium_block", "hypernova_alloy_block", "unbihexium_block", "omnipotent_block", "transcendent_metal_block", "degenerate_matter_block" -> SoundType.NETHERITE_BLOCK;          // 1.4.2 storage blocks
+            case "interstellar_dust_block", "epsilon_dust_block", "fractal_dust_block" -> SoundType.SAND;          // 1.4.2 storage blocks
+            case "raw_antigold_block", "raw_antiiron_block", "raw_pitchblende_block", "rich_copper_block", "rich_gold_block", "rich_iron_block", "bridgmanite_block", "ringwoodite_block", "fission_fragment_block", "stromatolite_block" -> SoundType.STONE;          // 1.4.2 storage blocks
+            case "primordial_ejecta_block" -> SoundType.TUFF;          // 1.4.2 storage blocks
+            case "geodesic_thread_block" -> SoundType.WOOL;          // 1.4.2 storage blocks
             case "aleph_glass", "bulk_crystal", "cherenkov_quartz_block", "corundum_crystal", "dilithium_block", "fractal_lattice_block",
                  "garnet_crystal", "hyperbolic_stone", "koch_crystal", "moissanite_crystal", "peridot_crystal", "polished_dilithium",
                  "titan_ice", "void_lattice_block" -> SoundType.AMETHYST;

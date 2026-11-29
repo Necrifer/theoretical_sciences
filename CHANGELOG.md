@@ -1,5 +1,44 @@
 # Changelog
 
+## 1.4.2: Creative items, buildings underground and storage blocks
+
+### Creative items are made only in the Core's Forge
+* **Other mods' recipes for creative items are removed.** The Core's Forge makes every mod's creative items (and
+  Avaritia's infinity gear) from Simulated Universes. Avaritia also adds Extreme Crafting recipes for some of them
+  (Mekanism's creative tanks, bin and energy cube, AE2's creative energy cell, Botania's creative pool, Ender IO's
+  creative power, Draconic Evolution's creative capacitors and more), which skipped the Forge. Now, whenever recipes
+  load (the world starting, or /reload), any recipe one mod adds for another mod's creative item is taken out, so it
+  no longer shows in JEI or EMI and cannot be crafted.
+* Kept: a mod's own recipes for its own items (Avaritia keeps its recipes for the infinity gear), this mod's recipes,
+  recipes made by KubeJS scripts, and every recipe for an item tagged `theoreticalsciences:forge_exempt`.
+* Config (`theoreticalsciences-common.toml`, section `creative_items`): `removeOtherCreativeRecipes` (on by default)
+  turns this off; `keepCreativeRecipesFrom` lists recipes to keep anyway, by recipe id or as `modid:*` for a whole
+  mod or pack (`kubejs:*` by default). The server log names every recipe removed.
+
+### The mod's Overworld buildings can be built underground
+* **New config option `buildingsUnderground`** (section `worldgen`, off by default). When on, the mod's buildings in
+  the Overworld are built in caverns deep in the stone, between Y -44 and Y 4, instead of on the surface: the
+  abandoned observatory, the crashed satellite, the magnetic anomaly site and the meteorite crater (a buried crater,
+  like Chicxulub), and the observatory, greenhouse and library ruins, the dig sites, the buried tells, the BSL4 field
+  stations and the anomaly vaults. Each gets a cavern of its own with a solid floor, and water or lava at its edges is
+  walled off with stone so it does not flood.
+* The fallout shelters were already underground, and the survey benchmarks stay on the surface, where surveyors set
+  them.
+* Only newly generated chunks change. Restart the world after changing the option.
+
+### Storage blocks for the mod's resources
+* **69 new storage blocks**, one for every ingot, gem and ore drop of the mod that had none: Aluminium, Anti-Gold, Anti-Iron, Bloomery Steel, Flerovium, Hypernova Alloy, Lithium, Lithium-6, Metallic Hydrogen, Mirror Alloy, Stellar Iron, Unbihexium, Tidal Alloy, Apeiron, Crystalline Matrix, Diagonal, Negative Mass, Omnipotent Metal, Pure Concept, Transcendent Metal, Corundum, Garnet, Peridot, Moissanite, Fluorspar, Anticarbon, Raw Amber, Antisilicon, Cardinal Shards, Cosmic Ray Shards, Dilaton, Einstein Ring Lenses, Euclidean Shards, Frozen Photons, Hypersphere Fragments, Kaluza-Klein Shards, Moduli, Ordinal Shards, Prime Shards, Pulsar Timing Crystals, Retrocausal Crystals, Tautology Shards, Transcendental Crystals, Virtual Gravitons, Virtual Monopoles, Virtual Photons, Virtual Quarks, Raw Anti-Gold, Raw Anti-Iron, Raw Pitchblende, Rich Copper, Rich Gold, Rich Iron, Bridgmanite, Ringwoodite, Accretion Disk Slag, Brown Dwarf Core, Degenerate Matter, Magnetar Crust, Exoplanet Core, Primordial Ejecta, Fission Fragments, Geodesic Thread, Interstellar Dust, Epsilon Dust, Fractal Dust, Fossil Fragments, Stromatolite, Organic Evaporite.
+* **Made in the Extreme Assembly Table** in the same 9 by 9 pattern as the Omnium Block: 40 of the resource around 41
+  pieces of five related materials (Earth minerals with Earth minerals, stellar matter with stellar matter, the
+  Antiverse with the Antiverse, the Bulk's crystals with each other; the last metals with what they are made beside).
+* **Made cheaply in the Sintering Press**: 9 of the resource into 1 block, the vanilla rate, quickly and for little
+  power. Any block goes back into 9 of its resource in a crafting grid.
+* Each block has its own texture in the colours of its resource, a description in the Codex, and the sound of its
+  material (metals ring, gems chime, dusts crunch like sand). Iron pickaxes mine the Overworld ones, diamond pickaxes
+  the rest. The Raw Pitchblende and Fission Fragment blocks are strongly radioactive, and the Rich Iron and Magnetar
+  Crust blocks are magnetic. All are tagged as storage blocks (`c:storage_blocks`) for other mods.
+* The new blocks are made by `tools/gen_resource_blocks.py` from the table in `tools/resource_blocks.py`.
+
 ## 1.4.1: In plain words, and item art in the Minecraft style
 
 ### Item art
