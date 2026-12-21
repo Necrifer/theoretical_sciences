@@ -274,15 +274,43 @@ public class PuzzleScreen extends Screen {
         return p == null ? Map.of() : ClientResearch.given(id, p);
     }
 
-    /** "q = 1.602e-19 C" pieces: the variable, then the rest. */
+    /** 1.4.2: the given values with the units some of them are shown in. */
+    private ResearchPuzzle.Drawn drawn() {
+        ResearchPuzzle p = puzzle();
+        return p == null ? new ResearchPuzzle.Drawn(Map.of(), Map.of(), Map.of()) : ClientResearch.drawn(id, p);
+    }
+
+    /** "q = 1.602e-19 C" pieces: the variable, then the rest (1.4.2: in the unit it is shown in, which may not be the usual one). */
     private String givenRest(ResearchPuzzle p, String var, double v) {
-        String u = "";
-        String desc = p.vars().get(var);
-        if (desc != null) {
+        ResearchPuzzle.Drawn d = drawn();
+        String alt = d.shown().get(var);
+        if (alt != null) return " = " + fmt(d.shownValue().get(var)) + " " + alt;
+        String u = p.usualUnits().get(var);
+        return " = " + fmt(v) + (u == null ? "" : " " + u);
+    }
+
+    /** 1.4.2: step 2 first says what each given term is and the unit it usually takes. */
+    private String termsText(ResearchPuzzle p) {
+        Map<String, String> usual = p.usualUnits();
+        List<String> parts = new ArrayList<>();
+        for (String k : p.given().keySet()) {
+            String desc = p.vars().get(k);
+            if (desc == null) continue;
             int a = desc.lastIndexOf('('), b = desc.lastIndexOf(')');
-            if (a >= 0 && b == desc.length() - 1 && b - a - 1 <= 10) u = " " + desc.substring(a + 1, b);
+            if (a > 0 && b == desc.length() - 1) desc = desc.substring(0, a).trim();
+            String u = usual.get(k);
+            parts.add(u == null ? Component.translatable("puzzle.theoreticalsciences.term", k, desc).getString()
+                    : Component.translatable("puzzle.theoreticalsciences.term_unit", k, desc, u).getString());
         }
-        return " = " + fmt(v) + u;
+        if (parts.isEmpty()) return "";
+        return Component.translatable("puzzle.theoreticalsciences.terms", String.join("; ", parts)).getString();
+    }
+
+    private int termLines() {
+        ResearchPuzzle p = puzzle();
+        if (p == null || !isDerived()) return 0;
+        String t = termsText(p);
+        return t.isEmpty() ? 0 : Math.min(4, font.split(Component.literal(t), panelW).size());
     }
 
     private static final int MAX_GIVEN_ROWS = 3;
@@ -351,7 +379,7 @@ public class PuzzleScreen extends Screen {
     }
 
     private int step2YRaw() {
-        return height - 48 - 8 - 12 - 10 * askLines() - 12 - 12 - 10 * Math.max(0, nameLines() - 1);
+        return height - 48 - 8 - 12 - 10 * askLines() - 10 * termLines() - 12 - 12 - 10 * Math.max(0, nameLines() - 1);
     }
 
     private List<FormattedCharSequence> nameSplit(ResearchPuzzle p) {
@@ -633,6 +661,16 @@ public class PuzzleScreen extends Screen {
                 g.drawString(font, nl.get(k), nx, sy + k * 10, 0xFFAA00, false);
             ay += 10 * Math.max(0, nl.size() - 1);
         }
+        if (derived) {
+            String tt = termsText(p);
+            if (!tt.isEmpty()) {
+                List<FormattedCharSequence> tl = font.split(Component.literal(tt), panelW);
+                for (int k = 0; k < Math.min(4, tl.size()); k++) {
+                    g.drawString(font, tl.get(k), left, ay, 0xA0C8E0, false);
+                    ay += 10;
+                }
+            }
+        }
         if (!p.ask().isEmpty()) {
             List<FormattedCharSequence> al = font.split(Component.literal(derived ? askText(p) : "..."), panelW);
             for (int k = 0; k < Math.min(4, al.size()); k++) {
@@ -726,11 +764,11 @@ public class PuzzleScreen extends Screen {
 
     /** The question and the step-2 text with this world's values written in. */
     private String goalText(ResearchPuzzle p) {
-        return ResearchPuzzle.fill(p.goal(), givenValues());
+        return ResearchPuzzle.fill(p.goal(), drawn());
     }
 
     private String askText(ResearchPuzzle p) {
-        return ResearchPuzzle.fill(p.ask(), givenValues());
+        return ResearchPuzzle.fill(p.ask(), drawn());
     }
 
     @Override

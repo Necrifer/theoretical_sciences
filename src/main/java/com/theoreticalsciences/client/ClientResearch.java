@@ -63,11 +63,16 @@ public final class ClientResearch {
 
     /** The given values of a puzzle in this world. */
     public static Map<String, Double> given(ResourceLocation id, com.theoreticalsciences.research.ResearchPuzzle p) {
+        return drawn(id, p).values();
+    }
+
+    /** 1.4.2: the given values with the units some of them are shown in. */
+    public static com.theoreticalsciences.research.ResearchPuzzle.Drawn drawn(ResourceLocation id, com.theoreticalsciences.research.ResearchPuzzle p) {
         Object[] c = GIVEN.get(id);
-        if (c != null && c[0] == p && (Long) c[1] == salt) return (Map<String, Double>) c[2];
-        Map<String, Double> m = p.given(salt, id.toString());
-        GIVEN.put(id, new Object[]{p, salt, m});
-        return m;
+        if (c != null && c[0] == p && (Long) c[1] == salt) return (com.theoreticalsciences.research.ResearchPuzzle.Drawn) c[2];
+        var d = p.drawn(salt, id.toString());
+        GIVEN.put(id, new Object[]{p, salt, d});
+        return d;
     }
 
     private static final Map<ResourceLocation, Object[]> GIVEN = new HashMap<>();

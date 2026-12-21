@@ -24,6 +24,15 @@
 * A transceiver keeps working exactly as before until its settings are changed. On one that has been set up, sneak and
   use with the tuner swaps every sending side with every receiving one.
 
+### Research puzzles: other units
+* Step 2 of a research derivation now first lists each given term, what it is and the unit it usually takes, then
+  asks the question.
+* In 151 of the 456 research puzzles, values (in the question and the Given row) are often written in another unit,
+  the same kind as the meltdown formulas use: convert them first. Only everyday sized numbers change unit; a value
+  like 1.602e-19 stays as it is. Each world picks its own units along with its own numbers, and the server checks
+  against the same.
+* Fixed the Antimatter Propulsion puzzle, which wrote its mass in grams while the answer needed kilograms.
+
 ### Initiate Meltdown
 * **Every machine that can melt down (130 of them) has an Initiate Meltdown button**: under its physics or tuning
   panel, or in the top bar of its console. It opens the machine's own formula, from the science it runs on (the
@@ -33,11 +42,12 @@
 * The right answer (within 1 %) makes the containment fail at once: the usual alarms, then the machine's own hazard,
   and it needs recalibrating afterwards, like any failed machine. Proof Certificates do not catch a meltdown set off
   on purpose. A wrong answer draws new values. The server checks the answer again itself.
+* **The screen reads like a worked problem**: the formula, then each term with what it is and the unit it usually
+  takes, then the values, then the question.
 * **Values often come in other units** than the formula takes (78 of the 130 formulas): a temperature in °C where the
   formula wants kelvin, a pressure in mmHg, bar, atm or psi instead of kPa, a wavelength in µm or Å instead of nm, a
-  field in mT or gauss, a speed in km/h, and so on. Only SI units with their usual prefixes and widely used units.
-  Such a value's unit is shown in orange with an arrow to the unit the formula takes; convert it first. Every puzzle
-  of a formula that can have one has at least one value to convert.
+  field in mT or gauss, a speed in km/h, and so on, so they must be converted before the units cancel. Only SI units
+  with their usual prefixes and widely used units. Every puzzle of a formula that can have one has at least one.
 * Not needed for progression: it is there for modpacks that want a reactor to go up on cue.
 * The formulas live in `data/theoreticalsciences/ts_meltdown/formulas.json`, made by `tools/meltdown_formulas.py`.
 

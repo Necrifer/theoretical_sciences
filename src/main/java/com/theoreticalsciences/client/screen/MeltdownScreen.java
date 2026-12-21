@@ -22,7 +22,31 @@ import java.util.List;
  */
 public class MeltdownScreen extends Screen {
     private static final int ACCENT = 0xFF3050;
-    private static final int W = 320;
+    private static final int W = 320, ROW = 13;
+
+    /** Typesets "sym" or "sym = value" at (x, y); returns its width. */
+    private float sym(GuiGraphics g, String symTokens, @Nullable String value, int x, int y) {
+        List<String> rhs = null;
+        if (value != null) {
+            rhs = new ArrayList<>();
+            if (value.startsWith("-")) {
+                rhs.add("-");
+                rhs.add(value.substring(1));
+            } else rhs.add(value);
+        }
+        MathTypeset.Box b;
+        if (rhs == null) {
+            FormExpr.Node n = FormExpr.tryParse(FormExpr.tokens(symTokens));
+            b = n == null ? null : MathTypeset.layout(font, n, 1F);
+        } else b = MathTypeset.equation(font, FormExpr.tokens(symTokens), rhs, 1F, 150);
+        if (b != null) {
+            MathTypeset.draw(g, font, b, x, y + 8, 150, 0xFFFFD0C0);
+            return b.w;
+        }
+        String t = value == null ? symTokens : symTokens + " = " + value;
+        g.drawString(font, t, x, y + 1, 0xFFFFD0C0, false);
+        return font.width(t);
+    }
     private final Screen parent;
     private final ControllerBlockEntity be;
     private long seed;
@@ -62,7 +86,7 @@ public class MeltdownScreen extends Screen {
         }
         conceptLines = font.split(Component.literal(puzzle.formula().concept()), W - 20);
         int rows = puzzle.formula().vars().size();
-        H = 44 + conceptLines.size() * 10 + 34 + 14 + rows * 14 + 64 + 22;
+        H = 44 + conceptLines.size() * 10 + 34 + 12 + rows * ROW + 15 + ((rows + 1) / 2) * ROW + 64 + 22;
         int x = x(), y = y();
         int ay = y + H - 62;
         String typed = answer == null ? "" : answer.getValue();
@@ -149,45 +173,31 @@ public class MeltdownScreen extends Screen {
             g.drawString(font, f.lhs() + " = " + f.rhs(), x + 10, ty, 0xFFFFE0E0, false);
             ty += 18;
         }
-        g.drawString(font, Component.translatable("gui.theoreticalsciences.meltdown_where"), x + 10, ty, 0xFF907070, false);
-        if (puzzle.anyConverted()) {
-            Component c = Component.translatable("gui.theoreticalsciences.meltdown_convert");
-            g.drawString(font, font.plainSubstrByWidth(c.getString(), W - 30 - font.width(Component.translatable("gui.theoreticalsciences.meltdown_where"))),
-                    x + 16 + font.width(Component.translatable("gui.theoreticalsciences.meltdown_where")), ty, 0xFFFFB060, false);
-        }
+        // 1.4.2: first what each term is and the unit it usually takes, then the values (not always in those units)
+        g.drawString(font, Component.translatable("gui.theoreticalsciences.meltdown_terms"), x + 10, ty, 0xFF907070, false);
         ty += 12;
         for (int i = 0; i < f.vars().size(); i++) {
             MeltdownFormulas.Var v = f.vars().get(i);
-            String shown = puzzle.shown().get(i);
-            List<String> val = new ArrayList<>();
-            if (shown.startsWith("-")) {
-                val.add("-");
-                val.add(shown.substring(1));
-            } else val.add(shown);
-            MathTypeset.Box b = MathTypeset.equation(font, FormExpr.tokens(v.sym()), val, 1F, 150);
-            float bw = 0;
-            if (b != null) {
-                MathTypeset.draw(g, font, b, x + 16, ty + 8, 150, 0xFFFFD0C0);
-                bw = b.w;
-            } else {
-                g.drawString(font, v.sym() + " = " + shown, x + 16, ty + 1, 0xFFFFD0C0, false);
-                bw = font.width(v.sym() + " = " + shown);
-            }
-            int tx = x + 16 + (int) bw + 4;
+            float bw = sym(g, v.sym(), null, x + 16, ty);
+            int tx = x + 16 + (int) bw + 6;
+            Component what = v.unit().isEmpty() ? Component.translatable("gui.theoreticalsciences.meltdown_term_plain", v.name())
+                    : Component.translatable("gui.theoreticalsciences.meltdown_term_unit", v.name(), v.unit());
+            g.drawString(font, font.plainSubstrByWidth(what.getString(), x + W - 10 - tx), tx, ty + 1, 0xFF9A8A8A, false);
+            ty += ROW;
+        }
+        ty += 3;
+        Component vh = Component.translatable("gui.theoreticalsciences.meltdown_values");
+        g.drawString(font, vh, x + 10, ty, 0xFF907070, false);
+        if (puzzle.anyConverted())
+            g.drawString(font, Component.translatable("gui.theoreticalsciences.meltdown_values_note"), x + 14 + font.width(vh), ty, 0xFF6A5A5A, false);
+        ty += 12;
+        int colW = (W - 26) / 2;
+        for (int i = 0; i < f.vars().size(); i++) {
+            MeltdownFormulas.Var v = f.vars().get(i);
+            int cx = x + 16 + (i % 2) * colW, cy = ty + (i / 2) * ROW;
+            float bw = sym(g, v.sym(), puzzle.shown().get(i), cx, cy);
             String unit = puzzle.units().get(i);
-            if (puzzle.converted().get(i)) {
-                // 1.4.2: shown in another unit; the arrow names the unit the formula takes
-                g.drawString(font, unit, tx, ty + 1, 0xFFFFB060, false);
-                tx += font.width(unit) + 3;
-                String to = "\u2192 " + v.unit();
-                g.drawString(font, to, tx, ty + 1, 0xFF7A6A6A, false);
-                tx += font.width(to) + 6;
-                g.drawString(font, font.plainSubstrByWidth(v.name(), Math.max(0, x + W - 10 - tx)), tx, ty + 1, 0xFF9A8A8A, false);
-            } else {
-                String rest = (unit.isEmpty() ? "" : unit + "  ") + v.name();
-                g.drawString(font, font.plainSubstrByWidth(rest, x + W - 10 - tx), tx, ty + 1, 0xFF9A8A8A, false);
-            }
-            ty += 14;
+            if (!unit.isEmpty()) g.drawString(font, font.plainSubstrByWidth(unit, Math.max(0, colW - (int) bw - 8)), cx + (int) bw + 4, cy + 1, 0xFFFFD0C0, false);
         }
         int ay = y + H - 62;
         Component find = f.unit().isEmpty() ? Component.translatable("gui.theoreticalsciences.meltdown_find_plain", f.ask())
