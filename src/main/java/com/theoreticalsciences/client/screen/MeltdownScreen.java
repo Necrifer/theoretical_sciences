@@ -150,6 +150,11 @@ public class MeltdownScreen extends Screen {
             ty += 18;
         }
         g.drawString(font, Component.translatable("gui.theoreticalsciences.meltdown_where"), x + 10, ty, 0xFF907070, false);
+        if (puzzle.anyConverted()) {
+            Component c = Component.translatable("gui.theoreticalsciences.meltdown_convert");
+            g.drawString(font, font.plainSubstrByWidth(c.getString(), W - 30 - font.width(Component.translatable("gui.theoreticalsciences.meltdown_where"))),
+                    x + 16 + font.width(Component.translatable("gui.theoreticalsciences.meltdown_where")), ty, 0xFFFFB060, false);
+        }
         ty += 12;
         for (int i = 0; i < f.vars().size(); i++) {
             MeltdownFormulas.Var v = f.vars().get(i);
@@ -169,8 +174,19 @@ public class MeltdownScreen extends Screen {
                 bw = font.width(v.sym() + " = " + shown);
             }
             int tx = x + 16 + (int) bw + 4;
-            String rest = (v.unit().isEmpty() ? "" : v.unit() + "  ") + v.name();
-            g.drawString(font, font.plainSubstrByWidth(rest, x + W - 10 - tx), tx, ty + 1, 0xFF9A8A8A, false);
+            String unit = puzzle.units().get(i);
+            if (puzzle.converted().get(i)) {
+                // 1.4.2: shown in another unit; the arrow names the unit the formula takes
+                g.drawString(font, unit, tx, ty + 1, 0xFFFFB060, false);
+                tx += font.width(unit) + 3;
+                String to = "\u2192 " + v.unit();
+                g.drawString(font, to, tx, ty + 1, 0xFF7A6A6A, false);
+                tx += font.width(to) + 6;
+                g.drawString(font, font.plainSubstrByWidth(v.name(), Math.max(0, x + W - 10 - tx)), tx, ty + 1, 0xFF9A8A8A, false);
+            } else {
+                String rest = (unit.isEmpty() ? "" : unit + "  ") + v.name();
+                g.drawString(font, font.plainSubstrByWidth(rest, x + W - 10 - tx), tx, ty + 1, 0xFF9A8A8A, false);
+            }
             ty += 14;
         }
         int ay = y + H - 62;

@@ -440,6 +440,94 @@ f("photogrammetry_gantry", "Two cameras a baseline apart see a near point shift 
   "the depth Z", "m", "Z", "f * B / δ", "fl*B/d",
   [("fl", "f", "focal length", "mm", 10, 50, 1), ("B", "B", "baseline", "m", 0.1, 2, 2), ("d", "δ", "disparity on the sensor", "mm", 0.1, 5, 2)])
 
+# ---------------------------------------------------------------- other units
+# 1.4.2: a value can be shown in another unit than the formula takes, so the player has to convert it first. Only SI
+# units, their usual prefixes and widely used units. Each entry: formula unit -> (shown unit, factor, offset), with
+# value in the formula's unit = shown value * factor + offset. An alternative is offered only where the shown numbers
+# stay readable (between 0.01 and 100,000).
+ALT = {
+    "K": [("°C", 1, 273.15)],
+    "°C": [("K", 1, -273.15)],
+    "m": [("cm", 0.01, 0), ("mm", 0.001, 0), ("km", 1000, 0), ("µm", 1e-6, 0)],
+    "km": [("m", 0.001, 0)],
+    "cm": [("mm", 0.1, 0), ("m", 100, 0)],
+    "mm": [("µm", 0.001, 0), ("cm", 10, 0), ("m", 1000, 0)],
+    "dm": [("cm", 0.1, 0), ("mm", 0.01, 0), ("m", 10, 0)],
+    "µm": [("nm", 0.001, 0), ("mm", 1000, 0)],
+    "nm": [("µm", 1000, 0), ("Å", 0.1, 0), ("pm", 0.001, 0)],
+    "Å": [("nm", 10, 0), ("pm", 0.01, 0)],
+    "m²": [("cm²", 1e-4, 0), ("mm²", 1e-6, 0)],
+    "m³": [("L", 0.001, 0), ("cm³", 1e-6, 0)],
+    "m/s": [("km/h", 1 / 3.6, 0), ("km/s", 1000, 0), ("cm/s", 0.01, 0)],
+    "km/s": [("m/s", 0.001, 0)],
+    "m/yr": [("cm/yr", 0.01, 0), ("mm/yr", 0.001, 0)],
+    "kg": [("g", 0.001, 0), ("t", 1000, 0)],
+    "g": [("kg", 1000, 0), ("mg", 0.001, 0)],
+    "t": [("kg", 0.001, 0)],
+    "kg/s": [("g/s", 0.001, 0), ("t/h", 1 / 3.6, 0), ("kg/min", 1 / 60, 0)],
+    "kg/m³": [("g/cm³", 1000, 0), ("g/L", 1, 0)],
+    "g/mL": [("kg/m³", 0.001, 0), ("g/L", 0.001, 0)],
+    "kg/mol": [("g/mol", 0.001, 0)],
+    "s": [("ms", 0.001, 0), ("min", 60, 0)],
+    "min": [("s", 1 / 60, 0), ("h", 60, 0)],
+    "h": [("min", 1 / 60, 0), ("s", 1 / 3600, 0)],
+    "Gyr": [("Myr", 0.001, 0)],
+    "1/s": [("1/min", 1 / 60, 0), ("1/h", 1 / 3600, 0)],
+    "1/h": [("1/min", 60, 0), ("1/s", 3600, 0)],
+    "1/cm": [("1/m", 0.01, 0), ("1/mm", 10, 0)],
+    "MHz": [("kHz", 0.001, 0), ("GHz", 1000, 0)],
+    "Pa": [("kPa", 1000, 0), ("mmHg", 133.322, 0), ("bar", 1e5, 0), ("atm", 101325, 0)],
+    "kPa": [("Pa", 0.001, 0), ("mmHg", 0.133322, 0), ("bar", 100, 0), ("atm", 101.325, 0), ("psi", 6.89476, 0)],
+    "mmHg": [("kPa", 1 / 0.133322, 0), ("Pa", 1 / 133.322, 0), ("atm", 760, 0)],
+    "GPa": [("MPa", 0.001, 0)],
+    "mPa·s": [("Pa·s", 1000, 0)],
+    "J": [("kJ", 1000, 0), ("mJ", 0.001, 0)],
+    "kJ": [("J", 0.001, 0), ("MJ", 1000, 0), ("kcal", 4.184, 0)],
+    "kJ/mol": [("J/mol", 0.001, 0), ("kcal/mol", 4.184, 0)],
+    "kW": [("W", 0.001, 0), ("MW", 1000, 0)],
+    "W/m²": [("kW/m²", 1000, 0), ("mW/cm²", 10, 0)],
+    "eV": [("keV", 1000, 0), ("meV", 0.001, 0)],
+    "keV": [("eV", 0.001, 0), ("MeV", 1000, 0)],
+    "GeV": [("TeV", 1000, 0), ("MeV", 0.001, 0)],
+    "T": [("mT", 0.001, 0), ("G", 1e-4, 0)],
+    "MV": [("kV", 0.001, 0)],
+    "mV": [("V", 1000, 0), ("µV", 0.001, 0)],
+    "mH": [("H", 1000, 0), ("µH", 0.001, 0)],
+    "nF": [("pF", 0.001, 0), ("µF", 1000, 0)],
+    "µF": [("nF", 0.001, 0), ("mF", 1000, 0)],
+    "S/m": [("mS/cm", 0.1, 0)],
+    "mol": [("mmol", 0.001, 0)],
+    "mM": [("µM", 0.001, 0), ("mol/L", 1000, 0)],
+    "mmol/kg": [("µmol/kg", 0.001, 0), ("mol/kg", 1000, 0)],
+    "µmol/kg": [("mmol/kg", 1000, 0)],
+    "kpc": [("pc", 0.001, 0), ("Mpc", 1000, 0)],
+    "Mpc": [("kpc", 0.001, 0)],
+    "degrees": [("rad", 180 / 3.141592653589793, 0)],
+    "ppm": [("%", 1e4, 0), ("ppb", 0.001, 0)],
+}
+
+import math
+
+
+def alts(v):
+    out = []
+    for unit, fac, off in ALT.get(v["unit"], []):
+        lo, hi = (v["min"] - off) / fac, (v["max"] - off) / fac
+        if off == 0:
+            if max(abs(lo), abs(hi)) > 1e5 or min(abs(lo), abs(hi)) < 1e-2: continue
+        dp = max(0, min(6, v["dp"] + math.ceil(math.log10(fac) - 1e-9))) if fac != 1 else v["dp"]
+        # keep at least three significant figures of the smallest value
+        small = min(abs(lo), abs(hi)) if off == 0 else 0
+        if small > 0: dp = max(dp, min(6, 2 - math.floor(math.log10(small))))
+        out.append({"unit": unit, "f": fac, "o": off, "dp": dp})
+    return out
+
+
+for _f in F:
+    for _v in _f["vars"]:
+        a = alts(_v)
+        if a: _v["alts"] = a
+
 if __name__ == "__main__":
     out = "src/main/resources/data/theoreticalsciences/ts_meltdown/formulas.json"
     os.makedirs(os.path.dirname(out), exist_ok=True)

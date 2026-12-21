@@ -33,6 +33,11 @@
 * The right answer (within 1 %) makes the containment fail at once: the usual alarms, then the machine's own hazard,
   and it needs recalibrating afterwards, like any failed machine. Proof Certificates do not catch a meltdown set off
   on purpose. A wrong answer draws new values. The server checks the answer again itself.
+* **Values often come in other units** than the formula takes (78 of the 130 formulas): a temperature in °C where the
+  formula wants kelvin, a pressure in mmHg, bar, atm or psi instead of kPa, a wavelength in µm or Å instead of nm, a
+  field in mT or gauss, a speed in km/h, and so on. Only SI units with their usual prefixes and widely used units.
+  Such a value's unit is shown in orange with an arrow to the unit the formula takes; convert it first. Every puzzle
+  of a formula that can have one has at least one value to convert.
 * Not needed for progression: it is there for modpacks that want a reactor to go up on cue.
 * The formulas live in `data/theoreticalsciences/ts_meltdown/formulas.json`, made by `tools/meltdown_formulas.py`.
 

@@ -27,12 +27,25 @@ import java.util.Random;
  * the same puzzle again and checks. Anything within 1 % (or the formula's own absolute tolerance) counts.
  */
 public final class MeltdownFormulas {
-    public record Var(String id, String sym, String name, String unit, double min, double max, int dp, @Nullable String below) {}
+    public record Var(String id, String sym, String name, String unit, double min, double max, int dp, @Nullable String below, List<Alt> alts) {}
+
+    /** Another unit a value can be shown in: value in the formula's unit = shown * f + o. */
+    public record Alt(String unit, double f, double o, int dp) {}
 
     public record Formula(String machine, String concept, String ask, String unit, String lhs, String rhs, Expr expr, double abs, List<Var> vars) {}
 
-    /** One drawn puzzle: the shown value of each input (as text, in order) and the answer. */
-    public record Puzzle(Formula formula, List<String> shown, double answer) {}
+    /**
+     * One drawn puzzle: the shown value of each input (as text, in order), the unit each is shown in, whether that is
+     * not the unit the formula takes (so the player must convert it), and the answer.
+     */
+    public record Puzzle(Formula formula, List<String> shown, List<String> units, List<Boolean> converted, double answer) {
+        public boolean anyConverted() {
+            return converted.contains(Boolean.TRUE);
+        }
+    }
+
+    /** How often a value that can be shown in another unit is. */
+    private static final double CONVERT = 0.6;
 
     private static Map<String, Formula> formulas;
 
@@ -54,9 +67,15 @@ public final class MeltdownFormulas {
                         JsonObject v = ve.getAsJsonObject();
                         String id = v.get("id").getAsString();
                         slots.put(id, slots.size());
+                        List<Alt> alts = new ArrayList<>();
+                        if (v.has("alts"))
+                            for (JsonElement ae : v.getAsJsonArray("alts")) {
+                                JsonObject a = ae.getAsJsonObject();
+                                alts.add(new Alt(a.get("unit").getAsString(), a.get("f").getAsDouble(), a.get("o").getAsDouble(), a.get("dp").getAsInt()));
+                            }
                         vars.add(new Var(id, v.get("sym").getAsString(), v.get("name").getAsString(), v.get("unit").getAsString(),
                                 v.get("min").getAsDouble(), v.get("max").getAsDouble(), v.get("dp").getAsInt(),
-                                v.has("below") ? v.get("below").getAsString() : null));
+                                v.has("below") ? v.get("below").getAsString() : null, List.copyOf(alts)));
                     }
                     out.put(machine, new Formula(machine, o.get("concept").getAsString(), o.get("ask").getAsString(), o.get("unit").getAsString(),
                             o.get("lhs").getAsString(), o.get("rhs").getAsString(), Expr.parse(o.get("expr").getAsString(), slots),
@@ -84,24 +103,62 @@ public final class MeltdownFormulas {
         if (f == null) return null;
         for (int attempt = 0; attempt < 16; attempt++) {
             Random r = new Random(seed * 31 + attempt);
-            double[] env = new double[f.vars().size()];
-            List<String> shown = new ArrayList<>();
+            int n = f.vars().size();
+            double[] raw = new double[n], env = new double[n];
+            Alt[] alt = new Alt[n];
             Map<String, Integer> index = new HashMap<>();
-            for (int i = 0; i < f.vars().size(); i++) {
+            for (int i = 0; i < n; i++) {
                 Var v = f.vars().get(i);
                 index.put(v.id(), i);
                 double lo = v.min(), hi = v.max();
                 if (v.below() != null && index.containsKey(v.below())) hi = Math.min(hi, env[index.get(v.below())] - 1);
-                double x = lo >= hi ? lo : lo + r.nextDouble() * (hi - lo);
-                double scale = Math.pow(10, v.dp());
-                x = Math.round(x * scale) / scale;
-                env[i] = x;
-                shown.add(format(x, v.dp()));
+                raw[i] = lo >= hi ? lo : lo + r.nextDouble() * (hi - lo);
+                // 1.4.2: often shown in another unit, so it has to be converted before it goes into the formula
+                if (!v.alts().isEmpty() && r.nextDouble() < CONVERT) alt[i] = v.alts().get(r.nextInt(v.alts().size()));
+                env[i] = shownValue(raw[i], v, alt[i]);
+            }
+            // at least one value to convert, where the formula has any that can be
+            boolean any = false;
+            List<Integer> can = new ArrayList<>();
+            for (int i = 0; i < n; i++) {
+                any |= alt[i] != null;
+                if (!f.vars().get(i).alts().isEmpty()) can.add(i);
+            }
+            if (!any && !can.isEmpty()) {
+                int i = can.get(r.nextInt(can.size()));
+                Var v = f.vars().get(i);
+                alt[i] = v.alts().get(r.nextInt(v.alts().size()));
+                env[i] = shownValue(raw[i], v, alt[i]);
+            }
+            List<String> shown = new ArrayList<>(), units = new ArrayList<>();
+            List<Boolean> conv = new ArrayList<>();
+            for (int i = 0; i < n; i++) {
+                Var v = f.vars().get(i);
+                if (alt[i] == null) {
+                    shown.add(format(env[i], v.dp()));
+                    units.add(v.unit());
+                    conv.add(false);
+                } else {
+                    shown.add(format(Math.round(((env[i] - alt[i].o()) / alt[i].f()) * Math.pow(10, alt[i].dp())) / Math.pow(10, alt[i].dp()), alt[i].dp()));
+                    units.add(alt[i].unit());
+                    conv.add(true);
+                }
             }
             double a = f.expr().eval(env);
-            if (Double.isFinite(a)) return new Puzzle(f, List.copyOf(shown), a);
+            if (Double.isFinite(a)) return new Puzzle(f, List.copyOf(shown), List.copyOf(units), List.copyOf(conv), a);
         }
         return null;
+    }
+
+    /** The value, rounded as it is shown (in its own unit, or in the other one), back in the formula's unit. */
+    private static double shownValue(double x, Var v, @Nullable Alt a) {
+        if (a == null) {
+            double scale = Math.pow(10, v.dp());
+            return Math.round(x * scale) / scale;
+        }
+        double scale = Math.pow(10, a.dp());
+        double inAlt = Math.round(((x - a.o()) / a.f()) * scale) / scale;
+        return inAlt * a.f() + a.o();
     }
 
     /** Whether {@code given} answers the puzzle: within 1 %, or within the formula's absolute tolerance. */
