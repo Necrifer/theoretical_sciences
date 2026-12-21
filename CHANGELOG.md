@@ -2,6 +2,28 @@
 
 ## 1.4.2: Creative items, buildings underground and storage blocks
 
+### The World Tree, three times as large
+* **Hyperdimensional Reality is 1536 blocks high** (was 512), and its World Tree is three times its old size: the trunk
+  climbs to Y 1250 (was 430) and is nearly 150 blocks across at its foot (was 52), hollow, with a nine block shell
+  around its glowing heart. Twelve great limbs (was nine) branch four times and reach nearly 3000 blocks out, under a
+  crown that reaches the top of the dimension; twelve roots (was nine) sprawl up to 870 blocks over the ocean, kinked
+  like real roots. 4536 bubble universes hang from its branches (was 3402).
+* The arrival ring around the trunk is wider to match, and travellers land on it.
+* Chunks already generated keep the old tree. Reset the dimension to see the new one whole.
+
+### Initiate Meltdown
+* **Every machine that can melt down (130 of them) has an Initiate Meltdown button**: under its physics or tuning
+  panel, or in the top bar of its console. It opens the machine's own formula, from the science it runs on (the
+  Tokamak's Lawson triple product, the Cyclotron's frequency, the Fractionation Spire's Fenske equation, the Gene Pool
+  Bench's genetic drift, the Cantor Diagonalizer's vanishing length and so on), with a short line on what it means
+  and every value it needs.
+* The right answer (within 1 %) makes the containment fail at once: the usual alarms, then the machine's own hazard,
+  and it needs recalibrating afterwards, like any failed machine. Proof Certificates do not catch a meltdown set off
+  on purpose. A wrong answer draws new values. The server checks the answer again itself.
+* Not needed for progression: it is there for modpacks that want a reactor to go up on cue.
+* The formulas live in `data/theoreticalsciences/ts_meltdown/formulas.json`, made by `tools/meltdown_formulas.py`.
+
+
 ### Creative items are made only in the Core's Forge
 * **Every other recipe for the creative items the Core's Forge makes is removed.** The Forge makes every mod's creative
   items (and Avaritia's infinity gear) from Simulated Universes, but other recipes skipped it: Avaritia's Extreme

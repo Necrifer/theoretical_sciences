@@ -1,0 +1,128 @@
+package com.theoreticalsciences.machine.tuning;
+
+import com.google.gson.JsonArray;
+import com.google.gson.JsonElement;
+import com.google.gson.JsonObject;
+import com.google.gson.JsonParser;
+import com.theoreticalsciences.TheoreticalSciences;
+import com.theoreticalsciences.machine.physics.Expr;
+
+import javax.annotation.Nullable;
+import java.io.InputStream;
+import java.io.InputStreamReader;
+import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Locale;
+import java.util.Map;
+import java.util.Random;
+
+/**
+ * 1.4.2: the formula each machine asks before it melts down on purpose (data/theoreticalsciences/ts_meltdown/formulas.json,
+ * read from the mod jar on both sides, so the screen and the server agree; made by tools/meltdown_formulas.py).
+ * <p>A puzzle is drawn from a seed: every input at random inside its range, rounded as it is shown, and the answer
+ * worked out from those shown values. The client picks the seed and sends it back with the answer; the server draws
+ * the same puzzle again and checks. Anything within 1 % (or the formula's own absolute tolerance) counts.
+ */
+public final class MeltdownFormulas {
+    public record Var(String id, String sym, String name, String unit, double min, double max, int dp, @Nullable String below) {}
+
+    public record Formula(String machine, String concept, String ask, String unit, String lhs, String rhs, Expr expr, double abs, List<Var> vars) {}
+
+    /** One drawn puzzle: the shown value of each input (as text, in order) and the answer. */
+    public record Puzzle(Formula formula, List<String> shown, double answer) {}
+
+    private static Map<String, Formula> formulas;
+
+    private MeltdownFormulas() {}
+
+    private static synchronized Map<String, Formula> all() {
+        if (formulas != null) return formulas;
+        Map<String, Formula> out = new HashMap<>();
+        try (InputStream in = MeltdownFormulas.class.getResourceAsStream("/data/theoreticalsciences/ts_meltdown/formulas.json")) {
+            if (in == null) throw new IllegalStateException("formulas.json is missing");
+            JsonArray arr = JsonParser.parseReader(new InputStreamReader(in, StandardCharsets.UTF_8)).getAsJsonArray();
+            for (JsonElement e : arr) {
+                JsonObject o = e.getAsJsonObject();
+                String machine = o.get("machine").getAsString();
+                try {
+                    List<Var> vars = new ArrayList<>();
+                    Map<String, Integer> slots = new LinkedHashMap<>();
+                    for (JsonElement ve : o.getAsJsonArray("vars")) {
+                        JsonObject v = ve.getAsJsonObject();
+                        String id = v.get("id").getAsString();
+                        slots.put(id, slots.size());
+                        vars.add(new Var(id, v.get("sym").getAsString(), v.get("name").getAsString(), v.get("unit").getAsString(),
+                                v.get("min").getAsDouble(), v.get("max").getAsDouble(), v.get("dp").getAsInt(),
+                                v.has("below") ? v.get("below").getAsString() : null));
+                    }
+                    out.put(machine, new Formula(machine, o.get("concept").getAsString(), o.get("ask").getAsString(), o.get("unit").getAsString(),
+                            o.get("lhs").getAsString(), o.get("rhs").getAsString(), Expr.parse(o.get("expr").getAsString(), slots),
+                            o.has("abs") ? o.get("abs").getAsDouble() : 0, List.copyOf(vars)));
+                } catch (RuntimeException bad) {
+                    TheoreticalSciences.LOGGER.error("Theoretical Sciences: meltdown formula for {} is broken: {}", machine, bad.getMessage());
+                }
+            }
+        } catch (Exception e) {
+            TheoreticalSciences.LOGGER.error("Theoretical Sciences: could not read the meltdown formulas", e);
+        }
+        formulas = out;
+        return out;
+    }
+
+    @Nullable
+    public static Formula of(String machine) {
+        return all().get(machine);
+    }
+
+    /** The puzzle a seed gives for this machine; null if it has no formula. Draws again (seed + 1, ...) if the answer is not a number. */
+    @Nullable
+    public static Puzzle draw(String machine, long seed) {
+        Formula f = of(machine);
+        if (f == null) return null;
+        for (int attempt = 0; attempt < 16; attempt++) {
+            Random r = new Random(seed * 31 + attempt);
+            double[] env = new double[f.vars().size()];
+            List<String> shown = new ArrayList<>();
+            Map<String, Integer> index = new HashMap<>();
+            for (int i = 0; i < f.vars().size(); i++) {
+                Var v = f.vars().get(i);
+                index.put(v.id(), i);
+                double lo = v.min(), hi = v.max();
+                if (v.below() != null && index.containsKey(v.below())) hi = Math.min(hi, env[index.get(v.below())] - 1);
+                double x = lo >= hi ? lo : lo + r.nextDouble() * (hi - lo);
+                double scale = Math.pow(10, v.dp());
+                x = Math.round(x * scale) / scale;
+                env[i] = x;
+                shown.add(format(x, v.dp()));
+            }
+            double a = f.expr().eval(env);
+            if (Double.isFinite(a)) return new Puzzle(f, List.copyOf(shown), a);
+        }
+        return null;
+    }
+
+    /** Whether {@code given} answers the puzzle: within 1 %, or within the formula's absolute tolerance. */
+    public static boolean correct(Puzzle p, double given) {
+        if (!Double.isFinite(given)) return false;
+        double tol = Math.max(0.01 * Math.abs(p.answer()), p.formula().abs());
+        return Math.abs(given - p.answer()) <= tol + 1e-12;
+    }
+
+    /** Reads what the player typed: plain numbers, a comma for the decimal point, and 3.2e9 or 3.2×10^9 for powers of ten. */
+    public static double parse(String s) {
+        String t = s.trim().replace(" ", "").replace(",", ".").replace("−", "-");
+        t = t.replace("×10^", "e").replace("x10^", "e").replace("*10^", "e");
+        try {
+            return Double.parseDouble(t);
+        } catch (NumberFormatException e) {
+            return Double.NaN;
+        }
+    }
+
+    public static String format(double x, int dp) {
+        return String.format(Locale.ROOT, "%." + Math.max(0, dp) + "f", x);
+    }
+}
