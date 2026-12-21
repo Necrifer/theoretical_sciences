@@ -24,6 +24,16 @@
 * A transceiver keeps working exactly as before until its settings are changed. On one that has been set up, sneak and
   use with the tuner swaps every sending side with every receiving one.
 
+### Answers: plain units and significant figures
+* **No answer or value is in a unit with a power of ten in it any more** ("10⁻²⁵ kg/m³", "10²⁶ W"): 18 meltdown
+  answers, 53 meltdown values and 25 research puzzles now use the plain unit, and a very large or small number is
+  written as 4.56 × 10⁻²⁶ (typed 4.56e-26).
+* **Every question says how precise the answer must be**: to 3 significant figures (one unit in the third figure
+  either way counts, so 4.56e-26 takes 4.55e-26 to 4.57e-26), or as a whole number where the answer is a count.
+  Before, anything within 1 % counted.
+* Fixed four research puzzles (Frame Dragging, Fusion Ignition, Nuclear Isomers, Planetary Geology) whose answer was
+  divided by a random number while the question asked for it in a fixed unit.
+
 ### Research puzzles: other units
 * Step 2 of a research derivation now first lists each given term, what it is and the unit it usually takes, then
   asks the question.

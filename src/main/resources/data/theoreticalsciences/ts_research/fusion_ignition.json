@@ -26,21 +26,19 @@
   "name": "Fusion power density",
   "lhs": "P",
   "form": "n ^ 2 / 4 * σ * E",
-  "expr": "n ^ 2 / 4 * s * E / u",
-  "ask": "Find P in MW/m³ (u = @{u}) for n = @{n} /m³, s = @{s} m³/s (the reactivity near 15 keV) and E = @{E} J (17.6 MeV).",
+  "expr": "n ^ 2 / 4 * s * E / 1000000",
+  "ask": "Find P in MW/m³ for n = @{n} /m³, s = @{s} m³/s (the reactivity near 15 keV) and E = @{E} J (17.6 MeV).",
   "vars": {
    "P": "power density (MW/m³)",
    "n": "ions per m³",
    "σ": "reactivity ⟨σv⟩",
    "s": "reactivity (m³/s)",
-   "E": "energy per reaction (J)",
-   "u": "10⁶"
+   "E": "energy per reaction (J)"
   },
   "given": {
    "n": 1e+20,
    "s": 3e-22,
-   "E": 2.82e-12,
-   "u": 1000000.0
+   "E": 2.82e-12
   },
   "unit": "MW/m³",
   "method": "Half the ions are deuterium and half tritium: n/2 of each, so the rate per volume is (n/2)²⟨σv⟩.",
@@ -64,11 +62,6 @@
     1.69e-12,
     3.95e-12,
     1e-14
-   ],
-   "u": [
-    600000.0,
-    1400000.0,
-    10000.0
    ]
   }
  },

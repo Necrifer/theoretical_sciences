@@ -29,10 +29,26 @@ public class MeltdownScreen extends Screen {
         List<String> rhs = null;
         if (value != null) {
             rhs = new ArrayList<>();
-            if (value.startsWith("-")) {
+            String v = value;
+            if (v.startsWith("-")) {
                 rhs.add("-");
-                rhs.add(value.substring(1));
-            } else rhs.add(value);
+                v = v.substring(1);
+            }
+            int e = v.indexOf('e');
+            if (e > 0) {
+                // 3.20e26 is written 3.20 × 10²⁶
+                rhs.add(v.substring(0, e));
+                rhs.add("*");
+                rhs.add("10");
+                rhs.add("^");
+                String ex = v.substring(e + 1);
+                if (ex.startsWith("-")) {
+                    rhs.add("(");
+                    rhs.add("-");
+                    rhs.add(ex.substring(1));
+                    rhs.add(")");
+                } else rhs.add(ex);
+            } else rhs.add(v);
         }
         MathTypeset.Box b;
         if (rhs == null) {
@@ -93,7 +109,7 @@ public class MeltdownScreen extends Screen {
         answer = new EditBox(font, x + 10, ay, 150, 16, Component.translatable("gui.theoreticalsciences.meltdown_answer"));
         answer.setMaxLength(32);
         answer.setValue(typed);
-        answer.setHint(Component.translatable("gui.theoreticalsciences.meltdown_answer").withStyle(ChatFormatting.DARK_GRAY));
+        answer.setHint(Component.translatable("puzzle.theoreticalsciences.answer_example").withStyle(ChatFormatting.DARK_GRAY));
         addRenderableWidget(answer);
         setInitialFocus(answer);
         addRenderableWidget(HoloButton.of(x + W - 170, y + H - 24, 80, 16, Component.translatable("gui.theoreticalsciences.meltdown_confirm").withStyle(ChatFormatting.RED),
@@ -200,8 +216,9 @@ public class MeltdownScreen extends Screen {
             if (!unit.isEmpty()) g.drawString(font, font.plainSubstrByWidth(unit, Math.max(0, colW - (int) bw - 8)), cx + (int) bw + 4, cy + 1, 0xFFFFD0C0, false);
         }
         int ay = y + H - 62;
-        Component find = f.unit().isEmpty() ? Component.translatable("gui.theoreticalsciences.meltdown_find_plain", f.ask())
-                : Component.translatable("gui.theoreticalsciences.meltdown_find", f.ask(), f.unit());
+        String fk = f.exact() ? "gui.theoreticalsciences.meltdown_find_exact" : "gui.theoreticalsciences.meltdown_find";
+        Component find = f.unit().isEmpty() ? Component.translatable(fk + "_plain", f.ask(), MeltdownFormulas.SIG_FIGS)
+                : Component.translatable(fk, f.ask(), f.unit(), MeltdownFormulas.SIG_FIGS);
         g.drawString(font, font.plainSubstrByWidth(find.getString(), W - 20), x + 10, ay - 13, 0xFFFFC080, false);
         g.drawString(font, f.unit(), x + 166, ay + 4, 0xFFC8B8B8, false);
         g.drawString(font, Component.translatable("gui.theoreticalsciences.meltdown_hint"), x + 10, ay + 20, 0xFF706060, false);

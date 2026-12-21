@@ -25,35 +25,27 @@
   "name": "Dirac quantisation",
   "lhs": "g",
   "form": "2 * π * ħ / q",
-  "expr": "h / q * u",
-  "ask": "Find g in units of 10⁻¹⁵ Wb (u = @{u}) with h = 6.626e-34 J·s and q = 1.602e-19 C.",
+  "expr": "h / q",
+  "ask": "Find g with h = 6.626e-34 J·s and q = 1.602e-19 C.",
   "vars": {
    "g": "magnetic charge (10⁻¹⁵ Wb)",
    "π": "pi",
    "ħ": "reduced Planck constant",
    "h": "Planck constant (2πħ)",
-   "q": "elementary charge (C)",
-   "u": "10¹⁵"
+   "q": "elementary charge (C)"
   },
   "given": {
    "h": 6.626e-34,
-   "q": 1.602e-19,
-   "u": 1000000000000000.0
+   "q": 1.602e-19
   },
-  "unit": "×10⁻¹⁵ Wb",
+  "unit": "Wb",
   "method": "An electron carried round the monopole must come back with the same phase: q·g/ħ must be a whole multiple of 2π.",
   "distractors": [
    "2",
    "π",
    "c"
   ],
-  "vary": {
-   "u": [
-    600000000000000.0,
-    1400000000000000.0,
-    10000000000000.0
-   ]
-  }
+  "vary": {}
  },
  "category": "physics"
 }

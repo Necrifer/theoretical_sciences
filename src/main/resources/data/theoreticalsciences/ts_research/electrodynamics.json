@@ -25,8 +25,8 @@
   "name": "Speed of light from the vacuum",
   "lhs": "c",
   "form": "1 / sqrt ( μ0 * ε0 )",
-  "expr": "1 / ( m * e ) ^ 0.5 / 1000000",
-  "ask": "Find c in units of 10⁶ m/s, with m = @{m} H/m for μ0 and e = 8.854e-12 F/m for ε0.",
+  "expr": "1 / ( m * e ) ^ 0.5",
+  "ask": "Find c, with m = @{m} H/m for μ0 and e = 8.854e-12 F/m for ε0.",
   "vars": {
    "c": "wave speed (10⁶ m/s)",
    "μ0": "permeability of the vacuum",
@@ -38,7 +38,7 @@
    "m": 1.2566e-06,
    "e": 8.854e-12
   },
-  "unit": "×10⁶ m/s",
+  "unit": "m/s",
   "method": "From the curl equations in empty space, each field obeys the wave equation with speed² = 1/(μ0 ε0).",
   "distractors": [
    "2",

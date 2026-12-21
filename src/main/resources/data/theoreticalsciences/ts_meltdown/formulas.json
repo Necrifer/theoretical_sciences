@@ -59,19 +59,21 @@
     "id": "G",
     "sym": "G",
     "name": "gravitational constant",
-    "unit": "kpc·(km/s)²/(10¹⁰ M☉)",
-    "min": 43009,
-    "max": 43009,
-    "dp": 0
+    "unit": "kpc·(km/s)²/M☉",
+    "min": 4.3009e-06,
+    "max": 4.3009e-06,
+    "dp": 0,
+    "sig": 5
    },
    {
     "id": "M",
     "sym": "M",
     "name": "halo mass inside the orbit",
-    "unit": "10¹⁰ M☉",
-    "min": 10,
-    "max": 200,
-    "dp": 0
+    "unit": "M☉",
+    "min": 100000000000.0,
+    "max": 2000000000000.0,
+    "dp": 0,
+    "sig": 3
    },
    {
     "id": "r",
@@ -237,29 +239,31 @@
   "machine": "universe_forge",
   "concept": "A universe expanding at rate H is flat only at the critical density.",
   "ask": "the critical density ρ_c",
-  "unit": "10⁻²⁵ kg/m³",
+  "unit": "kg/m³",
   "lhs": "ρ _ c",
   "rhs": "3 * H ^ 2 / ( 8 * π * G )",
-  "expr": "3*H^2/(8*pi*G)",
+  "expr": "(3*(H*1e18)^2/(8*pi*(G*1e11)))*1e-25",
   "abs": 0.0,
   "vars": [
    {
     "id": "H",
     "sym": "H",
     "name": "expansion rate",
-    "unit": "10⁻¹⁸ 1/s",
-    "min": 1.5,
-    "max": 2.5,
-    "dp": 2
+    "unit": "1/s",
+    "min": 1.5e-18,
+    "max": 2.5e-18,
+    "dp": 2,
+    "sig": 3
    },
    {
     "id": "G",
     "sym": "G",
     "name": "gravitational constant",
-    "unit": "10⁻¹¹ m³/(kg·s²)",
-    "min": 6.674,
-    "max": 6.674,
-    "dp": 3
+    "unit": "m³/(kg·s²)",
+    "min": 6.674e-11,
+    "max": 6.674e-11,
+    "dp": 3,
+    "sig": 4
    }
   ]
  },
@@ -267,20 +271,21 @@
   "machine": "matrioshka_brain",
   "concept": "Erasing one bit of memory costs at least this much heat: the Landauer limit.",
   "ask": "the energy per bit erased",
-  "unit": "10⁻²³ J",
+  "unit": "J",
   "lhs": "E",
   "rhs": "k _ B * T * ln ( 2 )",
-  "expr": "k*T*ln(2)",
+  "expr": "((k*1e23)*T*ln(2))*1e-23",
   "abs": 0.0,
   "vars": [
    {
     "id": "k",
     "sym": "k _ B",
     "name": "Boltzmann's constant",
-    "unit": "10⁻²³ J/K",
-    "min": 1.381,
-    "max": 1.381,
-    "dp": 3
+    "unit": "J/K",
+    "min": 1.381e-23,
+    "max": 1.381e-23,
+    "dp": 3,
+    "sig": 4
    },
    {
     "id": "T",
@@ -305,29 +310,31 @@
   "machine": "dyson_array",
   "concept": "A star's light spreads over a sphere; a collector at distance d gets this much per square metre.",
   "ask": "the flux F",
-  "unit": "10⁴ W/m²",
+  "unit": "W/m²",
   "lhs": "F",
   "rhs": "L / ( 4 * π * r ^ 2 )",
-  "expr": "L/(4*pi*d^2)",
+  "expr": "((L*1e-26)/(4*pi*(d*1e-11)^2))*1e4",
   "abs": 0.0,
   "vars": [
    {
     "id": "L",
     "sym": "L",
     "name": "luminosity of the star",
-    "unit": "10²⁶ W",
-    "min": 1,
-    "max": 10,
-    "dp": 2
+    "unit": "W",
+    "min": 1e+26,
+    "max": 1e+27,
+    "dp": 2,
+    "sig": 4
    },
    {
     "id": "d",
     "sym": "r",
     "name": "distance from the star",
-    "unit": "10¹¹ m",
-    "min": 0.5,
-    "max": 3,
-    "dp": 2
+    "unit": "m",
+    "min": 50000000000.0,
+    "max": 300000000000.0,
+    "dp": 2,
+    "sig": 3
    }
   ]
  },
@@ -335,10 +342,10 @@
   "machine": "annihilation_reactor",
   "concept": "Matter meeting the same mass of antimatter turns all of both into energy.",
   "ask": "the energy released",
-  "unit": "10¹⁶ J",
+  "unit": "J",
   "lhs": "E",
   "rhs": "2 * m * c ^ 2",
-  "expr": "2*m*c2",
+  "expr": "(2*m*(c2*1e-16))*1e16",
   "abs": 0.0,
   "vars": [
    {
@@ -362,10 +369,11 @@
     "id": "c2",
     "sym": "c ^ 2",
     "name": "light speed squared",
-    "unit": "10¹⁶ m²/s²",
-    "min": 8.988,
-    "max": 8.988,
-    "dp": 3
+    "unit": "m²/s²",
+    "min": 8.988e+16,
+    "max": 8.988e+16,
+    "dp": 3,
+    "sig": 4
    }
   ]
  },
@@ -373,29 +381,31 @@
   "machine": "neutron_star_forge",
   "concept": "A neutron star packs more than the Sun's mass into a ball the size of a city.",
   "ask": "the mean density ρ",
-  "unit": "10¹⁸ kg/m³",
+  "unit": "kg/m³",
   "lhs": "ρ",
   "rhs": "M / ( 4 / 3 * π * R ^ 3 )",
-  "expr": "M/(4/3*pi*R^3)",
+  "expr": "((M*1e-30)/(4/3*pi*(R*1e-4)^3))*1e18",
   "abs": 0.0,
   "vars": [
    {
     "id": "M",
     "sym": "M",
     "name": "mass",
-    "unit": "10³⁰ kg",
-    "min": 2.4,
-    "max": 4.4,
-    "dp": 2
+    "unit": "kg",
+    "min": 2.4e+30,
+    "max": 4.4e+30,
+    "dp": 2,
+    "sig": 3
    },
    {
     "id": "R",
     "sym": "R",
     "name": "radius",
-    "unit": "10⁴ m",
-    "min": 1.0,
-    "max": 1.4,
-    "dp": 2
+    "unit": "m",
+    "min": 10000.0,
+    "max": 14000.0,
+    "dp": 2,
+    "sig": 3
    }
   ]
  },
@@ -403,20 +413,21 @@
   "machine": "wormhole_projector",
   "concept": "Holding a wormhole's throat open takes negative mass, more the wider the throat.",
   "ask": "the size of the negative mass needed",
-  "unit": "10²⁶ kg",
+  "unit": "kg",
   "lhs": "M",
   "rhs": "c ^ 2 * b / ( 2 * G )",
-  "expr": "k*b",
+  "expr": "((k*1e-26)*b)*1e26",
   "abs": 0.0,
   "vars": [
    {
     "id": "k",
     "sym": "c ^ 2 / ( 2 * G )",
     "name": "light speed squared over twice G",
-    "unit": "10²⁶ kg/m",
-    "min": 6.733,
-    "max": 6.733,
-    "dp": 3
+    "unit": "kg/m",
+    "min": 6.733e+26,
+    "max": 6.733e+26,
+    "dp": 3,
+    "sig": 4
    },
    {
     "id": "b",
@@ -515,10 +526,10 @@
   "machine": "reality_compiler",
   "concept": "No computer of mass m can process more than mc²/h bits a second: Bremermann's limit.",
   "ask": "the largest rate of computation",
-  "unit": "10⁵⁰ bits/s",
+  "unit": "bits/s",
   "lhs": "R",
   "rhs": "m * c ^ 2 / h",
-  "expr": "m*k",
+  "expr": "(m*(k*1e-50))*1e50",
   "abs": 0.0,
   "vars": [
    {
@@ -542,10 +553,11 @@
     "id": "k",
     "sym": "c ^ 2 / h",
     "name": "light speed squared over Planck's constant",
-    "unit": "10⁵⁰ 1/(kg·s)",
-    "min": 1.356,
-    "max": 1.356,
-    "dp": 3
+    "unit": "1/(kg·s)",
+    "min": 1.356e+50,
+    "max": 1.356e+50,
+    "dp": 3,
+    "sig": 4
    }
   ]
  },
@@ -574,47 +586,51 @@
   "machine": "omnilex_engine",
   "concept": "The fine structure constant sets how strongly light and charge couple; the Omnilex rewrites it by changing the charge.",
   "ask": "the coupling α",
-  "unit": "10⁻³",
+  "unit": "",
   "lhs": "α",
   "rhs": "e ^ 2 / ( 4 * π * ε _ 0 * ħ * c )",
-  "expr": "1000*e^2/(4*pi*eps*hb*c)",
+  "expr": "(1000*(e*1e19)^2/(4*pi*(eps*1e12)*(hb*1e34)*(c*1e-8)))*1e-3",
   "abs": 0.0,
   "vars": [
    {
     "id": "e",
     "sym": "e",
     "name": "charge of the electron here",
-    "unit": "10⁻¹⁹ C",
-    "min": 1.0,
-    "max": 2.5,
-    "dp": 3
+    "unit": "C",
+    "min": 1e-19,
+    "max": 2.5e-19,
+    "dp": 3,
+    "sig": 4
    },
    {
     "id": "eps",
     "sym": "ε _ 0",
     "name": "vacuum permittivity",
-    "unit": "10⁻¹² F/m",
-    "min": 8.854,
-    "max": 8.854,
-    "dp": 3
+    "unit": "F/m",
+    "min": 8.854e-12,
+    "max": 8.854e-12,
+    "dp": 3,
+    "sig": 4
    },
    {
     "id": "hb",
     "sym": "ħ",
     "name": "reduced Planck constant",
-    "unit": "10⁻³⁴ J·s",
-    "min": 1.055,
-    "max": 1.055,
-    "dp": 3
+    "unit": "J·s",
+    "min": 1.055e-34,
+    "max": 1.055e-34,
+    "dp": 3,
+    "sig": 4
    },
    {
     "id": "c",
     "sym": "c",
     "name": "light speed",
-    "unit": "10⁸ m/s",
-    "min": 2.998,
-    "max": 2.998,
-    "dp": 3
+    "unit": "m/s",
+    "min": 299800000.0,
+    "max": 299800000.0,
+    "dp": 3,
+    "sig": 4
    }
   ]
  },
@@ -662,19 +678,21 @@
     "id": "k",
     "sym": "k _ B",
     "name": "Boltzmann's constant",
-    "unit": "keV/(10⁷ K)",
-    "min": 0.8617,
-    "max": 0.8617,
-    "dp": 4
+    "unit": "keV/K",
+    "min": 8.617e-08,
+    "max": 8.617e-08,
+    "dp": 0,
+    "sig": 4
    },
    {
     "id": "T",
     "sym": "T",
     "name": "temperature",
-    "unit": "10⁷ K",
-    "min": 1,
-    "max": 15,
-    "dp": 1
+    "unit": "K",
+    "min": 10000000.0,
+    "max": 150000000.0,
+    "dp": 0,
+    "sig": 3
    }
   ]
  },
@@ -782,17 +800,18 @@
   "unit": "GHz",
   "lhs": "f _ p",
   "rhs": "8.98 * sqrt ( n _ e )",
-  "expr": "8.98*sqrt(n)",
+  "expr": "8.98*sqrt((n*1e-18))",
   "abs": 0.0,
   "vars": [
    {
     "id": "n",
     "sym": "n _ e",
     "name": "electron density",
-    "unit": "10¹⁸ 1/m³",
-    "min": 0.1,
-    "max": 100,
-    "dp": 1
+    "unit": "1/m³",
+    "min": 1e+17,
+    "max": 1e+20,
+    "dp": 1,
+    "sig": 4
    }
   ]
  },
@@ -1801,7 +1820,7 @@
   "unit": "K",
   "lhs": "T",
   "rhs": "( C * S / σ ) ^ ( 1 / 4 )",
-  "expr": "(C*S/(sig*1e-8))^0.25",
+  "expr": "(C*S/((sig*1e8)*1e-8))^0.25",
   "abs": 0.0,
   "vars": [
    {
@@ -1840,10 +1859,11 @@
     "id": "sig",
     "sym": "σ",
     "name": "Stefan Boltzmann constant",
-    "unit": "10⁻⁸ W/(m²·K⁴)",
-    "min": 5.67,
-    "max": 5.67,
-    "dp": 2
+    "unit": "W/(m²·K⁴)",
+    "min": 5.67e-08,
+    "max": 5.67e-08,
+    "dp": 2,
+    "sig": 3
    }
   ]
  },
@@ -2081,20 +2101,21 @@
   "machine": "laser_interferometer",
   "concept": "A passing gravitational wave stretches each arm by a tiny fraction h, the strain.",
   "ask": "the change in arm length ΔL",
-  "unit": "10⁻¹⁸ m",
+  "unit": "m",
   "lhs": "ΔL",
   "rhs": "h * L",
-  "expr": "h*L",
+  "expr": "((h*1e21)*L)*1e-18",
   "abs": 0.0,
   "vars": [
    {
     "id": "h",
     "sym": "h",
     "name": "strain",
-    "unit": "10⁻²¹",
-    "min": 0.5,
-    "max": 5,
-    "dp": 2
+    "unit": "",
+    "min": 5e-22,
+    "max": 5e-21,
+    "dp": 2,
+    "sig": 3
    },
    {
     "id": "L",
@@ -2119,10 +2140,10 @@
   "machine": "pound_rebka_tower",
   "concept": "Light climbing out of gravity loses a little frequency: the gravitational redshift.",
   "ask": "the fractional shift Δf/f",
-  "unit": "10⁻¹⁵",
+  "unit": "",
   "lhs": "Δf / f",
   "rhs": "g * h / c ^ 2",
-  "expr": "g*h/(c2*10)",
+  "expr": "(g*h/((c2*1e-16)*10))*1e-15",
   "abs": 0.0,
   "vars": [
    {
@@ -2167,10 +2188,11 @@
     "id": "c2",
     "sym": "c ^ 2",
     "name": "light speed squared",
-    "unit": "10¹⁶ m²/s²",
-    "min": 8.988,
-    "max": 8.988,
-    "dp": 3
+    "unit": "m²/s²",
+    "min": 8.988e+16,
+    "max": 8.988e+16,
+    "dp": 3,
+    "sig": 4
    }
   ]
  },
@@ -2181,17 +2203,18 @@
   "unit": "µm²/s",
   "lhs": "D",
   "rhs": "k _ B * T / ( 6 * π * η * r )",
-  "expr": "k*1e-23*T/(6*pi*eta*1e-3*r*1e-6)*1e12",
+  "expr": "(k*1e23)*1e-23*T/(6*pi*eta*1e-3*r*1e-6)*1e12",
   "abs": 0.0,
   "vars": [
    {
     "id": "k",
     "sym": "k _ B",
     "name": "Boltzmann's constant",
-    "unit": "10⁻²³ J/K",
-    "min": 1.381,
-    "max": 1.381,
-    "dp": 3
+    "unit": "J/K",
+    "min": 1.381e-23,
+    "max": 1.381e-23,
+    "dp": 3,
+    "sig": 4
    },
    {
     "id": "T",
@@ -2275,17 +2298,18 @@
   "unit": "MHz",
   "lhs": "f",
   "rhs": "q * B / ( 2 * π * m )",
-  "expr": "qm*B/(2*pi)",
+  "expr": "(qm*1e-6)*B/(2*pi)",
   "abs": 0.0,
   "vars": [
    {
     "id": "qm",
     "sym": "q / m",
     "name": "charge over mass (a proton)",
-    "unit": "10⁶ C/kg",
-    "min": 95.79,
-    "max": 95.79,
-    "dp": 2
+    "unit": "C/kg",
+    "min": 95790000.0,
+    "max": 95790000.0,
+    "dp": 2,
+    "sig": 4
    },
    {
     "id": "B",
@@ -2365,26 +2389,28 @@
   "unit": "nm",
   "lhs": "λ",
   "rhs": "h / ( m * v )",
-  "expr": "h*1e-34/(m*1e-27*v)*1e9",
+  "expr": "(h*1e34)*1e-34/((m*1e27)*1e-27*v)*1e9",
   "abs": 0.0,
   "vars": [
    {
     "id": "h",
     "sym": "h",
     "name": "Planck's constant",
-    "unit": "10⁻³⁴ J·s",
-    "min": 6.626,
-    "max": 6.626,
-    "dp": 3
+    "unit": "J·s",
+    "min": 6.626e-34,
+    "max": 6.626e-34,
+    "dp": 3,
+    "sig": 4
    },
    {
     "id": "m",
     "sym": "m",
     "name": "neutron mass",
-    "unit": "10⁻²⁷ kg",
-    "min": 1.675,
-    "max": 1.675,
-    "dp": 3
+    "unit": "kg",
+    "min": 1.675e-27,
+    "max": 1.675e-27,
+    "dp": 3,
+    "sig": 4
    },
    {
     "id": "v",
@@ -2479,10 +2505,10 @@
   "machine": "accretion_disk_reactor",
   "concept": "Matter falling into a black hole shines away a fraction η of its mass energy.",
   "ask": "the luminosity L",
-  "unit": "10³¹ W",
+  "unit": "W",
   "lhs": "L",
   "rhs": "η * ṁ * c ^ 2",
-  "expr": "eta*Md*c2",
+  "expr": "(eta*(Md*1e-15)*(c2*1e-16))*1e31",
   "abs": 0.0,
   "vars": [
    {
@@ -2498,19 +2524,21 @@
     "id": "Md",
     "sym": "ṁ",
     "name": "infall rate",
-    "unit": "10¹⁵ kg/s",
-    "min": 0.1,
-    "max": 10,
-    "dp": 2
+    "unit": "kg/s",
+    "min": 100000000000000.0,
+    "max": 1e+16,
+    "dp": 2,
+    "sig": 4
    },
    {
     "id": "c2",
     "sym": "c ^ 2",
     "name": "light speed squared",
-    "unit": "10¹⁶ m²/s²",
-    "min": 8.988,
-    "max": 8.988,
-    "dp": 3
+    "unit": "m²/s²",
+    "min": 8.988e+16,
+    "max": 8.988e+16,
+    "dp": 3,
+    "sig": 4
    }
   ]
  },
@@ -2518,20 +2546,21 @@
   "machine": "tokamak",
   "concept": "A fusion plasma ignites when density, temperature and confinement time together pass the Lawson criterion.",
   "ask": "the triple product",
-  "unit": "10²⁰ keV·s/m³",
+  "unit": "keV·s/m³",
   "lhs": "n * T * τ _ E",
   "rhs": "n * T * τ _ E",
-  "expr": "n*T*tau",
+  "expr": "((n*1e-20)*T*tau)*1e20",
   "abs": 0.0,
   "vars": [
    {
     "id": "n",
     "sym": "n",
     "name": "plasma density",
-    "unit": "10²⁰ 1/m³",
-    "min": 0.5,
-    "max": 3,
-    "dp": 2
+    "unit": "1/m³",
+    "min": 5e+19,
+    "max": 3e+20,
+    "dp": 2,
+    "sig": 3
    },
    {
     "id": "T",
@@ -2576,7 +2605,7 @@
   "unit": "MPa",
   "lhs": "P",
   "rhs": "B ^ 2 / ( 2 * μ _ 0 )",
-  "expr": "B^2/(2*mu)",
+  "expr": "B^2/(2*(mu*1e6))",
   "abs": 0.0,
   "vars": [
    {
@@ -2600,10 +2629,11 @@
     "id": "mu",
     "sym": "μ _ 0",
     "name": "vacuum permeability",
-    "unit": "10⁻⁶ T·m/A",
-    "min": 1.2566,
-    "max": 1.2566,
-    "dp": 4
+    "unit": "T·m/A",
+    "min": 1.2566e-06,
+    "max": 1.2566e-06,
+    "dp": 4,
+    "sig": 5
    }
   ]
  },
@@ -2657,29 +2687,31 @@
   "machine": "burst_observatory",
   "concept": "A gamma ray burst's energy follows from the flux we catch and how far it travelled, if it shone every way.",
   "ask": "the isotropic energy E",
-  "unit": "10⁴⁶ J",
+  "unit": "J",
   "lhs": "E",
   "rhs": "4 * π * r ^ 2 * F",
-  "expr": "4*pi*d^2*F",
+  "expr": "(4*pi*(d*1e-26)^2*(F*1e6))*1e46",
   "abs": 0.0,
   "vars": [
    {
     "id": "d",
     "sym": "r",
     "name": "distance",
-    "unit": "10²⁶ m",
-    "min": 0.1,
-    "max": 3,
-    "dp": 2
+    "unit": "m",
+    "min": 1e+25,
+    "max": 3e+26,
+    "dp": 2,
+    "sig": 3
    },
    {
     "id": "F",
     "sym": "F",
     "name": "fluence caught",
-    "unit": "10⁻⁶ J/m²",
-    "min": 1,
-    "max": 100,
-    "dp": 1
+    "unit": "J/m²",
+    "min": 1e-06,
+    "max": 0.0001,
+    "dp": 1,
+    "sig": 4
    }
   ]
  },
@@ -2690,7 +2722,7 @@
   "unit": "K",
   "lhs": "T",
   "rhs": "( S * ( 1 - A ) / ( 4 * σ ) ) ^ ( 1 / 4 )",
-  "expr": "(S*(1 - A)/(4*sig*1e-8))^0.25",
+  "expr": "(S*(1 - A)/(4*(sig*1e8)*1e-8))^0.25",
   "abs": 0.0,
   "vars": [
    {
@@ -2729,10 +2761,11 @@
     "id": "sig",
     "sym": "σ",
     "name": "Stefan Boltzmann constant",
-    "unit": "10⁻⁸ W/(m²·K⁴)",
-    "min": 5.67,
-    "max": 5.67,
-    "dp": 2
+    "unit": "W/(m²·K⁴)",
+    "min": 5.67e-08,
+    "max": 5.67e-08,
+    "dp": 2,
+    "sig": 3
    }
   ]
  },
@@ -2888,19 +2921,21 @@
     "id": "K",
     "sym": "ħ / ( 2 * π * c * k _ B )",
     "name": "the constants together",
-    "unit": "K/(10²¹ m/s²)",
-    "min": 4.056,
-    "max": 4.056,
-    "dp": 3
+    "unit": "K·s²/m",
+    "min": 4.056e-21,
+    "max": 4.056e-21,
+    "dp": 0,
+    "sig": 4
    },
    {
     "id": "a",
     "sym": "a",
     "name": "acceleration",
-    "unit": "10²¹ m/s²",
-    "min": 0.1,
-    "max": 50,
-    "dp": 1
+    "unit": "m/s²",
+    "min": 1e+20,
+    "max": 5e+22,
+    "dp": 0,
+    "sig": 3
    }
   ]
  },
@@ -2911,17 +2946,18 @@
   "unit": "s",
   "lhs": "t",
   "rhs": "5120 * π * G ^ 2 * M ^ 3 / ( ħ * c ^ 4 )",
-  "expr": "k*1e-17*M^3",
+  "expr": "(k*1e17)*1e-17*M^3",
   "abs": 0.0,
   "vars": [
    {
     "id": "k",
     "sym": "5120 * π * G ^ 2 / ( ħ * c ^ 4 )",
     "name": "the constants together",
-    "unit": "10⁻¹⁷ s/kg³",
-    "min": 8.41,
-    "max": 8.41,
-    "dp": 2
+    "unit": "s/kg³",
+    "min": 8.41e-17,
+    "max": 8.41e-17,
+    "dp": 2,
+    "sig": 3
    },
    {
     "id": "M",
@@ -3154,17 +3190,18 @@
   "unit": "1/s",
   "lhs": "k",
   "rhs": "A * exp ( - E _ a / ( R * T ) )",
-  "expr": "A*1e6*exp(-Ea*1000/(8.314*T))",
+  "expr": "(A*1e-6)*1e6*exp(-Ea*1000/(8.314*T))",
   "abs": 0.0,
   "vars": [
    {
     "id": "A",
     "sym": "A",
     "name": "pre exponential factor",
-    "unit": "10⁶ 1/s",
-    "min": 1,
-    "max": 10,
-    "dp": 1
+    "unit": "1/s",
+    "min": 1000000.0,
+    "max": 10000000.0,
+    "dp": 1,
+    "sig": 3
    },
    {
     "id": "Ea",
@@ -3328,17 +3365,18 @@
   "unit": "MHz",
   "lhs": "f",
   "rhs": "γ * B / ( 2 * π )",
-  "expr": "gam*B/(2*pi)",
+  "expr": "(gam*1e-6)*B/(2*pi)",
   "abs": 0.0,
   "vars": [
    {
     "id": "gam",
     "sym": "γ",
     "name": "gyromagnetic ratio of hydrogen",
-    "unit": "10⁶ rad/(s·T)",
-    "min": 267.52,
-    "max": 267.52,
-    "dp": 2
+    "unit": "rad/(s·T)",
+    "min": 267520000.0,
+    "max": 267520000.0,
+    "dp": 2,
+    "sig": 5
    },
    {
     "id": "B",
@@ -3366,7 +3404,7 @@
   "unit": "",
   "lhs": "R",
   "rhs": "ρ * v * L / μ",
-  "expr": "rho*v*L/(mu*1e-5)",
+  "expr": "rho*v*L/((mu*1e5)*1e-5)",
   "abs": 0.0,
   "vars": [
    {
@@ -3442,10 +3480,11 @@
     "id": "mu",
     "sym": "μ",
     "name": "air viscosity",
-    "unit": "10⁻⁵ Pa·s",
-    "min": 1.8,
-    "max": 1.8,
-    "dp": 1
+    "unit": "Pa·s",
+    "min": 1.8e-05,
+    "max": 1.8e-05,
+    "dp": 1,
+    "sig": 3
    }
   ]
  },
@@ -3514,47 +3553,51 @@
   "machine": "bussard_ramscoop",
   "concept": "A ramscoop sweeps up the thin gas of space: its mass flow is density times speed times scoop area.",
   "ask": "the mass collected per second",
-  "unit": "10⁻⁴ kg/s",
+  "unit": "kg/s",
   "lhs": "ṁ",
   "rhs": "n * m _ p * v * A",
-  "expr": "n*mp*v*A",
+  "expr": "((n*1e-6)*(mp*1e27)*(v*1e-7)*(A*1e-10))*1e-4",
   "abs": 0.0,
   "vars": [
    {
     "id": "n",
     "sym": "n",
     "name": "gas density",
-    "unit": "10⁶ 1/m³",
-    "min": 0.1,
-    "max": 10,
-    "dp": 1
+    "unit": "1/m³",
+    "min": 100000.0,
+    "max": 10000000.0,
+    "dp": 1,
+    "sig": 3
    },
    {
     "id": "mp",
     "sym": "m _ p",
     "name": "proton mass",
-    "unit": "10⁻²⁷ kg",
-    "min": 1.673,
-    "max": 1.673,
-    "dp": 3
+    "unit": "kg",
+    "min": 1.673e-27,
+    "max": 1.673e-27,
+    "dp": 3,
+    "sig": 4
    },
    {
     "id": "v",
     "sym": "v",
     "name": "ship speed",
-    "unit": "10⁷ m/s",
-    "min": 1,
-    "max": 20,
-    "dp": 1
+    "unit": "m/s",
+    "min": 10000000.0,
+    "max": 200000000.0,
+    "dp": 1,
+    "sig": 3
    },
    {
     "id": "A",
     "sym": "A",
     "name": "scoop area",
-    "unit": "10¹⁰ m²",
-    "min": 0.1,
-    "max": 10,
-    "dp": 1
+    "unit": "m²",
+    "min": 1000000000.0,
+    "max": 100000000000.0,
+    "dp": 1,
+    "sig": 3
    }
   ]
  },
@@ -3836,10 +3879,10 @@
   "machine": "stellar_engine",
   "concept": "A mirror shading one side of a star turns part of its light into thrust (a Shkadov thruster).",
   "ask": "the thrust F",
-  "unit": "10¹⁸ N",
+  "unit": "N",
   "lhs": "F",
   "rhs": "f * L / c",
-  "expr": "fr*L/c",
+  "expr": "(fr*(L*1e-26)/(c*1e-8))*1e18",
   "abs": 0.0,
   "vars": [
    {
@@ -3855,19 +3898,21 @@
     "id": "L",
     "sym": "L",
     "name": "star's luminosity",
-    "unit": "10²⁶ W",
-    "min": 1,
-    "max": 10,
-    "dp": 2
+    "unit": "W",
+    "min": 1e+26,
+    "max": 1e+27,
+    "dp": 2,
+    "sig": 4
    },
    {
     "id": "c",
     "sym": "c",
     "name": "light speed",
-    "unit": "10⁸ m/s",
-    "min": 2.998,
-    "max": 2.998,
-    "dp": 3
+    "unit": "m/s",
+    "min": 299800000.0,
+    "max": 299800000.0,
+    "dp": 3,
+    "sig": 4
    }
   ]
  },
@@ -4268,10 +4313,10 @@
   "machine": "radiation_pressure_balance",
   "concept": "Light carries momentum: a mirror reflecting it is pushed with twice the absorbed push.",
   "ask": "the radiation pressure P",
-  "unit": "10⁻⁸ Pa",
+  "unit": "Pa",
   "lhs": "P",
   "rhs": "2 * I / c",
-  "expr": "2*I/c",
+  "expr": "(2*I/(c*1e-8))*1e-8",
   "abs": 0.0,
   "vars": [
    {
@@ -4301,10 +4346,11 @@
     "id": "c",
     "sym": "c",
     "name": "light speed",
-    "unit": "10⁸ m/s",
-    "min": 2.998,
-    "max": 2.998,
-    "dp": 3
+    "unit": "m/s",
+    "min": 299800000.0,
+    "max": 299800000.0,
+    "dp": 3,
+    "sig": 4
    }
   ]
  },
@@ -4312,20 +4358,21 @@
   "machine": "ice_rheometer",
   "concept": "Glacier ice creeps faster with the cube of the stress on it: Glen's flow law.",
   "ask": "the strain rate",
-  "unit": "10⁻¹⁵ 1/s",
+  "unit": "1/s",
   "lhs": "ε",
   "rhs": "A * τ ^ 3",
-  "expr": "A*t^3",
+  "expr": "((A*1e24)*t^3)*1e-15",
   "abs": 0.0,
   "vars": [
    {
     "id": "A",
     "sym": "A",
     "name": "rate factor",
-    "unit": "10⁻²⁴ 1/(Pa³·s)",
-    "min": 1,
-    "max": 25,
-    "dp": 1
+    "unit": "1/(Pa³·s)",
+    "min": 1e-24,
+    "max": 2.5e-23,
+    "dp": 1,
+    "sig": 3
    },
    {
     "id": "t",
@@ -4860,17 +4907,18 @@
   "unit": "dB",
   "lhs": "L",
   "rhs": "20 * log ( 4 * π * r / λ )",
-  "expr": "20*log10(4*pi*d*1e9/(lam*0.01))",
+  "expr": "20*log10(4*pi*(d*1e-9)*1e9/(lam*0.01))",
   "abs": 0.0,
   "vars": [
    {
     "id": "d",
     "sym": "r",
     "name": "distance",
-    "unit": "10⁹ m",
-    "min": 0.1,
-    "max": 20,
-    "dp": 2
+    "unit": "m",
+    "min": 100000000.0,
+    "max": 20000000000.0,
+    "dp": 2,
+    "sig": 4
    },
    {
     "id": "lam",
@@ -5063,17 +5111,18 @@
   "unit": "mm",
   "lhs": "λ",
   "rhs": "k _ B * T / ( sqrt ( 2 ) * π * δ ^ 2 * p )",
-  "expr": "k*1e-23*T/(sqrt(2)*pi*(d*1e-10)^2*p)*1000",
+  "expr": "(k*1e23)*1e-23*T/(sqrt(2)*pi*((d*1e10)*1e-10)^2*p)*1000",
   "abs": 0.0,
   "vars": [
    {
     "id": "k",
     "sym": "k _ B",
     "name": "Boltzmann's constant",
-    "unit": "10⁻²³ J/K",
-    "min": 1.381,
-    "max": 1.381,
-    "dp": 3
+    "unit": "J/K",
+    "min": 1.381e-23,
+    "max": 1.381e-23,
+    "dp": 3,
+    "sig": 4
    },
    {
     "id": "T",
@@ -5096,10 +5145,11 @@
     "id": "d",
     "sym": "δ",
     "name": "argon atom diameter",
-    "unit": "10⁻¹⁰ m",
-    "min": 3.7,
-    "max": 3.7,
-    "dp": 1
+    "unit": "m",
+    "min": 3.7e-10,
+    "max": 3.7e-10,
+    "dp": 1,
+    "sig": 3
    },
    {
     "id": "p",
@@ -5463,7 +5513,7 @@
   "unit": "µm",
   "lhs": "λ _ D",
   "rhs": "74.3 * sqrt ( T _ e / n _ e )",
-  "expr": "74.3*sqrt(Te/n)",
+  "expr": "74.3*sqrt(Te/(n*1e-16))",
   "abs": 0.0,
   "vars": [
    {
@@ -5487,10 +5537,11 @@
     "id": "n",
     "sym": "n _ e",
     "name": "electron density",
-    "unit": "10¹⁶ 1/m³",
-    "min": 0.1,
-    "max": 100,
-    "dp": 1
+    "unit": "1/m³",
+    "min": 1000000000000000.0,
+    "max": 1e+18,
+    "dp": 1,
+    "sig": 4
    }
   ]
  },
@@ -5575,7 +5626,7 @@
   "unit": "",
   "lhs": "Ω",
   "rhs": "c _ 1 * c _ 2 / K _ sp",
-  "expr": "Ca*1e-3*CO3*1e-6/(Ksp*1e-7)",
+  "expr": "Ca*1e-3*CO3*1e-6/((Ksp*1e7)*1e-7)",
   "abs": 0.0,
   "vars": [
    {
@@ -5616,10 +5667,11 @@
     "id": "Ksp",
     "sym": "K _ sp",
     "name": "solubility product",
-    "unit": "10⁻⁷ (mol/kg)²",
-    "min": 4.3,
-    "max": 6.6,
-    "dp": 2
+    "unit": "(mol/kg)²",
+    "min": 4.3e-07,
+    "max": 6.6e-07,
+    "dp": 2,
+    "sig": 3
    }
   ]
  },
@@ -5675,10 +5727,10 @@
   "machine": "lloyd_engine",
   "concept": "Energy E allows at most 2E/(πħ) logical steps a second (the Margolus and Levitin bound).",
   "ask": "the most operations per second",
-  "unit": "10³⁴ /s",
+  "unit": "1/s",
   "lhs": "N",
   "rhs": "2 * E / ( π * ħ )",
-  "expr": "2*E/(pi*hb)",
+  "expr": "(2*E/(pi*(hb*1e34)))*1e34",
   "abs": 0.0,
   "vars": [
    {
@@ -5702,10 +5754,11 @@
     "id": "hb",
     "sym": "ħ",
     "name": "reduced Planck constant",
-    "unit": "10⁻³⁴ J·s",
-    "min": 1.055,
-    "max": 1.055,
-    "dp": 3
+    "unit": "J·s",
+    "min": 1.055e-34,
+    "max": 1.055e-34,
+    "dp": 3,
+    "sig": 4
    }
   ]
  },

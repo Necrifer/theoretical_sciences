@@ -262,8 +262,27 @@ public record ResearchPuzzle(String goal, String name, String lhs, String form, 
     }
 
     public boolean answerOk(double x, Map<String, Double> values) {
-        double a = answer(values);
-        return Math.abs(x - a) <= 0.01 * Math.abs(a) + 1e-9;
+        return close(x, answer(values));
+    }
+
+    /** 1.4.2: answers are asked to this many significant figures. */
+    public static final int SIG_FIGS = 3;
+
+    /** A whole number answer (and not a huge one): asked for exactly. */
+    public static boolean whole(double a) {
+        return Math.abs(a) >= 1 && Math.abs(a) < 1e6 && Math.abs(a - Math.rint(a)) <= 1e-9 * Math.abs(a);
+    }
+
+    /**
+     * 1.4.2: right to three significant figures: within one unit of the third figure (4.56e-26 takes 4.55e-26 to
+     * 4.57e-26); a whole number answer exactly. Before, anything within 1 % counted.
+     */
+    public static boolean close(double x, double a) {
+        if (!Double.isFinite(x)) return false;
+        if (whole(a)) return Math.abs(x - a) < 0.5;
+        if (a == 0) return Math.abs(x) <= 1e-9;
+        double unit = Math.pow(10, Math.floor(Math.log10(Math.abs(a))) - (SIG_FIGS - 1));
+        return Math.abs(x - a) <= unit * (1 + 1e-9);
     }
 
     /** The template's tokens (an old-style puzzle without a form uses its numeric expression). */
@@ -334,8 +353,7 @@ public record ResearchPuzzle(String goal, String name, String lhs, String form, 
     }
 
     public boolean answerOk(double x) {
-        double a = answer();
-        return Math.abs(x - a) <= 0.01 * Math.abs(a) + 1e-9;
+        return close(x, answer());
     }
 
     // ------------------------------------------------------------------ the grammar

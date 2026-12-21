@@ -101,6 +101,7 @@ public class PuzzleScreen extends Screen {
         submitDerivation = addRenderableWidget(new HoloButton(left + 116, y, panelW - 116, 18, Component.translatable("puzzle.theoreticalsciences.submit_derivation"), 0x40C0FF, b -> PacketDistributor.sendToServer(new PuzzlePayload(id, 0, built(), 0, ""))));
         answer = new EditBox(font, left, y + 22, 120, 18, Component.translatable("puzzle.theoreticalsciences.answer"));
         answer.setFilter(s -> s.matches("-?[0-9]*[.,]?[0-9]*([eE]-?[0-9]*)?"));
+        answer.setHint(Component.translatable("puzzle.theoreticalsciences.answer_example").withStyle(ChatFormatting.DARK_GRAY));
         addRenderableWidget(answer);
         submitAnswer = addRenderableWidget(new HoloButton(left + 124, y + 22, panelW - 124, 18, Component.translatable("puzzle.theoreticalsciences.submit_answer"), 0x40C0FF, b -> {
             try {
@@ -679,7 +680,18 @@ public class PuzzleScreen extends Screen {
             }
         }
         // (the given values are at the top now, with the question)
-        if (!p.unit().isEmpty()) g.drawString(font, Component.translatable("puzzle.theoreticalsciences.answer_in", p.unit()), left, ay + 2, derived ? 0xFFE0A0 : 0x505060, false);
+        {
+            // 1.4.2: say how precise the answer must be (three significant figures, or a whole number)
+            boolean whole;
+            try {
+                whole = ResearchPuzzle.whole(p.answer(givenValues()));
+            } catch (RuntimeException e) {
+                whole = false;
+            }
+            String key = "puzzle.theoreticalsciences." + (whole ? "answer_whole" : "answer_sig") + (p.unit().isEmpty() ? "_plain" : "");
+            Component line = p.unit().isEmpty() ? Component.translatable(key, ResearchPuzzle.SIG_FIGS) : Component.translatable(key, p.unit(), ResearchPuzzle.SIG_FIGS);
+            g.drawString(font, font.plainSubstrByWidth(line.getString(), panelW), left, ay + 2, derived ? 0xFFE0A0 : 0x505060, false);
+        }
         if (solved || review) g.drawString(font, Component.translatable(review ? "puzzle.theoreticalsciences.review_note" : "puzzle.theoreticalsciences.solved_note").withStyle(ChatFormatting.GREEN), left + 130, height - 10, 0, false);
         // ---- hints
         g.drawString(font, Component.translatable("puzzle.theoreticalsciences.hints").withStyle(ChatFormatting.LIGHT_PURPLE), hintX, top, 0, false);

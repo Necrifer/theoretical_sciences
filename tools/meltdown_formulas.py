@@ -28,8 +28,8 @@ f("quark_gluon_collider", "Two beams meet head on; the energy free to make new p
   [("E1", "E _ 1", "energy of beam one", "GeV", 450, 6800, 0), ("E2", "E _ 2", "energy of beam two", "GeV", 450, 6800, 0)])
 f("dark_matter_collector", "Stars orbit a galaxy as fast as the dark matter halo inside their orbit pulls them.",
   "the orbital speed v", "km/s", "v", "sqrt ( G * M / r )", "sqrt(G*M/r)",
-  [("G", "G", "gravitational constant", "kpc·(km/s)²/(10¹⁰ M☉)", 43009, 43009, 0),
-   ("M", "M", "halo mass inside the orbit", "10¹⁰ M☉", 10, 200, 0), ("r", "r", "orbit radius", "kpc", 5, 50, 1)])
+  [("G", "G", "gravitational constant", "kpc·(km/s)²/M☉", 4.3009e-6, 4.3009e-6, 0, {"sig": 5}),
+   ("M", "M", "halo mass inside the orbit", "M☉", 1e11, 2e12, 0, {"sig": 3}), ("r", "r", "orbit radius", "kpc", 5, 50, 1)])
 f("kugelblitz_chamber", "Light packed tightly enough becomes a black hole; its horizon is the Schwarzschild radius.",
   "the Schwarzschild radius rₛ", "km", "r _ s", "2 * G * M / c ^ 2", "2*k*M",
   [("k", "G / c ^ 2", "gravity over light speed squared", "km/M☉", 1.477, 1.477, 3),
@@ -84,7 +84,7 @@ f("femtoscale_assembly_line", "A nucleus is about as big as the cube root of its
   [("r0", "r _ 0", "radius per nucleon", "fm", 1.2, 1.2, 1), ("A", "A", "nucleons", "", 1, 250, 0)])
 f("stellar_plasma_crucible", "Temperature in a plasma is energy per particle; fusion people count it in keV.",
   "the thermal energy k_B·T", "keV", "E", "k _ B * T", "k*T",
-  [("k", "k _ B", "Boltzmann's constant", "keV/(10⁷ K)", 0.8617, 0.8617, 4), ("T", "T", "temperature", "10⁷ K", 1, 15, 1)])
+  [("k", "k _ B", "Boltzmann's constant", "keV/K", 8.617e-8, 8.617e-8, 0, {"sig": 4}), ("T", "T", "temperature", "K", 1e7, 1.5e8, 0, {"sig": 3})])
 f("fractionation_spire", "The Fenske equation gives the fewest stages a column needs for the purity wanted at each end.",
   "the minimum number of stages N", "", "N", "ln ( x _ D / ( 1 - x _ D ) * ( 1 - x _ B ) / x _ B ) / ln ( α )",
   "ln(xD/(1 - xD)*(1 - xB)/xB)/ln(a)",
@@ -243,7 +243,7 @@ f("warp_field_forge", "Seen moving at speed v, an object is shorter along its mo
   [("L0", "L _ 0", "length at rest", "m", 10, 500, 0), ("b", "β", "speed as a fraction of light", "", 0.5, 0.999, 3)])
 f("unruh_accelerator", "An accelerating observer feels empty space as warm: the Unruh temperature.",
   "the Unruh temperature T", "K", "T", "ħ * a / ( 2 * π * c * k _ B )", "K*a",
-  [("K", "ħ / ( 2 * π * c * k _ B )", "the constants together", "K/(10²¹ m/s²)", 4.056, 4.056, 3), ("a", "a", "acceleration", "10²¹ m/s²", 0.1, 50, 1)])
+  [("K", "ħ / ( 2 * π * c * k _ B )", "the constants together", "K·s²/m", 4.056e-21, 4.056e-21, 0, {"sig": 4}), ("a", "a", "acceleration", "m/s²", 1e20, 5e22, 0, {"sig": 3})])
 f("micro_black_hole_evaporator", "Small black holes radiate faster the smaller they are and evaporate in a time growing as M³.",
   "the evaporation time t", "s", "t", "5120 * π * G ^ 2 * M ^ 3 / ( ħ * c ^ 4 )", "k*1e-17*M^3",
   [("k", "5120 * π * G ^ 2 / ( ħ * c ^ 4 )", "the constants together", "10⁻¹⁷ s/kg³", 8.41, 8.41, 2), ("M", "M", "mass", "kg", 100000, 10000000, 0)])
@@ -440,6 +440,45 @@ f("photogrammetry_gantry", "Two cameras a baseline apart see a near point shift 
   "the depth Z", "m", "Z", "f * B / δ", "fl*B/d",
   [("fl", "f", "focal length", "mm", 10, 50, 1), ("B", "B", "baseline", "m", 0.1, 2, 2), ("d", "δ", "disparity on the sensor", "mm", 0.1, 5, 2)])
 
+# ---------------------------------------------------------------- plain units
+# 1.4.2: no unit carries a power of ten any more ("10²⁶ W", "10⁻²⁵ kg/m³"): values are given, and the answer is asked
+# for, in the plain unit, written as 3.20e26 where needed. A value so changed is drawn to "sig" significant figures.
+import re as _re
+
+_SUP = str.maketrans("⁰¹²³⁴⁵⁶⁷⁸⁹⁻", "0123456789-")
+
+
+def _split_power(unit):
+    m = _re.match(r"^×?10([⁻]?[⁰¹²³⁴⁵⁶⁷⁸⁹]+)\s*(.*)$", unit)
+    if not m: return None, unit
+    rest = m.group(2).strip()
+    if rest.startswith("/"): rest = "1" + rest
+    return int(m.group(1).translate(_SUP)), rest
+
+
+def _plain(f):
+    expr = f["expr"]
+    for v in f["vars"]:
+        p, rest = _split_power(v["unit"])
+        if p is None: continue
+        top = max(abs(v["min"]), abs(v["max"]))
+        sig = max(3, v["dp"] + (int(math.floor(math.log10(top))) + 1 if top > 0 else 1))
+        v["min"] = float(f"{v['min'] * 10.0 ** p:.12g}")
+        v["max"] = float(f"{v['max'] * 10.0 ** p:.12g}")
+        v["unit"] = rest
+        v["sig"] = sig
+        expr = _re.sub(r"(?<![A-Za-z0-9_])" + _re.escape(v["id"]) + r"(?![A-Za-z0-9_])", f"({v['id']}*1e{-p})", expr)
+    p, rest = _split_power(f["unit"])
+    if p is not None:
+        expr = f"({expr})*1e{p}"
+        f["unit"] = rest
+        f["abs"] = f["abs"] * 10.0 ** p
+    f["expr"] = expr
+
+
+import math
+for _f in F: _plain(_f)
+
 # ---------------------------------------------------------------- other units
 # 1.4.2: a value can be shown in another unit than the formula takes, so the player has to convert it first. Only SI
 # units, their usual prefixes and widely used units. Each entry: formula unit -> (shown unit, factor, offset), with
@@ -511,6 +550,7 @@ import math
 
 def alts(v):
     out = []
+    if v.get("sig"): return out      # a value written as a power of ten keeps its unit
     for unit, fac, off in ALT.get(v["unit"], []):
         lo, hi = (v["min"] - off) / fac, (v["max"] - off) / fac
         if off == 0:
