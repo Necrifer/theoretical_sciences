@@ -154,6 +154,7 @@ public final class QHClient {
         event.register(QHMenus.MACHINE.get(), MachineScreen::new);
         event.register(QHMenus.INFINITY_CACHE.get(), com.theoreticalsciences.client.screen.InfinityCacheScreen::new);
         event.register(QHMenus.ANOMALY_ENGINE.get(), com.theoreticalsciences.client.screen.AnomalyEngineScreen::new);
+        event.register(QHMenus.TRANSCEIVER.get(), com.theoreticalsciences.client.screen.TransceiverScreen::new);
         event.register(com.theoreticalsciences.extreme.ExtremeRegistry.EXTREME_MENU.get(), com.theoreticalsciences.extreme.ExtremeTableScreen::new);
         event.register(com.theoreticalsciences.extreme.ExtremeRegistry.COMPACTOR_MENU.get(), com.theoreticalsciences.extreme.CompactorScreen::new);
         event.register(com.theoreticalsciences.home.HomeRegistry.TABLE_MENU.get(), com.theoreticalsciences.home.EmpyreanTableScreen::new);

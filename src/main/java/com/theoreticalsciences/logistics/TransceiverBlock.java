@@ -23,6 +23,8 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  * An Entangled Transceiver sits on the face of a machine, tank, chest or energy store. Transceivers tuned to the same
  * frequency (with an Entanglement Tuner) share a channel: senders pull items, fluids and energy out of what they sit
  * on, and receivers push them into what they sit on - instantly, at any distance, even across dimensions.
+ * 1.4.2: use it (with anything but the tuner) to open its settings: each of the six blocks around it can be sent from,
+ * received into or left alone, through any face of that block, with item, fluid and energy filters.
  */
 public class TransceiverBlock extends BaseEntityBlock {
     public static final com.mojang.serialization.MapCodec<TransceiverBlock> CODEC = simpleCodec(TransceiverBlock::new);
@@ -62,6 +64,26 @@ public class TransceiverBlock extends BaseEntityBlock {
     @Override
     public BlockState getStateForPlacement(BlockPlaceContext ctx) {
         return defaultBlockState().setValue(BlockStateProperties.FACING, ctx.getClickedFace().getOpposite());
+    }
+
+    /** 1.4.2: the tuner keeps its own use (tuning, sneak to swap); anything else opens the settings window. */
+    @Override
+    protected net.minecraft.world.ItemInteractionResult useItemOn(net.minecraft.world.item.ItemStack stack, BlockState state, Level level, BlockPos pos,
+                                                                  net.minecraft.world.entity.player.Player player, net.minecraft.world.InteractionHand hand, net.minecraft.world.phys.BlockHitResult hit) {
+        if (stack.getItem() instanceof EntanglementTunerItem) return net.minecraft.world.ItemInteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION;
+        return net.minecraft.world.ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+    }
+
+    @Override
+    protected net.minecraft.world.InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, net.minecraft.world.entity.player.Player player,
+                                                                   net.minecraft.world.phys.BlockHitResult hit) {
+        if (level.isClientSide) return net.minecraft.world.InteractionResult.SUCCESS;
+        if (level.getBlockEntity(pos) instanceof TransceiverBlockEntity be && player instanceof net.minecraft.server.level.ServerPlayer sp) {
+            sp.openMenu(new net.minecraft.world.SimpleMenuProvider((id, inv, p) -> new TransceiverMenu(id, inv, be), state.getBlock().getName()),
+                    buf -> buf.writeBlockPos(pos));
+            return net.minecraft.world.InteractionResult.CONSUME;
+        }
+        return net.minecraft.world.InteractionResult.PASS;
     }
 
     @Override

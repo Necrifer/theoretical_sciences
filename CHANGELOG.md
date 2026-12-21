@@ -11,6 +11,19 @@
 * The arrival ring around the trunk is wider to match, and travellers land on it.
 * Chunks already generated keep the old tree. Reset the dimension to see the new one whole.
 
+### Entangled Links, Relays and Transceivers: sides and filters
+* **Use one (with anything but the Entanglement Tuner) to open its settings.** Each of the six blocks around it can be
+  sent from, received into or left alone, so one transceiver can pull out of a chest on one side and feed a machine on
+  another, or serve several machines at once. Before, it only worked on the one block it sat on.
+* **Pick the face used on each side**: Auto (the face touching the transceiver) or any of the six, for machines that
+  only give or take on one side.
+* **Filters**: nine item slots and six fluid slots (click with an item, or with a bucket or tank of the fluid; empty
+  handed clears), each set to Everything, Only listed, All but listed or Nothing, and energy can be switched off. Both
+  ends must let a thing through. Fluids now move tank by tank, so a filter can pick one fluid out of a machine with
+  several.
+* A transceiver keeps working exactly as before until its settings are changed. On one that has been set up, sneak and
+  use with the tuner swaps every sending side with every receiving one.
+
 ### Initiate Meltdown
 * **Every machine that can melt down (130 of them) has an Initiate Meltdown button**: under its physics or tuning
   panel, or in the top bar of its console. It opens the machine's own formula, from the science it runs on (the
