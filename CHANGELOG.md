@@ -1,19 +1,411 @@
 # Changelog
 
-## 1.4.2: Item art in the Minecraft style
+## Note: main branch relocated!
 
-* **Every item texture is redrawn in a pixel art style** (1175 textures). The old art was rendered and looked too
-  smooth and perfect next to vanilla items. Now:
+## 1.4.2: New artwork, a larger World Tree and Initiate Meltdown
+
+**A new look, a far larger World Tree, a way to set off any meltdown on purpose, and smarter Entangled transport.**
+Requires NeoForge 1.21.1 (Java 21). Update the server and every player together.
+
+## Highlights
+* **New artwork** for nearly every item, block, mob and multiblock, with working animations for machines.
+* **The World Tree** in Hyperdimensional Reality is now three times its old size.
+* **Initiate Meltdown**: every machine that can melt down has a button that opens its own physics formula. Solve it and the containment fails at once.
+* **Entangled Links, Relays and Transceivers** can work on all six sides and filter what they carry.
+* **Research and meltdown questions** now give values in mixed units and ask for answers to 3 significant figures.
+* **Creative items** can only be made in the Core's Forge.
+* **69 new storage blocks** for the mod's resources.
+* **An option to build the mod's Overworld buildings underground.**
+
+## Artwork and sound
+* **Items:** about 1,190 items redrawn, many with their own animation.
+* **Blocks:** most block textures redrawn, plus about 440 new ones.
+* **Coils:** the coil blocks have new models with caps, windings and a separate formed look. This covers the Superconducting, Spacetime Alloy, Chronosteel, Cosmic Neutronium, Transfinite and Logos coils, the Toroidal Field, NMR Magnet, Warp Ring, Funnel and Cracking coils, and the Tesla Coil.
+* **Multiblocks:** all 102 structures have been reworked, with new layouts, moving parts and larger effects.
+* **Working animations:** machines now show what they do while running, step by step, through new working cycles for their visible parts.
+* **Mobs:** every mob family has new textures and models, including 54 new mob skins.
+* **Empyrean:** new animated spawn eggs for the Halo Lamb, Cherub, Choir Seraph, Cloud Ray, Dweller and Threshold Warden. The Empyrean's leaves, marble, glass, bells and grass are animated.
+* **Divine Raiment** (the Transcendence armour) has articulated 3D armour models for the crown, mantle, greaves and treads.
+  * When charged, it shows a starfield skin, gauntlets in first person and folding wings.
+  * Partly worn, it shows the wearer's own skin.
+* **The Godform** has a new astral look in place of the old halo and wings.
+* **Sound:** mob sounds, the 14 machine running sounds and many block sounds have been remade.
+
+## The World Tree, three times as large
+* Hyperdimensional Reality is now 1,536 blocks high (was 512).
+* **Trunk:** climbs to Y 1,250 (was 430) and is about 145 blocks across at its foot (was 52). It is still hollow around its glowing heart.
+* **Limbs and roots:** twelve great limbs reach nearly 3,000 blocks out, and twelve kinked roots run up to 870 blocks over the ocean.
+* **Bubble universes:** 4,536 hang from the branches (was 3,402).
+* The arrival ring around the trunk is wider, and travellers land on it.
+* **Existing worlds:** chunks already generated keep the old tree. Reset the Hyperdimensional Reality dimension to see the new one whole.
+
+## Initiate Meltdown
+* **Which machines:** all 130 machines that can melt down have an **Initiate Meltdown** button, either under their physics or tuning panel or in the console's top bar.
+* **What it shows:** the machine's own formula from the science it runs on, for example:
+  * the Tokamak's Lawson triple product;
+  * the Cyclotron's frequency;
+  * the Fractionation Spire's Fenske equation;
+  * the Gene Pool Bench's genetic drift.
+* **Layout:** the screen reads like a worked problem: the formula, then each term with what it is and the unit it usually takes, then the values, then the question.
+* **Units:** in 78 of the formulas, values are often given in another unit, so they must be converted first. Examples are °C instead of kelvin, mmHg, bar or psi instead of kPa, µm or Å instead of nm, and mT or gauss instead of tesla.
+* **Right answer:** the containment fails immediately, with the usual alarms and then the machine's own hazard. The machine needs recalibrating afterwards, and Proof Certificates do not protect against a meltdown set off on purpose.
+* **Wrong answer:** new values are drawn. The server checks every answer itself.
+* **Progression:** the button is not needed for progression. It exists for modpacks that want a reactor to go up on cue.
+
+## Entangled Links, Relays and Transceivers
+* **Settings window:** use one with anything other than the Entanglement Tuner to open it.
+* **Six sides:** each of the six neighbouring blocks can be set to **Send**, **Receive** or **Off**. One transceiver can now pull from a chest on one side and feed a machine on another, or serve several machines at once.
+* **Choose the face:** for each side, pick which face of the neighbouring block is used. This is for machines that only accept or give items on one particular side.
+* **Filters:**
+  * 9 item slots and 6 fluid slots. Click one with an item, or with a bucket or tank of a fluid, to fill it; click with an empty hand to clear it.
+  * Each list can be set to Everything, Only listed, All but listed or Nothing.
+  * Energy can be switched off.
+  * Both ends of a link must allow a thing for it to pass.
+* **Machines with several tanks:** fluids now move tank by tank, so a filter can pick one fluid out of a machine with several tanks.
+* **Existing setups:** a transceiver works exactly as before until its settings are changed. On one that has been set up, using the tuner while sneaking swaps all its sending and receiving sides.
+
+## Research puzzles
+* **Step 2 terms:** after the formula is derived, step 2 first lists each given term, what it is and its usual unit.
+* **Units:** in 151 of the 456 puzzles, values are often written in another unit and must be converted. Only everyday-sized numbers change; a value like 1.602e-19 stays as it is. Each world picks its own units along with its own numbers.
+* **Existing worlds:** puzzles that are not yet solved will show the new values and units.
+
+## Answers: plain units and significant figures
+* **No powers of ten in units:** no value or answer uses a unit like "10⁻²⁵ kg/m³" any more. Very large or small numbers are written 4.56 × 10⁻²⁶ and typed as 4.56e-26.
+* **Precision is stated:** every question says how precise the answer must be.
+  * Most answers are given to **3 significant figures**; being off by at most one in the third figure counts.
+  * Counts are given **as a whole number** and must be exact.
+  * Before, anything within 1% counted.
+
+## Creative items come only from the Core's Forge
+* **Removed recipes:** every other recipe for a creative item that the Core's Forge makes is removed. This includes Avaritia's Extreme Crafting recipes for other mods' creative items, Avaritia's infinity gear, and mods' own creative recipes (such as Botania's Everlasting Guilty Pool). They no longer show in JEI or EMI.
+* **Avaritia:** the Infinity Catalyst and Infinity Ingot now go through the Forge too. Tag the Eternal Singularity `theoreticalsciences:forge_exempt` to give Avaritia back its own route.
+* **What is kept:**
+  * this mod's own recipes;
+  * KubeJS recipes;
+  * recipes for any item tagged `theoreticalsciences:forge_exempt`.
+* **Config:** `creative_items.removeOtherCreativeRecipes` (on by default) turns this off, and `creative_items.keepCreativeRecipesFrom` (default `kubejs:*`) keeps chosen recipes or whole mods. The server log names every recipe removed.
+
+## Storage blocks
+* **What:** 69 new storage blocks, one for every ingot, gem and ore drop that had none, from Aluminium and Garnet to Pure Concept and Virtual Quarks.
+* **Making them:** crafted in the Extreme Assembly Table in the Omnium Block's 9 × 9 pattern, or made cheaply in the Sintering Press at the vanilla rate of 9 into 1. A block uncrafts back into 9 in a crafting grid.
+* **Properties:**
+  * Each has its own texture, a Codex entry and the sound of its material.
+  * Raw Pitchblende and Fission Fragment blocks are radioactive.
+  * Rich Iron and Magnetar Crust blocks are magnetic.
+  * All are tagged `c:storage_blocks`.
+
+## Underground buildings (config)
+* **New option** `worldgen.buildingsUnderground` (off by default). When it is on, the mod's Overworld buildings generate in their own caverns between Y −44 and Y 4, walled off from water and lava.
+* **Which buildings:** the observatory, crashed satellite, magnetic anomaly site, meteorite crater, ruins, dig sites, buried tells, BSL4 field stations and anomaly vaults.
+* **When it applies:** only newly generated chunks change, so restart the world after switching it.
+
+## Fixes
+* **Antimatter Propulsion:** the research puzzle gave its mass in grams while the answer was calculated in kilograms.
+* **Four research puzzles** divided their answer by a random number while asking for it in a fixed unit: Frame Dragging, Fusion Ignition, Nuclear Isomers and Planetary Geology.
+* **Descriptions:** text for the Entangled Link, Transceiver and Entanglement Tuner updated to match the new controls.
+
+## Notes for modpacks
+* **New config options:** `creative_items.removeOtherCreativeRecipes`, `creative_items.keepCreativeRecipesFrom` and `worldgen.buildingsUnderground`.
+* **New data:**
+  * meltdown formulas in `data/theoreticalsciences/ts_meltdown/formulas.json`;
+  * the item tag `theoreticalsciences:forge_exempt`;
+  * the 69 storage blocks in `c:storage_blocks`.
+* **Height change:** Hyperdimensional Reality is now 1,536 blocks high.
+
+## 1.4.1: In plain words, and item art in the Minecraft style
+
+### Item art
+* **Every item texture is redrawn in a pixel art style closer to Minecraft's** (1175 textures). The old art was
+  rendered and looked too smooth and perfect next to vanilla items. Now:
   * edges are crisp: every pixel is either solid or clear, with no soft, blended rims;
-  * each item is painted in a handful of flat shades (seven at most) instead of smooth gradients, so light and shadow
-    fall in visible steps, the way a pixel artist shades;
-  * shading is slightly uneven, as if placed by hand, and the unevenness is the same in every animation frame, so
-    animated items do not flicker;
+  * each item is painted in six flat shades instead of smooth gradients, so light and shadow fall in clear steps;
+  * shading has a slight grain, as if each pixel were placed by hand; the grain is the same in every animation frame,
+    so animated items do not flicker;
   * every item has a dark outline in its own colour, so it reads clearly in the inventory and the hotbar.
-* Shapes, sizes, colours and animations are unchanged, so every item is still recognisable at a glance.
+* Glows and see through layers (the Singularity Cluster glows, the Simulated Universe's glass and galaxy, the quark
+  clouds and a few others) keep their transparency, in a few clear steps instead of a smooth fade.
+* Shapes, detail, colours and animations are unchanged, so every item is still recognisable at a glance.
 * The restyle is done by `tools/pixelate_items.py`, which can be run again on any new item texture.
 
-## 1.3.0: the CurseForge release (17 November 2026)
+### In plain words
+* **75 more Codex entries open with "In plain words"**: one plain sentence, an everyday comparison, and where the
+  comparison breaks, in the style of the 44 the author wrote for 1.3.1. They cover the science entries of the Basics
+  guide; the first chapters of the Discovery map (radioactivity, radiation, magnetic fields, induction, telescopes and
+  spectra, the Big Bang and inflation, Maxwell's demon, maps, chance, the foundations of mathematics and more); and every
+  concept added in 1.4.0. Three Discovery summaries of chapters the author already explained reuse those words exactly,
+  and the author's own plain words are never replaced.
+* Geodesy's Codex entry (in Getting Started) is tagged with its research, so the Codex finds it.
+
+## 1.4.0: Organic chemistry, petrochemistry and engineering
+
+31 new research nodes, each with its derivation puzzle; 30 new machines, four of them multiblocks; a new Codex tab,
+Engineering; five new Tuning Fork games; and the research map and every Codex map redrawn as trees.
+
+### Before updating
+* **New routes are cheaper, old ones still work.** Every new route to an existing item costs less than the old one,
+  and no old recipe was removed. One existing recipe changed: **Tomography** in the Connectome Mapper makes four Engrams
+  instead of three, so it stays the cheaper route now that Photonic Neurons cost less.
+* **Codex moves.** Physics' "Engineering of the Large" chapters (structures, composites, tribology, corrosion, the
+  space elevator, rotating habitats, stellar engines) moved to the new Engineering tab.
+* **Item descriptions.** Each item's description now appears once in the Codex (see Codex below).
+
+### Organic chemistry and the syngas hub
+Six research nodes in Chemistry, after Petrochemistry, Polymer Chemistry, Organic Synthesis and Asymmetric Synthesis,
+in a new Codex region, "Petrochemistry & Organic".
+
+* **Syngas and Chain Growth** (ASF distribution). New console, the **Syngas Reformer**: steam reforming, partial
+  oxidation and the water gas shift, each held to its real equilibrium constant (Xu and Froment). Makes **Syngas**
+  (H₂/CO near 2) or hydrogen. New multiblock, the **Fischer Tropsch Reactor** (341 blocks, with the Fischer Tropsch Tube
+  Bundle casing): chain growth α from the bed temperature and H₂/CO sets the Anderson Schulz Flory spread. Iron makes
+  **Rocket Kerosene** (C10 to C16); the **Cobalt Chain Growth Catalyst** (wears, poisonable, restored in the
+  Regeneration Kiln) makes **Synthetic Wax** and, from wax, **Monodisperse Paraffin** (C24 to C28).
+* **Polymer Physics** (Carothers with an imbalance). The Polymeriser shows the chain length of two partner monomers and
+  the Mark Houwink viscosity. Makes **Rigid Rod Fibre** and **Conjugated Polymer**.
+* **Aromatic Substitution** (Hammett). New console, the **Substituent Bench**: σρ, the acidity function H₀ and the bath
+  temperature set the rate. Makes **Aniline**, **Para Phenylenediamine** and **Azo Dye**. **Benzene** comes from the
+  Cracking Tower.
+* **Stereochemistry** (conformer ratio). New console, the **Polarimeter**: Biot's law certifies **Mirror Reagent**;
+  cooled, it holds rings in their chairs (A values) for a new Chiral Ligand route.
+* **Aromaticity** (Hückel). New console, the **Hückel Analyser**: 4n + 2, the ring current shift read by NMR, and a ring
+  cold enough (Eyring) for its inner and outer protons to stand apart. Makes **Annulene Lattice**.
+* **Molecular Machines** (Eyring). New console, the **Molecular Machine Bench**: two photochemical and two thermal steps
+  a turn, with a ratchet bias for direction. Makes **Rotaxane Shuttles**, **Light Driven Rotors** and **Molecular Logic
+  Gates**, and from them Programmable Matter.
+* New fluids, each with a Containment Cell: Syngas, Rocket Kerosene, Benzene (also takes `c:benzene`), Aniline.
+
+### Petroleum and the refinery
+Five research nodes in Chemistry and four consoles: a working refinery from crude oil to aromatics, sulfur and coke.
+
+* **Crude Assay and Coking** (API gravity). The Fractionation Spire splits crude oil into **Sour Naphtha**, **Gas Oil**
+  and **Vacuum Residue**. New console, the **Delayed Coker**: residue and Bitumen to gas oil and **Petroleum Coke**;
+  slow, pressed cycles grow **Needle Coke**; it also retorts Oil Shale and Source Rock Cores to crude oil and
+  Overmature Shale to methane.
+* **Hydrotreating and Reforming** (first order removal). New console, the **Hydrotreater**: sulfur out of Sour Naphtha
+  below one part per million, giving **Naphtha** and **Hydrogen Sulfide**. New console, the **Catalytic Reformer**:
+  naphthenes to aromatics against their equilibrium, giving **BTX Reformate** of octane 98+ and hydrogen. Two new
+  catalysts that wear and are poisonable: Cobalt Molybdenum and Platinum Reforming.
+* **Sulfur Recovery** (air for the Claus burner). New console, the **Claus Unit**: burn exactly a third of the hydrogen
+  sulfide, then three beds just above the sulfur's dew point; 97% recovery gives **Sulfur** (tagged `c:dusts/sulfur`).
+* **Fluid Catalytic Cracking** (FCC heat balance). The Cracking Tower gains a catalyst to oil setting and the
+  regenerator temperature; cracks Gas Oil to Naphtha and Propylene. Its older recipes are unchanged.
+* **Petroleum Geology** (Darcy's law). The Deep Drilling Rig shows Lopatin's maturity index: drill where the rock sits in
+  the oil window for **Source Rock Cores**.
+* New fluids, each with a Containment Cell: Sour Naphtha (GregTech's Sulfuric Naphtha works as it), Naphtha (also
+  `c:naphtha`, so GregTech's and Immersive Petroleum's work), Gas Oil, Vacuum Residue, Bitumen, Hydrogen Sulfide (also
+  `c:hydrogen_sulfide`), BTX Reformate.
+
+### Cryogenics and communications
+Four research nodes in Physics and four machines, two of them multiblocks.
+
+* **Refrigeration Cycles** (Carnot refrigerator). New multiblock, the **Helium Liquefier** (253 blocks, with the Cold
+  Box Casing): a gas liquefies only once precooled below its inversion temperature. Makes **Liquid Nitrogen** and
+  **Liquid Helium**, and pumps liquid helium below the λ point into Superfluid Helium.
+* **Superconductivity Theory** (BCS critical temperature). New console, the **BCS Cryostat**: Debye temperature,
+  electron phonon coupling, isotope mass and operating temperature give T_c and the critical field margin. Certifies
+  **NbTi Wire**, **Nb₃Sn Strand** and **REBCO Tape**.
+* **Information Channels** (Shannon). New console, the **Deep Space Transceiver**: Friis for the power received, k·T·B
+  for the noise (machines nearby add to it), Shannon for the capacity. A link at Titan's distance makes a **Deep Space
+  Relay**.
+* **Fibre Optics** (fibre V number). New multiblock, the **Fibre Draw Tower** (212 blocks, twenty tall, with the Draw
+  Tower Frame): Rayleigh scattering, infrared absorption and draw defects set the loss; single mode below V = 2.405. The
+  Chemical Reactor makes **Doped Silica Preforms**; the tower draws **Single Mode Fibre**; the Metamaterial Weaver makes
+  **Photonic Interconnects**.
+* **Multiblocks feel the temperature of their world** (`T_amb` in machine physics): 94 K on Titan, 210 K on Mars, 737 K
+  on Venus, 300 K elsewhere. On Titan the Helium Liquefier needs a third of the work and runs three times as fast.
+
+### Engineering
+Eight research nodes and eight machines, one a multiblock, in the Engineering band of the research map.
+
+* **Fracture Mechanics** (critical crack length). New console, the **Fracture Bench**: K = Yσ√(πa) against the
+  toughness, the critical crack, and the Paris law for the fatigue life. A wall that leaks before it breaks certifies
+  Pressure Vessel Walls.
+* **Creep and Superalloys** (Larson Miller). **Nickel Superalloy** from the Phase Diagram Kiln. New multiblock, the
+  **Bridgman Furnace** (368 blocks, with the Bridgman Furnace Shell): keep G/v above the alloy's limit or stray grains
+  form; finer dendrites give a longer creep life. Grows **Single Crystal Turbine Blades**.
+* **Superconducting Logic** (the flux quantum). New console, the **Josephson Logic Bench**: switching energy I_c·Φ₀, the
+  chip's power counted again at the wall through the refrigerator, stability against its own warmth, and a clock limit
+  set by the gap. The Doping Furnace lays down **Josephson Wafers**; the bench clocks them into **RSFQ Logic Cores**.
+* **Magnetic Storage** (Néel relaxation). New console, the **Media Sputter Chamber**: grain size against retention and
+  density (the superparamagnetic limit), and iron platinum that only writes when heated near its Curie point. A crafted
+  **Sputter Target** becomes **Magnetic Archive Platters**.
+* **Control Engineering** (peak overshoot). New console, the **PID Bench**: a PI loop on a lagging plant, its natural
+  frequency, damping, overshoot and settling time. Makes **PID Governor Cores**.
+* **Reliability Engineering** (triple modular redundancy). New console, the **Reliability Ledger**: failure rate,
+  copies in parallel and majority voting, for the nines a mission needs. Makes **Triple Modular Controllers**.
+* **State Estimation** (Kalman gain). New console, the **Kalman Filter Bench**: the noise the filter is told against
+  the true noise, and how many sensors to fuse; only the ratio of the two noises matters. Makes **Kalman Navigation
+  Cores**.
+* **Limits of Computation** (Margolus and Levitin). New console, the **Lloyd Engine**: mass, radius, temperature and
+  the share of operations that erase a bit, against the speed limit 2mc²/(πħ), memory as the entropy of hot radiation,
+  the Bekenstein bound, the black hole radius and Landauer's heat. Seth Lloyd's ultimate laptop makes an **Ultimate
+  Laptop Core**.
+
+### Science extensions
+Eight research nodes and eight consoles, one equation set each.
+
+* **Friedmann Cosmology** (age of a matter universe). New console, the **Expansion Orrery**: H₀, Ω_m, Ω_Λ and w give the
+  curvature, the age, the deceleration q₀ and the Hubble tension (shown as unsettled). Makes **Hubble Constant Plates**
+  and **Scale Factor Crystals**.
+* **Isochron Dating** (age from the slope). New console, the **Isochron Bench**: mineral fractions, rubidium spread and
+  counting time against the age's uncertainty and the MSWD. Dates **Lepidolite Pegmatite** into an **Isochron Record**.
+* **Genetic Drift** (loss of heterozygosity). New console, the **Gene Pool Bench**: herd size and migrants against
+  drift, Wright's migration balance and inbreeding depression. Makes a **Diverse Gene Pool**.
+* **Oxygen Transport** (Hill). New console, the **Oxygen Binding Bench**: P₅₀, cooperativity and the Bohr shift decide
+  how much oxygen a carrier loads in thin air and gives up in working tissue. Makes **Synthetic Haemoglobin**.
+* **Crystal Indexing** (cubic plane spacing). New console, the **Laue Goniometer**: choose the Miller indices; it gives
+  the plane spacing, the peak's 2θ and whether the lattice allows it (body centred, face centred and diamond extinction
+  rules). Indexing silicon makes **Indexed Crystals**.
+* **Plasma Diagnostics** (Debye length). New console, the **Langmuir Probe Station**: density and temperature give the
+  Debye length, the plasma frequency and the plasma parameter. Lays down **Debye Sheath Film**.
+* **Excitable Membranes** (Nernst). New console, the **Ion Channel Bench**: permeabilities give the resting voltage by
+  Goldman, Hodgkin and Katz; myelin and diameter give the conduction speed. Makes **Pacemaker Neurons**.
+* **Island Biogeography** (equilibrium species). New console, the **Reef Mesocosm**: reef area and distance set the
+  species it holds (MacArthur and Wilson); water temperature sets degree heating weeks and bleaching; interaction
+  strength must keep May's σ·√(S·C) under 1. Makes a **Reef Keystone**.
+
+### The world
+All new features are in vanilla biomes; there is no new dimension.
+* **Oil Shale** veins under badlands; **Tar Sand** in deserts and badlands (three layouts, picked and turned at random
+  per block, so it never repeats in rows); **Asphalt Lakes** of Bitumen ringed with Tar Sand in savannas and swamps;
+  **Methane Clathrate** at cold seeps on the deep ocean floor.
+* **Nickel Laterite** in jungles, a few blocks under the surface; the Chemical Reactor leaches it to Nickel Sulfate
+  Solution.
+* **Lepidolite Pegmatite** veins in mountains, between Y 40 and 160.
+* **Ooid Sand** in patches on the floor of warm and lukewarm oceans.
+* A new Planetary Interior biome, the **Overcooked Depths**, floored with Overmature Shale.
+
+### New routes to existing items
+All cheaper than the old ones, which still work.
+* **Chemistry:** Tether Spool (2 Nanotube Composite and 2 Rigid Rod Fibre); Shkadov Mirror Film (6 from an aluminium
+  ingot and 2 Rigid Rod Fibre); Form Tincture and Chirality Tincture (Alkahest Still, from the new reagents); Chiral
+  Ligand (Polarimeter); Programmable Matter (Molecular Machine Bench); Weather Satellite and Debris Sweeper launches on
+  Rocket Kerosene; hydrogen from the Syngas Reformer and the Catalytic Reformer; Graphite Moderator from Needle Coke;
+  Benzene from BTX Reformate; Syngas from Petroleum Coke; Bitumen from Tar Sand; methane from Methane Clathrate; crude
+  oil from Oil Shale and Source Rock Cores.
+* **Cryogenics and communications:** Superfluid Helium from the Helium Liquefier; Superconducting Coils two, three and
+  four at a time from NbTi Wire, Nb₃Sn Strand and REBCO Tape; Photonic Processors six at a time from Photonic
+  Interconnects.
+* **Engineering:** eight Pressure Vessel Walls from Nickel Plated Iron and iron (Fracture Bench); Nuclear Thermal Core
+  with two Single Crystal Turbine Blades; Error Correction Lattice with RSFQ Logic Cores in place of a Quantum Processor;
+  Holographic Matrix from eight Magnetic Archive Platters; Phase Locked Stabiliser from two PID Governor Cores; Von
+  Neumann Probe with a Triple Modular Controller; Dyson Swarm Satellite with a Kalman Navigation Core in place of three
+  Quantum Processors; Computronium Ingot, three from six Neutronium and an Ultimate Laptop Core (and another from
+  Programmable Matter).
+* **Science extensions:** six Inflaton Condensate from a Last Scattering Map and a Scale Factor Crystal (four before);
+  Living Archive from a Diverse Gene Pool and an Isochron Record; three Meganeura Capsules from one genome with Synthetic
+  Haemoglobin (two before); three Symmetry Crystals from an Indexed Crystal; Fusion Blanket Tiles four at a time with
+  Debye Sheath Film; two Photonic Neurons from two Pacemaker Neurons, without Lattice Seeds or Cherenkov Quartz; two
+  Stable Ecosystems from a Reef Keystone.
+
+### Tuning Fork: five new games
+The Tuning Fork had fifteen games, and three of them (waves, proof chains, pipe flow) covered over half of the
+machines. Five new ones, each a piece of real science, and 25 machines moved to the one that fits them. They grow
+harder on higher tier machines.
+
+* **Wire the logic:** click each gate (AND, OR, XOR, NAND, NOR, XNOR) until the circuit's truth table matches the
+  target. The Matrioshka Brain, Reality Compiler, Automaton Lattice, Concept Compressor, Omnilex Engine, Josephson
+  Logic Bench and Reliability Ledger.
+* **Tune the loop:** set Kp, Ki and Kd so a plant's step response, drawn live, overshoots no more than the red line and
+  settles in the green band before the gold one. The Tokamak, Anomaly Containment Ward, Climate Engine, Warp Field
+  Forge, Helium Liquefier, PID Bench and Kalman Filter Bench.
+* **Walk the decay chain:** take a heavy nuclide (²³⁸U, ²³²Th, ²⁴¹Am and others) to the target by α, β⁻ and β⁺ decays, on
+  a chart of protons against neutrons, without passing through the red nuclides that decay too fast. The Nuclide Forge,
+  Molten Salt Reactor, Gas Centrifuge Cascade, Cyclotron and Isochron Bench.
+* **Write the gene:** scroll each codon until the mRNA codes the peptide by the standard genetic code, from AUG to a stop
+  codon, within a GC content range. The Ancient DNA Lab, Phage Lab, Evolution Engine, Abiogenesis Crucible, Circadian
+  Incubator, Gene Pool Bench and Oxygen Binding Bench.
+* **Balance the circuit:** choose standard E12 resistors until the ammeter reads within 2% of the target: the total
+  current, or one branch of a current divider, with some resistors given. The Tesla Coil, Pulsed Magnet Lab, Microwave
+  Rectenna, Patch Clamp Rig, BCS Cryostat, MHD Generator, Media Sputter Chamber and Ion Channel Bench.
+
+As with the other games, the server builds the same puzzle from the same seed and checks the answer itself, and the
+Resonant Tuning Fork says how far off a wrong answer is.
+
+### The research map, redrawn as a tech tree
+It had grown to over 400 nodes packed into a 31 by 41 grid, with every prerequisite drawn as a line. Taking after
+Civilization's and Factorio's trees and the chapters of quest book mods:
+* each field has its own band with its name: Mathematics, Physics, Earth and Space, Chemistry, Biology, Engineering and
+  The Anomaly;
+* a node's column is its depth (the longest chain of research it needs), shared by every band like an era, so nothing
+  reachable early sits off to the right;
+* only direct links are drawn (one another prerequisite already implies is left out), as right angled lines through
+  the gaps between columns, never through a node; within a band, nodes sit by what they link to, so lines run short;
+* links between fields, and the whole chain behind any research, light up when you hover over it, with what it
+  unlocks; everything else dims.
+The map opens on the first node. Each research's field is its `category` in the data, so datapacks can place theirs.
+
+### Codex
+* **Every Codex map is laid out the same way as the research tree:** each region is one full width band with its name
+  (the bands had not been drawn since 1.2.0: a datapack merge step dropped them); chapters inside a band form small
+  trees, a column per step; each chapter's items sit in a neat grid under it, like a quest's sub tasks; links are right
+  angled and never cross a node; hovering a node lights the chain behind it, what it leads to and its items. The old
+  Discovery tier legend (I to VI along the top) is gone.
+* **A new tab, Engineering**, between Mathematics and Dimensions: Structures & Megastructures (moved from Physics),
+  Materials Failure, Cryogenics & Communications, Computer Engineering, and Control & Reliability. Processor Tiers,
+  Feedback, Control Theory and the Governor also appear there, linked to what builds on them.
+* **One description per item.** Since descriptions moved from tooltips to the Codex in 1.3.1, an item with a node of
+  its own showed its description twice: the rewritten one, and the entry's old page in the old words. The old pages are
+  gone from 1,176 entries; where one carried a fact the rewrite does not (what a creature drops, where it lives, where
+  something is made or found), that line stays on a short page of its own. Notebook pages, fact pages, structure pages
+  and the plain words are untouched. An item's own node always gets its description page, even where a research node
+  shares its icon.
+* **Brought up to date:** Operation pages for every new machine, and for the Geothermal Plant, Ice Core Drill, Storm
+  Chamber and Wave Energy Converter, which had none; entries for Electric Propulsion and Antimatter Propulsion, which had
+  none; descriptions for the Spacefarer Suit's helmet, leggings and boots.
+
+### Fixes
+* **Icy Moons' derivation showed "(template error)".** Its formula named the distance `d`, which the equation reader
+  takes for a derivative. The distance is now `a`. Photogrammetry had the same fault (its disparity is now `p`); Ground
+  Penetrating Radar and Space Solar Power named their answer `d` and now use `z` and `S`. Every research puzzle is now
+  checked with the mod's own equation code.
+* The Field Calibrator showed raw names for 26 machines' drifting settings; they now have English names.
+
+## 1.3.1: Recreating Home for modpacks, and the text rework
+
+Recreating Home could not be changed by a pack, and a pack that removed a Core Forge recipe made it impossible to
+unlock. It can now be set from a datapack or KubeJS, and both guides explain it. The Empyrean Assembly Table also
+takes tags. And the first part of the text rework: item descriptions move from tooltips into the Codex, rewritten.
+
+### For modpacks
+* **Unlocking follows the pack's Forge.** The Recreating Home tab used to need every Core Forge recipe the mod ships
+  with, even ones a datapack had removed, so those players could never unlock it. It now asks for every Forge recipe
+  as the pack has it: removed ones are not needed, added ones are. The generated Simulated Universe and creative
+  recipes never count.
+* **New `ts_home` data** (`data/<namespace>/ts_home/<name>.json`) sets:
+  * `unlock`: `"all_forge_recipes"` (as before), `"always"`, or a list of Forge recipe ids; `unlock_skip` leaves
+    recipes out of `all_forge_recipes`;
+  * `materials`, `add_materials`, `remove_materials`: the checklist (any mod's items, at most 96);
+  * `target`: how many of each material (33,550,337 as shipped);
+  * `keystone`: what the Homeward Portal's frame takes.
+* **Checklist progress is kept by item,** so a pack that changes the list never loses what players already gave.
+  Worlds saved before this version are read as they were.
+* When a pack changes the checklist, the Core's greeting names the pack's numbers instead of "forty-two" and
+  33,550,337.
+* **Empyrean Assembly Table slots take tags.** A slot can be `{"tag": ..., "count": n}` as well as
+  `{"item": ..., "count": n}`, and is filled by any items of the tag, mixed. An item with its own slot in a recipe
+  always goes there, not to a tag slot that also lists it. The table's picture, its tooltips, pipes and hoppers, JEI
+  and EMI all show tag slots (JEI and EMI cycle through the tag's items).
+* **Recipe change:** the 9 Empyrean recipes that used the Diagonal Ingot or the Pure Concept Ingot now take the tags
+  `theoreticalsciences:ingots/diagonal` and `theoreticalsciences:ingots/pure_concept` (as every other recipe has done
+  since 1.16.3). Same amounts; the mod's own ingots still work.
+* **Documented:** DATAPACKS.md section 11 and KUBEJS.md section 8 cover `ts_home` and the Empyrean Assembly Table's
+  recipes (type `theoreticalsciences:empyrean`), which could already be added, replaced and removed like any recipe.
+  Later sections of both guides moved down by one.
+
+### Text rework: descriptions move to the Codex
+* **The mod's items and blocks no longer describe themselves in tooltips.** Their descriptions, "where found" lines,
+  uses, stats, structure and tier lines and the "Hold Shift" details are gone from tooltips. What is live about one
+  particular item still shows: what it holds, its charge, mode, channel, wear, coating, plating, traits and the like.
+  Other mods' items keep the tier line the mod adds to them. Enchantments, attributes and F3+H lines are untouched.
+* **Every item with something to say has it in the Quantum Codex.** Looking an item up (hover it and press K) opens a
+  page with its description, where it is found, what it is for and how to use it, every way to make it, and a link
+  to the entry about its concept. An item that already had a page of its own gets the description as that page's
+  first page. These pages unlock together with their concept's entry, and the Codex search finds them.
+* Client option `itemDescriptionsInTooltips` (off) brings the old tooltips back.
+* **Rewritten text.** 936 item and block descriptions and 128 "where found" lines are rewritten (they now show on the
+  items' Codex pages), and so are the "In plain words" pages of 44 Codex entries.
+
+## 1.3.0: the CurseForge release (18 November 2026)
 
 Everything since 1.2.0 (3 Forgotten Memories), in short. The full list, with every recipe change and number, follows
 below.
@@ -123,6 +515,85 @@ Ground-Penetrating Radar, luminescence dating, tree-ring dating, conservation, i
 * Immersive Petroleum no longer places oil and lava reservoirs in the mod's dimensions.
 * **Anima Mundi config:** `animaMundiNeedsModEssences` and `animaMundiSkipMods` choose whether, and which, other
   mods' Essences Anima Mundi needs.
+
+### Security
+
+From an outside review for security and performance, done before release. None of it changes recipes, items or
+progression, and nothing looks different.
+
+* **Disconnect on a large Structure Assembler check fixed.** The obstruction marks sent every position but the client
+  read at most 1,024, and leftover bytes in a message disconnect the player. Now at most 1,024 are sent. Marks are also
+  dropped when you change world or log out.
+* **Attuning a Forged Core needs the attuning screen.** The attune message is accepted only from the screen the player
+  opened with the Hand of the Demiurge (which already pays its charge and checks claims), and only where they may act
+  (claims, spawn protection, adventure mode). A modified client could put another player's Core to sleep before.
+* **The Omnipotence Core no longer makes admin or unbreakable blocks.** Command, structure and jigsaw blocks, blocks
+  that can never be broken (bedrock, barrier, end portal frame, reinforced deepslate...), spawners, the debug stick and
+  anything in `c:hidden_from_recipe_viewers` are refused and hidden from its list. Packs add more to the new item tag
+  `theoreticalsciences:not_materializable`.
+* **Mission Bay launches only from the planner the player opened,** and only where they may act (claims). A launch no
+  longer changes who owns the bay.
+* **Right-clicking a full pile no longer deletes it.** Halving a pile of 2,147,483,647 (a full Transcendent Cache pile,
+  or a machine's big input) overflowed below zero and emptied the slot.
+* **Saved data is bounded on load:** the Chronal Accelerator's radius (also kept within the config after it is
+  lowered), and the slot counts of the Anomaly Engine, Convergence Altar and Mission Bay inventories.
+
+### Performance: server
+
+* **Large multiblocks are checked a piece at a time.** A structure with more than 4,096 blocks used to be checked in a
+  single tick, which could cause a lag spike when a big machine was placed, loaded or rechecked. The check now spreads
+  over several ticks (up to 4,096 blocks each) and the result is the same. Small machines still finish in one tick.
+* **Running machines no longer send themselves twice a second.** Progress and stored energy reach the client every
+  half second while the machine's screen is open, and every ten seconds otherwise; status, recipe and inventory changes
+  still go at once. Per tick, a running machine only marks its chunk for saving instead of updating all its
+  neighbours (comparators still see it start and stop). Energy Cells tell neighbours only when their comparator level
+  changes; Field Projectors and Zeno Anchors no longer update neighbours on every transfer.
+* **Gravity and jump laws no longer send an attribute update every tick;** they change the player's attributes only
+  when the value really changes.
+* **A parallel finish settles once:** all the runs of a parallel recipe update the machine and its neighbours once at
+  the end, not once per item moved.
+* **Idle machines** no longer build their recipe input (with a copy of the ME stock, when linked) on every idle tick.
+* **Structure scans** look up what each part of a structure accepts once, and no longer make a new position and list
+  for every cell; an unbuilt structure nobody is looking at evaluates its physics once a second.
+* **Arrivals on Titan, in Inner Space and on the Accretion Frontier** skip columns the world generator says are sea or
+  plasma, instead of generating their chunks while searching for land.
+* **Memory:** lists of field projectors, transceivers, power beams and the ME recipe cache are cleared when a world is
+  closed, so leaving a world no longer keeps it in memory.
+* **Transceivers** keep the handlers of the blocks they face (they were looked up several times a tick) and read their
+  tier once. Recipe biome lists are read once. Multiblock definitions are read without a lock. The Empyrean Assembly
+  Table answers pipes from a kept list.
+
+### Performance: client
+
+* **Glows are drawn together.** The soft glows round machine effects were each their own draw call, up to hundreds a
+  frame; they are now gathered and drawn in one go wherever the drawing settings allow.
+* **Lensing copies less of the screen.** The gravitational lensing effect copied the whole screen up to twice a frame;
+  it now copies only the part round the lenses.
+* **Sky backgrounds are built once.** The fixed parts of the Bulk, Hyperreal, Empyrean, Frontier and Orbit skies (the
+  colour dome, the backdrop, Orbit's steady stars) are kept on the graphics card instead of being rebuilt every frame.
+  Twinkling stars and moving parts are still drawn fresh. The fractal sky's cube is one draw instead of six.
+* **Singularity items** use tables of ready worked out circle points instead of thousands of sine and cosine sums per
+  item per frame.
+* **Machine effects keep separate buffers** for each kind of drawing (beams, items, see through), so switching between
+  them no longer forces a draw each time.
+* **Fewer throwaway objects every frame** (lists of effects, the penteract's corners, the altar's lightning), and the
+  Forged Core is no longer drawn when it is off screen. An unused helper class was removed.
+* **Sodium:** moving machine parts now tell Sodium their animated textures are in use, so with "Animate only visible
+  textures" on they no longer risk looking frozen. Keep that Sodium setting on; it saves a lot of work with this mod.
+  Sodium is not needed; without it nothing changes.
+* **Animated textures, pixel for pixel the same:** 21 animations whose frames were all identical are now still images,
+  and 630 strips store each different frame once, with repeated frames joined into longer steps (fewer texture
+  uploads; 5,066 fewer frames). Checked tick by tick against the old textures: identical.
+* **Machine working sounds** start again if the sound engine dropped them (they could stay silent until a relog), only
+  start within hearing range, and are forgotten on logging out.
+* **Glows and galaxies** use precomputed directions and star layouts, and no longer allocate for every glow.
+* **Machine effects** read their settings once instead of parsing them every frame.
+* **Procedural renderers** ask for their buffer once per quad, not once per vertex.
+* **Fractured Reality** draws its smallest copies only within 16 blocks.
+* **The glossary** keeps its list and wrapped text between frames; console panels draw their pattern in one batch.
+
+Looked at and left as is: splitting animated textures into a still base and a shared moving overlay. Of 1,711
+animated textures only 2 pairs share an overlay exactly, so it would save almost nothing without changing their look.
 
 ### Fixes
 
