@@ -42,7 +42,7 @@ public record ResearchPuzzle(String goal, String name, String lhs, String form, 
     }
 
     /**
-     * 1.4.2: this world's values, some of them given in another unit than the formula usually takes them (the player
+     * 1.4.3: this world's values, some of them given in another unit than the formula usually takes them (the player
      * converts them first). {@code values} are in the usual units, exactly as the shown numbers convert, so the answer
      * is checked against what the player sees; {@code shown} maps a converted value to the unit it is shown in.
      */
@@ -192,7 +192,7 @@ public record ResearchPuzzle(String goal, String name, String lhs, String form, 
         return given;
     }
 
-    /** 1.4.2: the question's text with this world's values written in, a converted value with its own unit in place of the usual one. */
+    /** 1.4.3: the question's text with this world's values written in, a converted value with its own unit in place of the usual one. */
     public static String fill(String text, Drawn d) {
         if (d.shown().isEmpty()) return fill(text, d.values());
         StringBuilder b = new StringBuilder();
@@ -265,7 +265,7 @@ public record ResearchPuzzle(String goal, String name, String lhs, String form, 
         return close(x, answer(values));
     }
 
-    /** 1.4.2: answers are asked to this many significant figures. */
+    /** 1.4.3: answers are asked to this many significant figures. */
     public static final int SIG_FIGS = 3;
 
     /** A whole number answer (and not a huge one): asked for exactly. */
@@ -274,7 +274,7 @@ public record ResearchPuzzle(String goal, String name, String lhs, String form, 
     }
 
     /**
-     * 1.4.2: right to three significant figures: within one unit of the third figure (4.56e-26 takes 4.55e-26 to
+     * 1.4.3: right to three significant figures: within one unit of the third figure (4.56e-26 takes 4.55e-26 to
      * 4.57e-26); a whole number answer exactly. Before, anything within 1 % counted.
      */
     public static boolean close(double x, double a) {

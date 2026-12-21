@@ -14,7 +14,7 @@ import net.neoforged.neoforge.fluids.FluidUtil;
 import javax.annotation.Nullable;
 
 /**
- * 1.4.2: the settings window of an Entangled Link, Relay or Transceiver. It holds only the player's inventory (so an
+ * 1.4.3: the settings window of an Entangled Link, Relay or Transceiver. It holds only the player's inventory (so an
  * item can be picked up and shown to a filter); the settings live in the block entity and reach the client with it.
  * Button ids: 0..5 cycle a side's mode, 10..15 the face used on that side, 20 items mode, 21 fluids mode, 22 energy,
  * 30..38 set an item filter slot from the carried item, 40..45 a fluid filter slot from the fluid the carried item holds.

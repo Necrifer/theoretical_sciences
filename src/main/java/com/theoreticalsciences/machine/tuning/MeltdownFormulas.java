@@ -20,7 +20,7 @@ import java.util.Map;
 import java.util.Random;
 
 /**
- * 1.4.2: the formula each machine asks before it melts down on purpose (data/theoreticalsciences/ts_meltdown/formulas.json,
+ * 1.4.3: the formula each machine asks before it melts down on purpose (data/theoreticalsciences/ts_meltdown/formulas.json,
  * read from the mod jar on both sides, so the screen and the server agree; made by tools/meltdown_formulas.py).
  * <p>A puzzle is drawn from a seed: every input at random inside its range, rounded as it is shown, and the answer
  * worked out from those shown values. The client picks the seed and sends it back with the answer; the server draws
@@ -34,7 +34,7 @@ public final class MeltdownFormulas {
 
     public record Formula(String machine, String concept, String ask, String unit, String lhs, String rhs, Expr expr, double abs, List<Var> vars, boolean exact) {}
 
-    /** 1.4.2: answers are asked to this many significant figures (one unit in the last of them either way counts). */
+    /** 1.4.3: answers are asked to this many significant figures (one unit in the last of them either way counts). */
     public static final int SIG_FIGS = 3;
 
     /**
@@ -135,7 +135,7 @@ public final class MeltdownFormulas {
                 double lo = v.min(), hi = v.max();
                 if (v.below() != null && index.containsKey(v.below())) hi = Math.min(hi, env[index.get(v.below())] - 1);
                 raw[i] = lo >= hi ? lo : lo + r.nextDouble() * (hi - lo);
-                // 1.4.2: often shown in another unit, so it has to be converted before it goes into the formula
+                // 1.4.3: often shown in another unit, so it has to be converted before it goes into the formula
                 if (!v.alts().isEmpty() && r.nextDouble() < CONVERT) alt[i] = v.alts().get(r.nextInt(v.alts().size()));
                 env[i] = shownValue(raw[i], v, alt[i]);
             }
@@ -191,7 +191,7 @@ public final class MeltdownFormulas {
     }
 
     /**
-     * 1.4.2: how far off an answer may be: one unit in its third significant figure (so 4.56e-26 takes 4.55e-26 to
+     * 1.4.3: how far off an answer may be: one unit in its third significant figure (so 4.56e-26 takes 4.55e-26 to
      * 4.57e-26), half a unit for a whole number answer, or the formula's own absolute tolerance near zero.
      */
     public static double tolerance(double answer, boolean exact, double abs) {

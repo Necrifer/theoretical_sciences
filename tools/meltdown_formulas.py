@@ -1,5 +1,5 @@
 """
-1.4.2: the formula each machine asks before it will melt down on purpose.
+1.4.3: the formula each machine asks before it will melt down on purpose.
 
 Every machine that can fail (it has a tuning profile) gets one equation from the science it runs on. Each time the
 screen opens, the inputs are drawn at random inside their ranges and rounded as shown, the answer is worked out from
@@ -441,7 +441,7 @@ f("photogrammetry_gantry", "Two cameras a baseline apart see a near point shift 
   [("fl", "f", "focal length", "mm", 10, 50, 1), ("B", "B", "baseline", "m", 0.1, 2, 2), ("d", "δ", "disparity on the sensor", "mm", 0.1, 5, 2)])
 
 # ---------------------------------------------------------------- plain units
-# 1.4.2: no unit carries a power of ten any more ("10²⁶ W", "10⁻²⁵ kg/m³"): values are given, and the answer is asked
+# 1.4.3: no unit carries a power of ten any more ("10²⁶ W", "10⁻²⁵ kg/m³"): values are given, and the answer is asked
 # for, in the plain unit, written as 3.20e26 where needed. A value so changed is drawn to "sig" significant figures.
 import re as _re
 
@@ -480,7 +480,7 @@ import math
 for _f in F: _plain(_f)
 
 # ---------------------------------------------------------------- other units
-# 1.4.2: a value can be shown in another unit than the formula takes, so the player has to convert it first. Only SI
+# 1.4.3: a value can be shown in another unit than the formula takes, so the player has to convert it first. Only SI
 # units, their usual prefixes and widely used units. Each entry: formula unit -> (shown unit, factor, offset), with
 # value in the formula's unit = shown value * factor + offset. An alternative is offered only where the shown numbers
 # stay readable (between 0.01 and 100,000).

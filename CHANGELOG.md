@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.4.2: New artwork, a larger World Tree and Initiate Meltdown
+## 1.4.3: New artwork, a larger World Tree and Initiate Meltdown
 
 **A new look, a far larger World Tree, a way to set off any meltdown on purpose, and smarter Entangled transport.**
 Requires NeoForge 1.21.1 (Java 21). Update the server and every player together.

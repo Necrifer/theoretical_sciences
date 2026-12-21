@@ -124,13 +124,13 @@ public final class QHConfig {
                 .defineListAllowEmpty("animaMundiSkipMods", java.util.List.of(), () -> "modid", o -> o instanceof String);
         b.pop();
         b.push("creative_items");
-        STRIP_CREATIVE_RECIPES = b.comment("1.4.2: the creative items the Core's Forge makes (every mod's creative items, and Avaritia's infinity gear) are made only there. With this on, every other recipe for them is removed when recipes load, so it no longer shows in JEI or EMI: Avaritia's Extreme Crafting recipes for other mods' creative items and for its infinity gear, and the creative recipes mods give their own items (Botania's Everlasting Guilty Pool, for example). Items tagged theoreticalsciences:forge_exempt keep all their recipes.")
+        STRIP_CREATIVE_RECIPES = b.comment("1.4.3: the creative items the Core's Forge makes (every mod's creative items, and Avaritia's infinity gear) are made only there. With this on, every other recipe for them is removed when recipes load, so it no longer shows in JEI or EMI: Avaritia's Extreme Crafting recipes for other mods' creative items and for its infinity gear, and the creative recipes mods give their own items (Botania's Everlasting Guilty Pool, for example). Items tagged theoreticalsciences:forge_exempt keep all their recipes.")
                 .define("removeOtherCreativeRecipes", true);
         KEEP_CREATIVE_RECIPES = b.comment("Recipes that are kept anyway: a recipe id (\"modid:path\"), or \"modid:*\" for every recipe of that mod or pack. Recipes made by KubeJS scripts are kept by default, so a pack can still add its own routes.")
                 .defineListAllowEmpty("keepCreativeRecipesFrom", java.util.List.of("kubejs:*"), () -> "modid:*", o -> o instanceof String);
         b.pop();
         b.push("worldgen");
-        UNDERGROUND_BUILDINGS = b.comment("1.4.2: if true, this mod's buildings in the Overworld (the abandoned observatory, the crashed satellite, the magnetic anomaly site, the meteorite crater, the observatory, greenhouse and library ruins, the dig sites, the buried tells, the BSL4 field stations and the anomaly vaults) are built underground, in caverns deep in the stone, instead of on the surface. The survey benchmarks stay on the surface, where surveyors set them. Only newly generated chunks change; restart the world after changing it.")
+        UNDERGROUND_BUILDINGS = b.comment("1.4.3: if true, this mod's buildings in the Overworld (the abandoned observatory, the crashed satellite, the magnetic anomaly site, the meteorite crater, the observatory, greenhouse and library ruins, the dig sites, the buried tells, the BSL4 field stations and the anomaly vaults) are built underground, in caverns deep in the stone, instead of on the surface. The survey benchmarks stay on the surface, where surveyors set them. Only newly generated chunks change; restart the world after changing it.")
                 .define("buildingsUnderground", false);
         b.pop();
         b.push("chronal_accelerator");

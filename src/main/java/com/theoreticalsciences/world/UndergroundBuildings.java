@@ -15,7 +15,7 @@ import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Proxy;
 
 /**
- * 1.4.2: the config option worldgen.buildingsUnderground. The Overworld buildings this mod builds in code (the
+ * 1.4.3: the config option worldgen.buildingsUnderground. The Overworld buildings this mod builds in code (the
  * observatory, greenhouse and library ruins, dig sites, buried tells, BSL4 field stations and anomaly vaults) call
  * {@link #redirect} first: with the option on, a cavern is dug deep in the stone and the building is handed a world
  * whose "ground" is that cavern's floor, so it builds there exactly as it would on the surface. (The template

@@ -142,10 +142,10 @@ public class MachineScreen extends AbstractContainerScreen<MachineMenu> {
         return addRenderableWidget(w);
     }
 
-    /** 1.4.2: the Initiate Meltdown button sits in the console's header (the header keeps room for it). */
+    /** 1.4.3: the Initiate Meltdown button sits in the console's header (the header keeps room for it). */
     private boolean meltdownInHeader;
 
-    /** 1.4.2: Initiate Meltdown, for any machine that can fail (not needed for progression; it is there for packs). */
+    /** 1.4.3: Initiate Meltdown, for any machine that can fail (not needed for progression; it is there for packs). */
     private void meltdownButton(int x, int y, int w) {
         if (!(menu.be instanceof ControllerBlockEntity cb) || profile() == null
                 || com.theoreticalsciences.machine.tuning.MeltdownFormulas.of(cb.type.id()) == null) return;

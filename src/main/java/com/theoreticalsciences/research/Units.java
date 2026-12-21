@@ -7,7 +7,7 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * 1.4.2: other units a research value can be given in, so the player has to convert it before it fits the formula.
+ * 1.4.3: other units a research value can be given in, so the player has to convert it before it fits the formula.
  * Only SI units with their usual prefixes and widely used units. value in the usual unit = shown * f + o.
  */
 public final class Units {
