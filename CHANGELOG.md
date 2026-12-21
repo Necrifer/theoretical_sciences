@@ -1,107 +1,114 @@
 # Changelog
 
-## 1.4.2: Creative items, buildings underground and storage blocks
+## 1.4.2: New artwork, a larger World Tree and Initiate Meltdown
 
-### The World Tree, three times as large
-* **Hyperdimensional Reality is 1536 blocks high** (was 512), and its World Tree is three times its old size: the trunk
-  climbs to Y 1250 (was 430) and is nearly 150 blocks across at its foot (was 52), hollow, with a nine block shell
-  around its glowing heart. Twelve great limbs (was nine) branch four times and reach nearly 3000 blocks out, under a
-  crown that reaches the top of the dimension; twelve roots (was nine) sprawl up to 870 blocks over the ocean, kinked
-  like real roots. 4536 bubble universes hang from its branches (was 3402).
-* The arrival ring around the trunk is wider to match, and travellers land on it.
-* Chunks already generated keep the old tree. Reset the dimension to see the new one whole.
+**A new look, a far larger World Tree, a way to set off any meltdown on purpose, and smarter Entangled transport.**
+Requires NeoForge 1.21.1 (Java 21). Update the server and every player together.
 
-### Entangled Links, Relays and Transceivers: sides and filters
-* **Use one (with anything but the Entanglement Tuner) to open its settings.** Each of the six blocks around it can be
-  sent from, received into or left alone, so one transceiver can pull out of a chest on one side and feed a machine on
-  another, or serve several machines at once. Before, it only worked on the one block it sat on.
-* **Pick the face used on each side**: Auto (the face touching the transceiver) or any of the six, for machines that
-  only give or take on one side.
-* **Filters**: nine item slots and six fluid slots (click with an item, or with a bucket or tank of the fluid; empty
-  handed clears), each set to Everything, Only listed, All but listed or Nothing, and energy can be switched off. Both
-  ends must let a thing through. Fluids now move tank by tank, so a filter can pick one fluid out of a machine with
-  several.
-* A transceiver keeps working exactly as before until its settings are changed. On one that has been set up, sneak and
-  use with the tuner swaps every sending side with every receiving one.
+## Highlights
+* **New artwork** for nearly every item, block, mob and multiblock, with working animations for machines.
+* **The World Tree** in Hyperdimensional Reality is now three times its old size.
+* **Initiate Meltdown**: every machine that can melt down has a button that opens its own physics formula. Solve it and the containment fails at once.
+* **Entangled Links, Relays and Transceivers** can work on all six sides and filter what they carry.
+* **Research and meltdown questions** now give values in mixed units and ask for answers to 3 significant figures.
+* **Creative items** can only be made in the Core's Forge.
+* **69 new storage blocks** for the mod's resources.
+* **An option to build the mod's Overworld buildings underground.**
 
-### Answers: plain units and significant figures
-* **No answer or value is in a unit with a power of ten in it any more** ("10⁻²⁵ kg/m³", "10²⁶ W"): 18 meltdown
-  answers, 53 meltdown values and 25 research puzzles now use the plain unit, and a very large or small number is
-  written as 4.56 × 10⁻²⁶ (typed 4.56e-26).
-* **Every question says how precise the answer must be**: to 3 significant figures (one unit in the third figure
-  either way counts, so 4.56e-26 takes 4.55e-26 to 4.57e-26), or as a whole number where the answer is a count.
-  Before, anything within 1 % counted.
-* Fixed four research puzzles (Frame Dragging, Fusion Ignition, Nuclear Isomers, Planetary Geology) whose answer was
-  divided by a random number while the question asked for it in a fixed unit.
+## Artwork and sound
+* **Items:** about 1,190 items redrawn, many with their own animation.
+* **Blocks:** most block textures redrawn, plus about 440 new ones.
+* **Coils:** the coil blocks have new models with caps, windings and a separate formed look. This covers the Superconducting, Spacetime Alloy, Chronosteel, Cosmic Neutronium, Transfinite and Logos coils, the Toroidal Field, NMR Magnet, Warp Ring, Funnel and Cracking coils, and the Tesla Coil.
+* **Multiblocks:** all 102 structures have been reworked, with new layouts, moving parts and larger effects.
+* **Working animations:** machines now show what they do while running, step by step, through new working cycles for their visible parts.
+* **Mobs:** every mob family has new textures and models, including 54 new mob skins.
+* **Empyrean:** new animated spawn eggs for the Halo Lamb, Cherub, Choir Seraph, Cloud Ray, Dweller and Threshold Warden. The Empyrean's leaves, marble, glass, bells and grass are animated.
+* **Divine Raiment** (the Transcendence armour) has articulated 3D armour models for the crown, mantle, greaves and treads.
+  * When charged, it shows a starfield skin, gauntlets in first person and folding wings.
+  * Partly worn, it shows the wearer's own skin.
+* **The Godform** has a new astral look in place of the old halo and wings.
+* **Sound:** mob sounds, the 14 machine running sounds and many block sounds have been remade.
 
-### Research puzzles: other units
-* Step 2 of a research derivation now first lists each given term, what it is and the unit it usually takes, then
-  asks the question.
-* In 151 of the 456 research puzzles, values (in the question and the Given row) are often written in another unit,
-  the same kind as the meltdown formulas use: convert them first. Only everyday sized numbers change unit; a value
-  like 1.602e-19 stays as it is. Each world picks its own units along with its own numbers, and the server checks
-  against the same.
-* Fixed the Antimatter Propulsion puzzle, which wrote its mass in grams while the answer needed kilograms.
+## The World Tree, three times as large
+* Hyperdimensional Reality is now 1,536 blocks high (was 512).
+* **Trunk:** climbs to Y 1,250 (was 430) and is about 145 blocks across at its foot (was 52). It is still hollow around its glowing heart.
+* **Limbs and roots:** twelve great limbs reach nearly 3,000 blocks out, and twelve kinked roots run up to 870 blocks over the ocean.
+* **Bubble universes:** 4,536 hang from the branches (was 3,402).
+* The arrival ring around the trunk is wider, and travellers land on it.
+* **Existing worlds:** chunks already generated keep the old tree. Reset the Hyperdimensional Reality dimension to see the new one whole.
 
-### Initiate Meltdown
-* **Every machine that can melt down (130 of them) has an Initiate Meltdown button**: under its physics or tuning
-  panel, or in the top bar of its console. It opens the machine's own formula, from the science it runs on (the
-  Tokamak's Lawson triple product, the Cyclotron's frequency, the Fractionation Spire's Fenske equation, the Gene Pool
-  Bench's genetic drift, the Cantor Diagonalizer's vanishing length and so on), with a short line on what it means
-  and every value it needs.
-* The right answer (within 1 %) makes the containment fail at once: the usual alarms, then the machine's own hazard,
-  and it needs recalibrating afterwards, like any failed machine. Proof Certificates do not catch a meltdown set off
-  on purpose. A wrong answer draws new values. The server checks the answer again itself.
-* **The screen reads like a worked problem**: the formula, then each term with what it is and the unit it usually
-  takes, then the values, then the question.
-* **Values often come in other units** than the formula takes (78 of the 130 formulas): a temperature in °C where the
-  formula wants kelvin, a pressure in mmHg, bar, atm or psi instead of kPa, a wavelength in µm or Å instead of nm, a
-  field in mT or gauss, a speed in km/h, and so on, so they must be converted before the units cancel. Only SI units
-  with their usual prefixes and widely used units. Every puzzle of a formula that can have one has at least one.
-* Not needed for progression: it is there for modpacks that want a reactor to go up on cue.
-* The formulas live in `data/theoreticalsciences/ts_meltdown/formulas.json`, made by `tools/meltdown_formulas.py`.
+## Initiate Meltdown
+* **Which machines:** all 130 machines that can melt down have an **Initiate Meltdown** button, either under their physics or tuning panel or in the console's top bar.
+* **What it shows:** the machine's own formula from the science it runs on, for example:
+  * the Tokamak's Lawson triple product;
+  * the Cyclotron's frequency;
+  * the Fractionation Spire's Fenske equation;
+  * the Gene Pool Bench's genetic drift.
+* **Layout:** the screen reads like a worked problem: the formula, then each term with what it is and the unit it usually takes, then the values, then the question.
+* **Units:** in 78 of the formulas, values are often given in another unit, so they must be converted first. Examples are °C instead of kelvin, mmHg, bar or psi instead of kPa, µm or Å instead of nm, and mT or gauss instead of tesla.
+* **Right answer:** the containment fails immediately, with the usual alarms and then the machine's own hazard. The machine needs recalibrating afterwards, and Proof Certificates do not protect against a meltdown set off on purpose.
+* **Wrong answer:** new values are drawn. The server checks every answer itself.
+* **Progression:** the button is not needed for progression. It exists for modpacks that want a reactor to go up on cue.
 
+## Entangled Links, Relays and Transceivers
+* **Settings window:** use one with anything other than the Entanglement Tuner to open it.
+* **Six sides:** each of the six neighbouring blocks can be set to **Send**, **Receive** or **Off**. One transceiver can now pull from a chest on one side and feed a machine on another, or serve several machines at once.
+* **Choose the face:** for each side, pick which face of the neighbouring block is used. This is for machines that only accept or give items on one particular side.
+* **Filters:**
+  * 9 item slots and 6 fluid slots. Click one with an item, or with a bucket or tank of a fluid, to fill it; click with an empty hand to clear it.
+  * Each list can be set to Everything, Only listed, All but listed or Nothing.
+  * Energy can be switched off.
+  * Both ends of a link must allow a thing for it to pass.
+* **Machines with several tanks:** fluids now move tank by tank, so a filter can pick one fluid out of a machine with several tanks.
+* **Existing setups:** a transceiver works exactly as before until its settings are changed. On one that has been set up, using the tuner while sneaking swaps all its sending and receiving sides.
 
-### Creative items are made only in the Core's Forge
-* **Every other recipe for the creative items the Core's Forge makes is removed.** The Forge makes every mod's creative
-  items (and Avaritia's infinity gear) from Simulated Universes, but other recipes skipped it: Avaritia's Extreme
-  Crafting recipes for Mekanism's creative tanks and energy cube, AE2's creative energy cell, Botania's Everlasting
-  Guilty Pool, Ender IO's creative power and more, Avaritia's own recipes for its infinity gear, and the creative
-  recipes mods give their own items (Botania's Everlasting Guilty Pool, Creative Corporea Spark and Infrangible
-  Platform on the Terrestrial Agglomeration Plate and the Extreme Crafting Table). Now, whenever recipes load (the
-  world starting, or /reload), all of them are taken out, so they no longer show in JEI or EMI and cannot be crafted.
-* Avaritia's Eternal Singularity is among the Forge's relics too, so Avaritia's Infinity Catalyst, and with it the
-  Infinity Ingot, now goes through the Forge as well. Tag the Eternal Singularity `theoreticalsciences:forge_exempt`
-  to give Avaritia back its own route.
-* Kept: this mod's recipes, recipes made by KubeJS scripts, and every recipe for an item tagged
-  `theoreticalsciences:forge_exempt`.
-* Config (`theoreticalsciences-common.toml`, section `creative_items`): `removeOtherCreativeRecipes` (on by default)
-  turns this off; `keepCreativeRecipesFrom` lists recipes to keep anyway, by recipe id or as `modid:*` for a whole
-  mod or pack (`kubejs:*` by default). The server log names every recipe removed.
+## Research puzzles
+* **Step 2 terms:** after the formula is derived, step 2 first lists each given term, what it is and its usual unit.
+* **Units:** in 151 of the 456 puzzles, values are often written in another unit and must be converted. Only everyday-sized numbers change; a value like 1.602e-19 stays as it is. Each world picks its own units along with its own numbers.
+* **Existing worlds:** puzzles that are not yet solved will show the new values and units.
 
-### The mod's Overworld buildings can be built underground
-* **New config option `buildingsUnderground`** (section `worldgen`, off by default). When on, the mod's buildings in
-  the Overworld are built in caverns deep in the stone, between Y -44 and Y 4, instead of on the surface: the
-  abandoned observatory, the crashed satellite, the magnetic anomaly site and the meteorite crater (a buried crater,
-  like Chicxulub), and the observatory, greenhouse and library ruins, the dig sites, the buried tells, the BSL4 field
-  stations and the anomaly vaults. Each gets a cavern of its own with a solid floor, and water or lava at its edges is
-  walled off with stone so it does not flood.
-* The fallout shelters were already underground, and the survey benchmarks stay on the surface, where surveyors set
-  them.
-* Only newly generated chunks change. Restart the world after changing the option.
+## Answers: plain units and significant figures
+* **No powers of ten in units:** no value or answer uses a unit like "10⁻²⁵ kg/m³" any more. Very large or small numbers are written 4.56 × 10⁻²⁶ and typed as 4.56e-26.
+* **Precision is stated:** every question says how precise the answer must be.
+  * Most answers are given to **3 significant figures**; being off by at most one in the third figure counts.
+  * Counts are given **as a whole number** and must be exact.
+  * Before, anything within 1% counted.
 
-### Storage blocks for the mod's resources
-* **69 new storage blocks**, one for every ingot, gem and ore drop of the mod that had none: Aluminium, Anti-Gold, Anti-Iron, Bloomery Steel, Flerovium, Hypernova Alloy, Lithium, Lithium-6, Metallic Hydrogen, Mirror Alloy, Stellar Iron, Unbihexium, Tidal Alloy, Apeiron, Crystalline Matrix, Diagonal, Negative Mass, Omnipotent Metal, Pure Concept, Transcendent Metal, Corundum, Garnet, Peridot, Moissanite, Fluorspar, Anticarbon, Raw Amber, Antisilicon, Cardinal Shards, Cosmic Ray Shards, Dilaton, Einstein Ring Lenses, Euclidean Shards, Frozen Photons, Hypersphere Fragments, Kaluza-Klein Shards, Moduli, Ordinal Shards, Prime Shards, Pulsar Timing Crystals, Retrocausal Crystals, Tautology Shards, Transcendental Crystals, Virtual Gravitons, Virtual Monopoles, Virtual Photons, Virtual Quarks, Raw Anti-Gold, Raw Anti-Iron, Raw Pitchblende, Rich Copper, Rich Gold, Rich Iron, Bridgmanite, Ringwoodite, Accretion Disk Slag, Brown Dwarf Core, Degenerate Matter, Magnetar Crust, Exoplanet Core, Primordial Ejecta, Fission Fragments, Geodesic Thread, Interstellar Dust, Epsilon Dust, Fractal Dust, Fossil Fragments, Stromatolite, Organic Evaporite.
-* **Made in the Extreme Assembly Table** in the same 9 by 9 pattern as the Omnium Block: 40 of the resource around 41
-  pieces of five related materials (Earth minerals with Earth minerals, stellar matter with stellar matter, the
-  Antiverse with the Antiverse, the Bulk's crystals with each other; the last metals with what they are made beside).
-* **Made cheaply in the Sintering Press**: 9 of the resource into 1 block, the vanilla rate, quickly and for little
-  power. Any block goes back into 9 of its resource in a crafting grid.
-* Each block has its own texture in the colours of its resource, a description in the Codex, and the sound of its
-  material (metals ring, gems chime, dusts crunch like sand). Iron pickaxes mine the Overworld ones, diamond pickaxes
-  the rest. The Raw Pitchblende and Fission Fragment blocks are strongly radioactive, and the Rich Iron and Magnetar
-  Crust blocks are magnetic. All are tagged as storage blocks (`c:storage_blocks`) for other mods.
-* The new blocks are made by `tools/gen_resource_blocks.py` from the table in `tools/resource_blocks.py`.
+## Creative items come only from the Core's Forge
+* **Removed recipes:** every other recipe for a creative item that the Core's Forge makes is removed. This includes Avaritia's Extreme Crafting recipes for other mods' creative items, Avaritia's infinity gear, and mods' own creative recipes (such as Botania's Everlasting Guilty Pool). They no longer show in JEI or EMI.
+* **Avaritia:** the Infinity Catalyst and Infinity Ingot now go through the Forge too. Tag the Eternal Singularity `theoreticalsciences:forge_exempt` to give Avaritia back its own route.
+* **What is kept:**
+  * this mod's own recipes;
+  * KubeJS recipes;
+  * recipes for any item tagged `theoreticalsciences:forge_exempt`.
+* **Config:** `creative_items.removeOtherCreativeRecipes` (on by default) turns this off, and `creative_items.keepCreativeRecipesFrom` (default `kubejs:*`) keeps chosen recipes or whole mods. The server log names every recipe removed.
+
+## Storage blocks
+* **What:** 69 new storage blocks, one for every ingot, gem and ore drop that had none, from Aluminium and Garnet to Pure Concept and Virtual Quarks.
+* **Making them:** crafted in the Extreme Assembly Table in the Omnium Block's 9 × 9 pattern, or made cheaply in the Sintering Press at the vanilla rate of 9 into 1. A block uncrafts back into 9 in a crafting grid.
+* **Properties:**
+  * Each has its own texture, a Codex entry and the sound of its material.
+  * Raw Pitchblende and Fission Fragment blocks are radioactive.
+  * Rich Iron and Magnetar Crust blocks are magnetic.
+  * All are tagged `c:storage_blocks`.
+
+## Underground buildings (config)
+* **New option** `worldgen.buildingsUnderground` (off by default). When it is on, the mod's Overworld buildings generate in their own caverns between Y −44 and Y 4, walled off from water and lava.
+* **Which buildings:** the observatory, crashed satellite, magnetic anomaly site, meteorite crater, ruins, dig sites, buried tells, BSL4 field stations and anomaly vaults.
+* **When it applies:** only newly generated chunks change, so restart the world after switching it.
+
+## Fixes
+* **Antimatter Propulsion:** the research puzzle gave its mass in grams while the answer was calculated in kilograms.
+* **Four research puzzles** divided their answer by a random number while asking for it in a fixed unit: Frame Dragging, Fusion Ignition, Nuclear Isomers and Planetary Geology.
+* **Descriptions:** text for the Entangled Link, Transceiver and Entanglement Tuner updated to match the new controls.
+
+## Notes for modpacks
+* **New config options:** `creative_items.removeOtherCreativeRecipes`, `creative_items.keepCreativeRecipesFrom` and `worldgen.buildingsUnderground`.
+* **New data:**
+  * meltdown formulas in `data/theoreticalsciences/ts_meltdown/formulas.json`;
+  * the item tag `theoreticalsciences:forge_exempt`;
+  * the 69 storage blocks in `c:storage_blocks`.
+* **Height change:** Hyperdimensional Reality is now 1,536 blocks high.
 
 ## 1.4.1: In plain words, and item art in the Minecraft style
 
