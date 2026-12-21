@@ -21,20 +21,20 @@
   "name": "Photon number density of black-body radiation (the baryon-to-photon ratio)",
   "lhs": "n _ γ",
   "form": "1 / π ^ 2 * int ( 0 , ∞ , E ^ 2 / ( exp ( E / ( kB * T ) ) - 1 ) , E )",
-  "expr": "1000 * n / ( 20.29 * T ^ 3 )",
-  "ask": "The integral gives n_γ = 2ζ(3)(k_BT)³/π² ≈ 20.29·T³ photons per cm³ (T in kelvin). Today T = @{T} K. With n × 10⁻⁷ baryons per cm³, find the baryon-to-photon ratio η = n_B/n_γ in units of 10⁻¹⁰.",
+  "expr": "n / ( 20.29 * T ^ 3 )",
+  "ask": "The integral gives n_γ = 2ζ(3)(k_BT)³/π² ≈ 20.29·T³ photons per cm³ (T in kelvin). Today T = @{T} K. With n = @{n} baryons per cm³, find the baryon-to-photon ratio η = n_B/n_γ.",
   "vars": {
-   "n": "baryon number density (10⁻⁷ cm⁻³)",
+   "n": "baryon number density (cm⁻³)",
    "γ": "photons",
    "E": "photon energy",
    "kB": "Boltzmann constant",
    "T": "temperature of the radiation"
   },
   "given": {
-   "n": 2.5,
+   "n": 2.5e-07,
    "T": 2.725
   },
-  "unit": "10⁻¹⁰",
+  "unit": "",
   "method": "Integrate the occupation number over momentum space: d³p/(2π)³ times two polarisations is E²dE/π². The integral of x²/(eˣ − 1) is 2ζ(3).",
   "distractors": [
    "+",
@@ -43,9 +43,9 @@
   ],
   "vary": {
    "n": [
-    1.5,
-    3.5,
-    0.01
+    1.5e-07,
+    3.5e-07,
+    1e-09
    ],
    "T": [
     1.63,

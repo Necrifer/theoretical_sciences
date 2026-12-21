@@ -22,19 +22,19 @@
   "lhs": "P",
   "form": "exp ( - ( Δ _ E - T * Δ _ S ) / ( kB * T ) )",
   "expr": "S / ln ( 10 )",
-  "ask": "A brain-sized fluctuation that costs no energy but lowers the entropy by S × 10⁵⁰ k_B has 1/P = 10^X. Find X in units of 10⁵⁰. (A whole universe returns, by Poincaré recurrence, after about e^{10¹²²} years, far longer.)",
+  "ask": "A brain-sized fluctuation that costs no energy but lowers the entropy by S = 1.2e50 k_B has 1/P = 10^X. Find X. (A whole universe returns, by Poincaré recurrence, after about e^{10¹²²} years, far longer.)",
   "vars": {
    "P": "probability",
    "Δ": "change",
    "E": "energy",
-   "S": "entropy (10⁵⁰ k_B in step 2)",
+   "S": "entropy (in units of k_B)",
    "T": "temperature",
    "kB": "Boltzmann constant"
   },
   "given": {
-   "S": 1.2
+   "S": 1.2e+50
   },
-  "unit": "10⁵⁰",
+  "unit": "",
   "method": "Einstein's fluctuation formula: the probability of a state is e^{S/k_B}; for a subsystem in contact with a bath use the total entropy change, Δ_S − Δ_E/T.",
   "distractors": [
    "ħ",

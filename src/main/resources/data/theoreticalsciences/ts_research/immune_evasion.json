@@ -21,21 +21,21 @@
   "lhs": "N",
   "form": "K * exp ( ln ( N _ 0 / K ) * exp ( - α * t ) )",
   "expr": "K * exp ( ln ( n / K ) * exp ( - α * t ) )",
-  "ask": "With K and the starting size n in units of 10⁹ cells, α per month and t in months, find the size of the tumour.",
+  "ask": "With the carrying capacity K and the starting size n counted in cells, α per month and t in months, find the size of the tumour.",
   "vars": {
    "N": "number of tumour cells",
    "K": "carrying capacity",
    "α": "decay rate of the growth rate",
    "t": "time",
-   "n": "starting number of cells (N₀, 10⁹ cells)"
+   "n": "starting number of cells (N₀)"
   },
   "given": {
-   "K": 1000,
-   "n": 1,
+   "K": 1000000000000.0,
+   "n": 1000000000.0,
    "α": 0.1,
    "t": 20
   },
-  "unit": "10⁹ cells",
+  "unit": "cells",
   "method": "Write d ln N/dt = r e^{−αt} and integrate; or note that d ln N/dt = α ln(K/N), so ln(N/K) itself decays exponentially.",
   "distractors": [
    "r",
@@ -44,14 +44,14 @@
   ],
   "vary": {
    "K": [
-    600.0,
-    1400.0,
-    1.0
+    600000000000.0,
+    1400000000000.0,
+    1000000000.0
    ],
    "n": [
-    1.0,
-    3.0,
-    1.0
+    1000000000.0,
+    3000000000.0,
+    1000000000.0
    ],
    "α": [
     0.06,

@@ -25,20 +25,18 @@
     "name": "Spin-trap capacity",
     "lhs": "U",
     "form": "E * N / M",
-    "expr": "E * N / M / u",
-    "ask": "Find U in GJ/kg (u = @{u}) for hafnium-178m2: E = @{E} J (2.446 MeV), N = @{N} /mol, M = @{M} kg/mol.",
+    "expr": "E * N / M / 1000000000",
+    "ask": "Find U in GJ/kg for hafnium-178m2: E = @{E} J (2.446 MeV), N = @{N} /mol, M = @{M} kg/mol.",
     "vars": {
       "U": "energy per kg (GJ/kg)",
       "E": "energy per nucleus (J)",
       "N": "Avogadro constant",
-      "M": "molar mass (kg/mol)",
-      "u": "10\u2079"
+      "M": "molar mass (kg/mol)"
     },
     "given": {
       "E": 3.919e-13,
       "N": 6.022e+23,
-      "M": 0.178,
-      "u": 1000000000.0
+      "M": 0.178
     },
     "unit": "GJ/kg",
     "method": "Nuclei per kilogram are N/M; each gives E.",
@@ -62,11 +60,6 @@
         0.106,
         0.25,
         0.001
-      ],
-      "u": [
-        600000000.0,
-        1400000000.0,
-        10000000.0
       ]
     }
   },

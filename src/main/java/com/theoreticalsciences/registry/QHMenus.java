@@ -21,6 +21,9 @@ public final class QHMenus {
     public static final DeferredHolder<MenuType<?>, MenuType<com.theoreticalsciences.dungeon.AnomalyEngineMenu>> ANOMALY_ENGINE = MENUS.register("anomaly_engine",
             () -> IMenuTypeExtension.create(com.theoreticalsciences.dungeon.AnomalyEngineMenu::fromNetwork));
 
+    public static final DeferredHolder<MenuType<?>, MenuType<com.theoreticalsciences.logistics.TransceiverMenu>> TRANSCEIVER = MENUS.register("entangled_transceiver",
+            () -> IMenuTypeExtension.create(com.theoreticalsciences.logistics.TransceiverMenu::fromNetwork));
+
     public static void register(IEventBus bus) {
         MENUS.register(bus);
     }

@@ -142,9 +142,27 @@ public class MachineScreen extends AbstractContainerScreen<MachineMenu> {
         return addRenderableWidget(w);
     }
 
+    /** 1.4.2: the Initiate Meltdown button sits in the console's header (the header keeps room for it). */
+    private boolean meltdownInHeader;
+
+    /** 1.4.2: Initiate Meltdown, for any machine that can fail (not needed for progression; it is there for packs). */
+    private void meltdownButton(int x, int y, int w) {
+        if (!(menu.be instanceof ControllerBlockEntity cb) || profile() == null
+                || com.theoreticalsciences.machine.tuning.MeltdownFormulas.of(cb.type.id()) == null) return;
+        Runnable open = () -> minecraft.setScreen(new MeltdownScreen(this, cb));
+        Component label = Component.translatable("gui.theoreticalsciences.meltdown_button").withStyle(ChatFormatting.RED);
+        if (console) {
+            // the console's header bar, left of the physics / simulation tabs (below the panel is the console's bottom strip)
+            int bw = 92, bx = ML + MW - 20 - (simInRight() ? 2 * 62 + 4 : 0) - bw;
+            meltdownInHeader = true;
+            addRenderableWidget(HoloButton.of(bx, MT + 3, bw, 11, label, 0xFF3050, open).flat(true).tipKey("gui.theoreticalsciences.meltdown_tip"));
+        } else addRight(HoloButton.of(x, y, w, 13, label, 0xFF3050, open).tipKey("gui.theoreticalsciences.meltdown_tip"));
+    }
+
     @Override
     protected void init() {
         super.init();
+        meltdownInHeader = false;
         phys = null;
         omegaBtn = null;
         viewPhys = viewSim = null;
@@ -172,6 +190,7 @@ public class MachineScreen extends AbstractContainerScreen<MachineMenu> {
                 addRight(HoloButton.of(px() + 4, topPos + PhysicsPanel.H + 4, PhysicsPanel.W - 8, 13, Component.translatable("gui.theoreticalsciences.collapse_review"),
                         0xFF3050, () -> com.theoreticalsciences.client.ClientHooks.confirmCollapse(menu.be.getBlockPos())));
             }
+            meltdownButton(px() + 4, topPos + PhysicsPanel.H + (omegaOffered() ? 19 : 4), PhysicsPanel.W - 8);
             applyView();
             return;
         }
@@ -197,6 +216,7 @@ public class MachineScreen extends AbstractContainerScreen<MachineMenu> {
             addRight(HoloButton.of(x + 4, y + PH + 16, PW - 8, 13, Component.translatable("gui.theoreticalsciences.collapse_review"),
                     0xFF3050, () -> com.theoreticalsciences.client.ClientHooks.confirmCollapse(menu.be.getBlockPos())));
         }
+        meltdownButton(x + 4, y + PH + (omegaOffered() ? 31 : 16), PW - 8);
         applyView();
     }
 
@@ -549,7 +569,7 @@ public class MachineScreen extends AbstractContainerScreen<MachineMenu> {
             return;
         }
         renderTransparentBackground(g);
-        con.monitor(g, font, ML, MT, MW, MH, style, HoloStyle.time(partial), simInRight() ? 2 * 62 + 6 : 0);
+        con.monitor(g, font, ML, MT, MW, MH, style, HoloStyle.time(partial), (simInRight() ? 2 * 62 + 6 : 0) + (meltdownInHeader ? 96 : 0));
         renderBg(g, partial, mx, my);
     }
 

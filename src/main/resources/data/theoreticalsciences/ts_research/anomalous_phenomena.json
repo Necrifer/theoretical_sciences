@@ -21,8 +21,8 @@
   "name": "two-sided tail of the Gaussian distribution (the significance of a deviation)",
   "lhs": "P",
   "form": "2 * int ( μ + k * σ , ∞ , 1 / ( σ * sqrt ( 2 * π ) ) * exp ( - ( x - μ ) ^ 2 / ( 2 * σ ^ 2 ) ) , x )",
-  "expr": "sqrt ( 2 / π ) * exp ( - k ^ 2 / 2 ) / k * 10000000",
-  "ask": "For large k the integral is close to √(2/π)·e^{−k²/2}/k. Physics calls a result a discovery at k = @{k}: find the chance of a deviation that large by accident, in units of 10⁻⁷.",
+  "expr": "sqrt ( 2 / π ) * exp ( - k ^ 2 / 2 ) / k",
+  "ask": "For large k the integral is close to √(2/π)·e^{−k²/2}/k. Physics calls a result a discovery at k = @{k}: find the chance of a deviation that large by accident.",
   "vars": {
    "P": "probability of a deviation of k σ or more",
    "μ": "mean",
@@ -33,7 +33,7 @@
   "given": {
    "k": 5
   },
-  "unit": "10⁻⁷",
+  "unit": "",
   "method": "The two tails are equal by symmetry: integrate one from μ + kσ to infinity and double it. Substitute u = (x − μ)/σ; for large u the tail integral of e^{−u²/2} is e^{−k²/2}/k.",
   "distractors": [
    "ν",

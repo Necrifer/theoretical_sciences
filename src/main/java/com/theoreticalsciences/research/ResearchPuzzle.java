@@ -38,6 +38,126 @@ public record ResearchPuzzle(String goal, String name, String lhs, String form, 
      * the answer changing sign, or wildly out of scale) is drawn again; after enough tries the book values are used.
      */
     public Map<String, Double> given(long salt, String id) {
+        return drawn(salt, id).values();
+    }
+
+    /**
+     * 1.4.2: this world's values, some of them given in another unit than the formula usually takes them (the player
+     * converts them first). {@code values} are in the usual units, exactly as the shown numbers convert, so the answer
+     * is checked against what the player sees; {@code shown} maps a converted value to the unit it is shown in.
+     */
+    public record Drawn(Map<String, Double> values, Map<String, String> shown, Map<String, Double> shownValue) {}
+
+    /** How often a value that can be given in another unit is. */
+    private static final double CONVERT = 0.6;
+
+    public Drawn drawn(long salt, String id) {
+        Map<String, Double> base = drawValues(salt, id);
+        if (salt == 0) return new Drawn(base, Map.of(), Map.of());
+        Map<String, String> usual = usualUnits();
+        List<String> can = new ArrayList<>();
+        for (String k : base.keySet()) {
+            String u = usual.get(k);
+            if (u != null && !Units.alts(u).isEmpty() && convertible(k, u)) can.add(k);
+        }
+        if (can.isEmpty()) return new Drawn(base, Map.of(), Map.of());
+        Random r = new Random(salt * 0x2545F4914F6CDD1DL ^ id.hashCode() * 31L + 0x5DEECE66DL);
+        Map<String, Double> out = new LinkedHashMap<>(base);
+        Map<String, String> shown = new LinkedHashMap<>();
+        Map<String, Double> shownValue = new LinkedHashMap<>();
+        for (String k : can)
+            if (r.nextDouble() < CONVERT) convert(k, usual.get(k), r, out, shown, shownValue);
+        for (int tries = 0; shown.isEmpty() && tries < can.size() * 2; tries++)
+            { String k = can.get(r.nextInt(can.size())); convert(k, usual.get(k), r, out, shown, shownValue); }
+        if (shown.isEmpty()) return new Drawn(base, Map.of(), Map.of());
+        // the rounded shown numbers must still ask a sensible question; otherwise keep the usual units
+        try {
+            double a = answer(out), b = answer(base);
+            if (!(Double.isFinite(a) && (b == 0 ? a == 0 : Math.signum(a) == Math.signum(b))))
+                return new Drawn(base, Map.of(), Map.of());
+        } catch (RuntimeException e) {
+            return new Drawn(base, Map.of(), Map.of());
+        }
+        return new Drawn(Collections.unmodifiableMap(out), Collections.unmodifiableMap(shown), Collections.unmodifiableMap(shownValue));
+    }
+
+    private void convert(String k, String usualUnit, Random r, Map<String, Double> out, Map<String, String> shown, Map<String, Double> shownValue) {
+        String u = usualUnit;
+        double v = out.get(k);
+        List<Units.Alt> ok = new ArrayList<>();
+        double av = Math.abs(v);
+        boolean readable = av >= 0.01 && av <= 1e5;
+        if (!readable) return;      // 1.602e-19 is hard enough as it is: only everyday sized numbers change unit
+        for (Units.Alt a : Units.alts(u)) {
+            if (a.o() != 0) {
+                if (readable || av < 1e-9) ok.add(a);
+                continue;
+            }
+            double x = Math.abs(v / a.f());
+            if (!readable || (x >= 0.01 && x <= 1e5)) ok.add(a);
+        }
+        if (ok.isEmpty()) return;
+        Units.Alt a = ok.get(r.nextInt(ok.size()));
+        double x = (v - a.o()) / a.f();
+        double rounded;
+        if (a.o() != 0) {
+            // keep four significant figures of the value itself, not of the shifted number
+            int dp = Math.max(0, Math.min(6, 3 - (int) Math.floor(Math.log10(Math.max(1e-9, av)))));
+            rounded = java.math.BigDecimal.valueOf(x).setScale(dp, java.math.RoundingMode.HALF_UP).doubleValue();
+        } else
+            rounded = x == 0 ? 0 : new java.math.BigDecimal(x).round(new java.math.MathContext(4)).doubleValue();
+        out.put(k, rounded * a.f() + a.o());
+        shown.put(k, a.unit());
+        shownValue.put(k, rounded);
+    }
+
+    /** Every "@{k}" in the question and the goal is followed by its unit (so a converted value is never shown unit-less there). */
+    private boolean convertible(String k, String u) {
+        for (String t : List.of(goal, ask)) {
+            String ph = "@{" + k + "}";
+            for (int i = t.indexOf(ph); i >= 0; i = t.indexOf(ph, i + 1)) {
+                int j = i + ph.length();
+                while (j < t.length() && t.charAt(j) == ' ') j++;
+                if (!u.equals(Units.unitAt(t, j))) return false;
+            }
+        }
+        return true;
+    }
+
+    /**
+     * The unit each given value usually takes: the unit written after it in the question ("@{T} K"), or the one in
+     * brackets at the end of its description ("mass (kg)").
+     */
+    public Map<String, String> usualUnits() {
+        Map<String, String> out = new LinkedHashMap<>();
+        for (String k : given.keySet()) {
+            String found = null;
+            boolean clash = false;
+            for (String t : List.of(goal, ask)) {
+                String ph = "@{" + k + "}";
+                for (int i = t.indexOf(ph); i >= 0; i = t.indexOf(ph, i + 1)) {
+                    int j = i + ph.length();
+                    while (j < t.length() && t.charAt(j) == ' ') j++;
+                    String u = Units.unitAt(t, j);
+                    if (u == null) continue;
+                    if (found != null && !found.equals(u)) clash = true;
+                    found = u;
+                }
+            }
+            if (found == null) {
+                String d = vars.get(k);
+                if (d != null) {
+                    int a = d.lastIndexOf('('), b = d.lastIndexOf(')');
+                    if (a >= 0 && b == d.length() - 1 && b - a - 1 <= 10) found = d.substring(a + 1, b);
+                }
+            }
+            if (found != null && !clash) out.put(k, found);
+        }
+        return out;
+    }
+
+    /** The values in one world before any is given in another unit (round 22). */
+    private Map<String, Double> drawValues(long salt, String id) {
         if (vary.isEmpty() || salt == 0) return given;
         double base;
         try {
@@ -70,6 +190,39 @@ public record ResearchPuzzle(String goal, String name, String lhs, String form, 
             }
         }
         return given;
+    }
+
+    /** 1.4.2: the question's text with this world's values written in, a converted value with its own unit in place of the usual one. */
+    public static String fill(String text, Drawn d) {
+        if (d.shown().isEmpty()) return fill(text, d.values());
+        StringBuilder b = new StringBuilder();
+        int i = 0;
+        while (i < text.length()) {
+            int s = text.indexOf("@{", i);
+            int e = s < 0 ? -1 : text.indexOf('}', s);
+            if (s < 0 || e < 0) {
+                b.append(text, i, text.length());
+                break;
+            }
+            b.append(text, i, s);
+            String k = text.substring(s + 2, e);
+            i = e + 1;
+            String unit = d.shown().get(k);
+            if (unit != null) {
+                int j = i;
+                while (j < text.length() && text.charAt(j) == ' ') j++;
+                String usual = Units.unitAt(text, j);
+                b.append(show(d.shownValue().get(k)));
+                if (usual != null) {
+                    b.append(text, i, j).append(unit);
+                    i = j + usual.length();
+                }
+                continue;
+            }
+            Double v = d.values().get(k);
+            b.append(v == null ? k : show(v));
+        }
+        return b.toString();
     }
 
     /** The question's text with this world's values written in ({@code @{name}} in the data). */
@@ -109,8 +262,27 @@ public record ResearchPuzzle(String goal, String name, String lhs, String form, 
     }
 
     public boolean answerOk(double x, Map<String, Double> values) {
-        double a = answer(values);
-        return Math.abs(x - a) <= 0.01 * Math.abs(a) + 1e-9;
+        return close(x, answer(values));
+    }
+
+    /** 1.4.2: answers are asked to this many significant figures. */
+    public static final int SIG_FIGS = 3;
+
+    /** A whole number answer (and not a huge one): asked for exactly. */
+    public static boolean whole(double a) {
+        return Math.abs(a) >= 1 && Math.abs(a) < 1e6 && Math.abs(a - Math.rint(a)) <= 1e-9 * Math.abs(a);
+    }
+
+    /**
+     * 1.4.2: right to three significant figures: within one unit of the third figure (4.56e-26 takes 4.55e-26 to
+     * 4.57e-26); a whole number answer exactly. Before, anything within 1 % counted.
+     */
+    public static boolean close(double x, double a) {
+        if (!Double.isFinite(x)) return false;
+        if (whole(a)) return Math.abs(x - a) < 0.5;
+        if (a == 0) return Math.abs(x) <= 1e-9;
+        double unit = Math.pow(10, Math.floor(Math.log10(Math.abs(a))) - (SIG_FIGS - 1));
+        return Math.abs(x - a) <= unit * (1 + 1e-9);
     }
 
     /** The template's tokens (an old-style puzzle without a form uses its numeric expression). */
@@ -181,8 +353,7 @@ public record ResearchPuzzle(String goal, String name, String lhs, String form, 
     }
 
     public boolean answerOk(double x) {
-        double a = answer();
-        return Math.abs(x - a) <= 0.01 * Math.abs(a) + 1e-9;
+        return close(x, answer());
     }
 
     // ------------------------------------------------------------------ the grammar

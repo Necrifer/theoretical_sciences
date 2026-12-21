@@ -21,32 +21,30 @@
   ],
   "time": 630,
   "puzzle": {
-    "goal": "A body with angular momentum L drags the spacetime round it. Write the rate \u03a9 at which a gyroscope's axis is turned at distance r, with G and c.",
+    "goal": "A body with angular momentum L drags the spacetime round it. Write the rate Ω at which a gyroscope's axis is turned at distance r, with G and c.",
     "name": "Lense-Thirring precession",
-    "lhs": "\u03a9",
+    "lhs": "Ω",
     "form": "2 * G * L / ( c ^ 2 * r ^ 3 )",
-    "expr": "2 * G * L / ( c ^ 2 * r ^ 3 ) * u",
-    "ask": "Find \u03a9 in milliarcseconds a year (u = @{u}) above the Earth: L = @{L} kg\u00b7m\u00b2/s, r = @{r} m, G = 6.674e-11, c = 2.998e8.",
+    "expr": "2 * G * L / ( c ^ 2 * r ^ 3 ) * 6510000000000000",
+    "ask": "Find Ω in milliarcseconds a year above the Earth: L = @{L} kg·m²/s, r = @{r} m, G = 6.674e-11, c = 2.998e8; 1 rad/s is 6.51e15 milliarcseconds a year.",
     "vars": {
-      "\u03a9": "precession (mas/yr)",
+      "Ω": "precession (mas/yr)",
       "G": "gravitational constant",
       "L": "angular momentum",
       "c": "speed of light",
-      "r": "distance (m)",
-      "u": "rad/s \u2192 mas/yr"
+      "r": "distance (m)"
     },
     "given": {
       "G": 6.674e-11,
       "L": 5.86e+33,
       "c": 299800000.0,
-      "r": 7020000.0,
-      "u": 6510000000000000.0
+      "r": 7020000.0
     },
     "unit": "mas/yr",
     "method": "The spinning mass makes a gravitomagnetic field, a dipole like a spinning charge's; a gyroscope precesses in it.",
     "distractors": [
       "M",
-      "\u03c0",
+      "π",
       "4"
     ],
     "vary": {
@@ -59,11 +57,6 @@
         4210000.0,
         9830000.0,
         10000.0
-      ],
-      "u": [
-        3900000000000000.0,
-        9120000000000000.0,
-        10000000000000.0
       ]
     }
   },

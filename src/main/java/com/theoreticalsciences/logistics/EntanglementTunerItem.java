@@ -46,6 +46,12 @@ public class EntanglementTunerItem extends Item {
         if (l.isClientSide) return InteractionResult.SUCCESS;
         Player p = ctx.getPlayer();
         ItemStack s = ctx.getItemInHand();
+        if (p != null && p.isShiftKeyDown() && be.isConfigured()) {
+            // 1.4.2: a transceiver with its own side settings swaps every sending side with every receiving one
+            be.swapSendReceive();
+            p.displayClientMessage(Component.translatable("message.theoreticalsciences.tx_swapped").withStyle(ChatFormatting.AQUA), true);
+            return InteractionResult.CONSUME;
+        }
         if (p != null && p.isShiftKeyDown()) {
             var st = l.getBlockState(ctx.getClickedPos()).cycle(BlockStateProperties.ENABLED);
             l.setBlock(ctx.getClickedPos(), st, 3);

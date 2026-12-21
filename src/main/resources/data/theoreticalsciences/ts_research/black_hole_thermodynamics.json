@@ -24,25 +24,23 @@
   "name": "Bekenstein-Hawking entropy",
   "lhs": "S",
   "form": "A * c ^ 3 / ( 4 * G * ħ )",
-  "expr": "A * c ^ 3 / ( 4 * G * h ) / u",
-  "ask": "Find S in units of 10⁷⁰ k (u = @{u}) for a solar-mass hole, A = @{A} m² (c = 2.998e8, G = 6.674e-11, h = 1.0546e-34 for ħ).",
+  "expr": "A * c ^ 3 / ( 4 * G * h )",
+  "ask": "Find S, in units of Boltzmann's constant k, for a solar-mass hole, A = @{A} m² (c = 2.998e8 m/s, G = 6.674e-11 m³/(kg·s²), h = 1.0546e-34 J·s for ħ).",
   "vars": {
    "S": "entropy (10⁷⁰ k)",
    "A": "horizon area (m²)",
    "c": "speed of light",
    "G": "gravitational constant",
    "ħ": "reduced Planck constant",
-   "h": "ħ (J·s)",
-   "u": "10⁷⁰"
+   "h": "ħ (J·s)"
   },
   "given": {
    "A": 109600000.0,
    "c": 299800000.0,
    "G": 6.674e-11,
-   "h": 1.0546e-34,
-   "u": 1e+70
+   "h": 1.0546e-34
   },
-  "unit": "×10⁷⁰ k",
+  "unit": "k",
   "method": "Integrate dS = dE/T with E = Mc² and the Hawking temperature: S grows as M², which is the area.",
   "distractors": [
    "π",
@@ -54,11 +52,6 @@
     65000000.0,
     154000000.0,
     1000000.0
-   ],
-   "u": [
-    6e+69,
-    1.4e+70,
-    1e+68
    ]
   }
  },

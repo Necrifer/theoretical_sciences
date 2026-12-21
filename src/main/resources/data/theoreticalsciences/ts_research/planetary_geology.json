@@ -24,25 +24,23 @@
     "goal": "A planet of mass M and radius R, of even density, squeezes its centre. Write the pressure P there, with gravity's constant G.",
     "name": "Central pressure of a uniform planet",
     "lhs": "P",
-    "form": "3 * G * M ^ 2 / ( 8 * \u03c0 * R ^ 4 )",
-    "expr": "3 * G * M ^ 2 / ( 25.1327 * R ^ 4 ) / u",
-    "ask": "Find P in GPa (u = @{u}) for the Earth: M = @{M} kg, R = @{R} m, G = 6.674e-11.",
+    "form": "3 * G * M ^ 2 / ( 8 * π * R ^ 4 )",
+    "expr": "3 * G * M ^ 2 / ( 25.1327 * R ^ 4 ) / 1000000000",
+    "ask": "Find P in GPa for the Earth: M = @{M} kg, R = @{R} m, G = 6.674e-11.",
     "vars": {
       "P": "pressure (GPa)",
       "G": "gravitational constant",
       "M": "mass (kg)",
-      "\u03c0": "pi",
-      "R": "radius (m)",
-      "u": "10\u2079"
+      "π": "pi",
+      "R": "radius (m)"
     },
     "given": {
       "G": 6.674e-11,
       "M": 5.972e+24,
-      "R": 6371000.0,
-      "u": 1000000000.0
+      "R": 6371000.0
     },
     "unit": "GPa",
-    "method": "Integrate dP/dr = \u2212\u03c1g(r) from the surface in, with g(r) = (4/3)\u03c0G\u03c1r.",
+    "method": "Integrate dP/dr = −ρg(r) from the surface in, with g(r) = (4/3)πGρr.",
     "distractors": [
       "c",
       "h",
@@ -58,11 +56,6 @@
         3820000.0,
         8920000.0,
         10000.0
-      ],
-      "u": [
-        600000000.0,
-        1400000000.0,
-        10000000.0
       ]
     }
   },

@@ -1046,6 +1046,27 @@ public class ControllerBlockEntity extends MachineBlockEntity {
     /** Ticks left before a failing containment gives way (the animation plays in the meantime). */
     private int meltdown;
     public static final int MELTDOWN_TICKS = 80;
+    /** 1.4.2: this meltdown was set off on purpose (the meltdown formula answered): no Proof Certificate catches it. */
+    private boolean forcedMeltdown;
+
+    /**
+     * 1.4.2: someone answered this machine's meltdown formula. The containment fails at once: integrity to nothing, and
+     * the meltdown begins (the same alarms, then the same release, as when it fails by itself). Not part of progression;
+     * it is there for packs that want a reactor to go up on cue. False if the machine cannot melt down right now.
+     */
+    public boolean forceMeltdown(ServerPlayer by) {
+        if (!(level instanceof ServerLevel sl) || !formed || tuningProfile() == null || meltdown > 0) return false;
+        forcedMeltdown = true;
+        tuning.integrity = 0F;
+        tuning.faulted = true;
+        beginMeltdown(sl);
+        by.displayClientMessage(Component.translatable("message.theoreticalsciences.meltdown_forced",
+                Component.translatable("block.theoreticalsciences." + type.id())).withStyle(ChatFormatting.DARK_RED, ChatFormatting.BOLD), false);
+        com.theoreticalsciences.TheoreticalSciences.LOGGER.info("Theoretical Sciences: {} set off a meltdown of the {} at {}", by.getName().getString(), type.id(), worldPosition);
+        markSync();
+        setChanged();
+        return true;
+    }
 
     private void beginMeltdown(ServerLevel level) {
         meltdown = MELTDOWN_TICKS;
@@ -1088,7 +1109,10 @@ public class ControllerBlockEntity extends MachineBlockEntity {
         // measured from the effect centre, which can sit off the middle of a long machine: use the whole length to be sure
         double reach = md == null ? 3 : Math.max(md.sizeX, md.sizeZ);
         // 1.2.0: a Proof Certificate on the machine proves it safe once: the failure is caught, nothing is released
-        if (proofs > 0) {
+        // (1.4.2: but not a meltdown someone set off on purpose)
+        boolean forced = forcedMeltdown;
+        forcedMeltdown = false;
+        if (proofs > 0 && !forced) {
             proofs--;
             markSync();
             setChanged();
@@ -1639,6 +1663,7 @@ public class ControllerBlockEntity extends MachineBlockEntity {
         tag.put("Precision", precision.save(hasPhysics() ? physics.recipe : null));
         tag.putInt("Proofs", proofs);
         if (meltdown > 0) tag.putInt("Meltdown", meltdown);       // 1.2.0: a save mid-failure still fails afterwards
+        if (forcedMeltdown) tag.putBoolean("ForcedMeltdown", true);    // 1.4.2
         if (type.biology()) {
             tag.putFloat("Sterility", sterility);
             tag.putBoolean("Contaminated", contaminated);
@@ -1671,6 +1696,7 @@ public class ControllerBlockEntity extends MachineBlockEntity {
         if (tag.contains("Precision")) precision.load(tag.getCompound("Precision"));
         proofs = tag.getInt("Proofs");
         meltdown = tag.getInt("Meltdown");
+        forcedMeltdown = tag.getBoolean("ForcedMeltdown");
         sterility = tag.contains("Sterility") ? tag.getFloat("Sterility") : 1F;
         contaminated = tag.getBoolean("Contaminated");
         resistance = tag.getInt("Resistance");

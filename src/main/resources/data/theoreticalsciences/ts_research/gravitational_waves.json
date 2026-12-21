@@ -25,8 +25,8 @@
   "name": "Quadrupole strain of a binary",
   "lhs": "h",
   "form": "4 * G ^ 2 * m _ 1 * m _ 2 / ( c ^ 4 * a * r )",
-  "expr": "4 * G ^ 2 * A * B / ( c ^ 4 * a * r ) * 1000000000000000000000",
-  "ask": "Find h in units of 10⁻²¹ for two black holes of A = B = @{B} kg, a = 3.5e5 m apart, r = @{r} m away (G = 6.674e-11, c = 2.998e8).",
+  "expr": "4 * G ^ 2 * A * B / ( c ^ 4 * a * r )",
+  "ask": "Find h for two black holes of A = B = @{B} kg, a = 3.5e5 m apart, r = @{r} m away (G = 6.674e-11 m³/(kg·s²), c = 2.998e8 m/s).",
   "vars": {
    "h": "strain (×10⁻²¹)",
    "G": "gravitational constant",
@@ -45,7 +45,7 @@
    "a": 350000.0,
    "r": 1.27e+25
   },
-  "unit": "×10⁻²¹",
+  "unit": "",
   "method": "The quadrupole formula: h ≈ (2G/c⁴r)·d²Q/dt², and for a circular binary the second derivative of its quadrupole is about 2μa²ω², with ω² = G(m₁+m₂)/a³.",
   "distractors": [
    "π",

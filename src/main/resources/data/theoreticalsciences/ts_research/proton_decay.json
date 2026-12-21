@@ -21,8 +21,8 @@
   "name": "lifetime of the proton in grand unification (dimension-six decay)",
   "lhs": "τ",
   "form": "1 / ( A * α _ G ^ 2 * m _ p ^ 5 / M _ X ^ 4 )",
-  "expr": "208.56 * M ^ 4 / ( α ^ 2 * m ^ 5 )",
-  "ask": "With A = 1, M_X = M × 10¹⁶ GeV, α_G = α and m_p in GeV (1 GeV⁻¹ = 6.58×10⁻²⁵ s), find τ in units of 10³⁰ years.",
+  "expr": "0.000000000000000000000000000000020856 * M ^ 4 / ( α ^ 2 * m ^ 5 )",
+  "ask": "With A = 1, M_X = 1e16 GeV, α_G = α and m_p in GeV (1 GeV⁻¹ = 6.58×10⁻²⁵ s, and a year is 3.156×10⁷ s), find τ in years.",
   "vars": {
    "τ": "proton lifetime",
    "A": "hadronic matrix-element factor",
@@ -30,15 +30,15 @@
    "G": "grand unified",
    "m": "proton mass (GeV)",
    "p": "proton",
-   "M": "X boson mass (10¹⁶ GeV)",
+   "M": "X boson mass (GeV)",
    "X": "X boson"
   },
   "given": {
-   "M": 1,
+   "M": 1e+16,
    "α": 0.025,
    "m": 0.938
   },
-  "unit": "10³⁰ years",
+  "unit": "years",
   "method": "Like muon decay through a W: the amplitude carries 1/M_X², the rate its square, and m_p⁵ makes the dimensions of a rate.",
   "distractors": [
    "ħ",

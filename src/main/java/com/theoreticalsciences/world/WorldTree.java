@@ -10,15 +10,20 @@ import java.util.Random;
  * The geometry of the World Tree in Hyperdimensional Reality Space.
  * <p>
  * The whole tree is computed once, deterministically, as a list of tapered capsules (trunk, roots, and
- * four levels of fractal branches reaching more than a thousand blocks out) plus the positions of the
- * bubble universes hanging from its twigs. Every segment is filed into a coarse 64x64 column grid, so
+ * four levels of fractal branches reaching nearly three thousand blocks out) plus the positions of the
+ * bubble universes hanging from its twigs. 1.4.2: three times its old size: the trunk climbs to 1250 blocks,
+ * nearly 150 across at its foot, under a crown that reaches the top of the dimension (now 1536 blocks high). Every segment is filed into a coarse 64x64 column grid, so
  * world generation for any chunk only has to look at the handful of segments that can touch it -
  * which means chunks can be generated in any order and the tree is always seamless.
  */
 public final class WorldTree {
-    public static final int TRUNK_TOP = 430;
+    public static final int TRUNK_TOP = 1250;
     public static final int COLLAR_Y = 70;
-    public static final int COLLAR_INNER = 24, COLLAR_OUTER = 42;
+    public static final int COLLAR_INNER = 78, COLLAR_OUTER = 124;
+    /** 1.4.2: the trunk's radius at its foot and at its top, and the thickness of its wood around the hollow heart. */
+    static final double TRUNK_R0 = 72, TRUNK_R1 = 24, SHELL = 9;
+    /** 1.4.2: how high the crown may spread (the dimension is 1536 blocks high) and how low its limbs may droop. */
+    static final double CROWN_CAP = 1440, LIMB_FLOOR = 380;
     private static final int CELL = 64;
 
     /** A tapered capsule from (x0,y0,z0) radius r0 to (x1,y1,z1) radius r1. */
@@ -42,34 +47,38 @@ public final class WorldTree {
     static {
         Random r = new Random(0x0A4B0E5L);
         // trunk: rises out of the ocean floor in gently swaying, hollow sections
-        double px = 0, pz = 0, py = 0, pr = 26;
-        int sections = 7;
+        double px = 0, pz = 0, py = 0, pr = TRUNK_R0;
+        int sections = 14;
         for (int i = 1; i <= sections; i++) {
             double ny = TRUNK_TOP * i / (double) sections;
-            double nx = Math.sin(i * 0.9) * 4, nz = Math.cos(i * 1.3) * 4;
-            double nr = 26 - 17 * i / (double) sections;
+            double nx = Math.sin(i * 0.9) * 12, nz = Math.cos(i * 1.3) * 12;
+            double nr = TRUNK_R0 - (TRUNK_R0 - TRUNK_R1) * i / (double) sections;
             SEGMENTS.add(new Seg(px, py, pz, nx, ny, nz, pr, nr, true));
             px = nx; py = ny; pz = nz; pr = nr;
         }
         // crown
-        SEGMENTS.add(new Seg(px, py, pz, px, py + 30, pz, pr, 2, false));
-        // roots: sprawl across the ocean surface, then dive into it
-        for (int i = 0; i < 9; i++) {
-            double a = i * Math.PI * 2 / 9 + r.nextDouble() * 0.3;
-            double len = 150 + r.nextDouble() * 140;
-            double mx = Math.cos(a) * 22, mz = Math.sin(a) * 22;
+        SEGMENTS.add(new Seg(px, py, pz, px, py + 90, pz, pr, 4, false));
+        // roots: sprawl across the ocean surface, then dive into it (1.4.2: twelve, three times as long and thick,
+        // each kinked twice so they wander like real roots)
+        for (int i = 0; i < 12; i++) {
+            double a = i * Math.PI * 2 / 12 + r.nextDouble() * 0.25;
+            double len = 450 + r.nextDouble() * 420;
+            double mx = Math.cos(a) * 64, mz = Math.sin(a) * 64;
             double ex = Math.cos(a) * len, ez = Math.sin(a) * len;
-            double hx = (mx + ex) / 2 + Math.cos(a + 1.57) * 25 * (r.nextDouble() - 0.5), hz = (mz + ez) / 2 + Math.sin(a + 1.57) * 25 * (r.nextDouble() - 0.5);
-            SEGMENTS.add(new Seg(mx, 95, mz, hx, 64, hz, 9, 6, false));
-            SEGMENTS.add(new Seg(hx, 64, hz, ex, 30, ez, 6, 2, false));
+            double w1 = 70 * (r.nextDouble() - 0.5), w2 = 70 * (r.nextDouble() - 0.5);
+            double ax = mx + (ex - mx) * 0.35 + Math.cos(a + 1.57) * w1, az = mz + (ez - mz) * 0.35 + Math.sin(a + 1.57) * w1;
+            double bx = mx + (ex - mx) * 0.7 + Math.cos(a + 1.57) * w2, bz = mz + (ez - mz) * 0.7 + Math.sin(a + 1.57) * w2;
+            SEGMENTS.add(new Seg(mx, 150, mz, ax, 72, az, 27, 19, false));
+            SEGMENTS.add(new Seg(ax, 72, az, bx, 58, bz, 19, 12, false));
+            SEGMENTS.add(new Seg(bx, 58, bz, ex, 22, ez, 12, 4, false));
         }
-        // branches: nine great limbs, each splitting three ways four more times
-        for (int i = 0; i < 9; i++) {
-            double h = 170 + i * 28 + r.nextDouble() * 12;
+        // branches: twelve great limbs up the trunk, each splitting three ways four more times
+        for (int i = 0; i < 12; i++) {
+            double h = 470 + i * 58 + r.nextDouble() * 30;
             double a = i * 2.39996 + r.nextDouble() * 0.4; // golden angle spiral
             double pitch = 0.05 + r.nextDouble() * 0.2;
             double tr = trunkRadiusAt(h);
-            branch(r, Math.cos(a) * tr * 0.5, h, Math.sin(a) * tr * 0.5, a, pitch, 300 + r.nextDouble() * 80, Math.max(8, tr * 0.55), 4);
+            branch(r, Math.cos(a) * tr * 0.5, h, Math.sin(a) * tr * 0.5, a, pitch, 900 + r.nextDouble() * 240, Math.max(22, tr * 0.55), 4);
         }
         for (Seg s : SEGMENTS) {
             for (int cx = Math.floorDiv((int) Math.floor(s.minX()), CELL); cx <= Math.floorDiv((int) Math.ceil(s.maxX()), CELL); cx++)
@@ -81,30 +90,30 @@ public final class WorldTree {
     }
 
     private static double trunkRadiusAt(double y) {
-        return 26 - 17 * Math.min(1, y / TRUNK_TOP);
+        return TRUNK_R0 - (TRUNK_R0 - TRUNK_R1) * Math.min(1, y / TRUNK_TOP);
     }
 
     private static void branch(Random r, double x, double y, double z, double yaw, double pitch, double len, double rad, int depth) {
         double ex = x + Math.cos(yaw) * Math.cos(pitch) * len;
         double ey = y + Math.sin(pitch) * len;
         double ez = z + Math.sin(yaw) * Math.cos(pitch) * len;
-        if (ey > 470) ey = 455 + r.nextDouble() * 20;   // let the crown spread instead of piling up at the height limit
-        ey = Math.max(130, ey);
-        double endRad = Math.max(1.5, rad * 0.62);
+        if (ey > CROWN_CAP) ey = CROWN_CAP - 45 + r.nextDouble() * 45;   // let the crown spread instead of piling up at the height limit
+        ey = Math.max(LIMB_FLOOR, ey);
+        double endRad = Math.max(2.5, rad * 0.62);
         SEGMENTS.add(new Seg(x, y, z, ex, ey, ez, rad, endRad, false));
         // bubble universes hang along the outer branches...
         if (depth <= 1) {
             int n = depth == 0 ? 3 : 2;
             for (int k = 1; k <= n; k++) {
                 double t = k / (double) (n + 1);
-                int stalk = 3 + r.nextInt(6);
+                int stalk = 4 + r.nextInt(9);
                 double bx = x + (ex - x) * t, by = y + (ey - y) * t, bz = z + (ez - z) * t;
                 BUBBLES.add(new Bubble((int) Math.round(bx), (int) Math.round(by - endRad) - stalk - 1, (int) Math.round(bz), stalk));
             }
         }
         if (depth == 0) {
             // ...and from every twig tip
-            int stalk = 4 + r.nextInt(5);
+            int stalk = 6 + r.nextInt(8);
             BUBBLES.add(new Bubble((int) Math.round(ex), (int) Math.round(ey) - stalk - 2, (int) Math.round(ez), stalk));
             return;
         }
@@ -130,7 +139,7 @@ public final class WorldTree {
 
     /**
      * Signed distance-ish test: 0 = outside, 1 = solid heartwood. Hollow segments (the trunk) are a
-     * five-block thick shell around a vast, glowing interior chamber.
+     * nine block thick shell around a vast, glowing interior chamber.
      */
     public static boolean inside(Seg s, double x, double y, double z) {
         double dx = s.x1 - s.x0, dy = s.y1 - s.y0, dz = s.z1 - s.z0;
@@ -141,7 +150,7 @@ public final class WorldTree {
         double d = Math.sqrt(cx * cx + cy * cy + cz * cz);
         double rad = s.r0 + (s.r1 - s.r0) * t;
         if (d > rad) return false;
-        return !s.hollow || d > rad - 5;
+        return !s.hollow || d > rad - SHELL;
     }
 
     private WorldTree() {}

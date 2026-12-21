@@ -22,19 +22,19 @@
   "lhs": "E",
   "form": "m * c ^ 2 / sqrt ( 1 - v ^ 2 / c ^ 2 )",
   "expr": "m * c ^ 2 / sqrt ( 1 - v ^ 2 / c ^ 2 )",
-  "ask": "Find the total energy of m = @{m} kg moving at 0.6c, with c in units of 1e8 m/s (so v = 1.8); the answer is in 1e16 J.",
+  "ask": "Find the total energy of m = @{m} kg moving at 0.6c (c = 3e8 m/s, so v = 1.8e8 m/s).",
   "vars": {
    "E": "total energy",
    "m": "rest mass (kg)",
-   "c": "speed of light (1e8 m/s)",
-   "v": "speed (1e8 m/s)"
+   "c": "speed of light (m/s)",
+   "v": "speed (m/s)"
   },
   "given": {
    "m": 1,
-   "c": 3,
-   "v": 1.8
+   "c": 300000000.0,
+   "v": 180000000.0
   },
-  "unit": "1e16 J",
+  "unit": "J",
   "method": "The energy is the time component of the four-momentum, γmc², with γ = 1/√(1 − v²/c²).",
   "distractors": [
    "+",

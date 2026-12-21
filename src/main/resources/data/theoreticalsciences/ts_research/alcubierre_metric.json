@@ -25,20 +25,18 @@
   "name": "Mass-energy equivalence",
   "lhs": "E",
   "form": "M * c ^ 2",
-  "expr": "M * c ^ 2 / u",
-  "ask": "Find E in units of 10⁴⁴ J (u = @{u}) for the mass of Jupiter, M = @{M} kg; roughly the negative energy a small warp bubble needs (c = 2.998e8 m/s).",
+  "expr": "M * c ^ 2",
+  "ask": "Find E for the mass of Jupiter, M = @{M} kg; roughly the negative energy a small warp bubble needs (c = 2.998e8 m/s).",
   "vars": {
    "E": "energy (10⁴⁴ J)",
    "M": "mass (kg)",
-   "c": "speed of light (m/s)",
-   "u": "10⁴⁴"
+   "c": "speed of light (m/s)"
   },
   "given": {
    "M": 1.898e+27,
-   "c": 299800000.0,
-   "u": 1e+44
+   "c": 299800000.0
   },
-  "unit": "×10⁴⁴ J",
+  "unit": "J",
   "method": "From the energy of a body at rest in special relativity: E² = (pc)² + (mc²)² with p = 0.",
   "distractors": [
    "2",
@@ -50,11 +48,6 @@
     1.13e+27,
     2.66e+27,
     1e+25
-   ],
-   "u": [
-    6e+43,
-    1.4e+44,
-    1e+42
    ]
   }
  },

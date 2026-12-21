@@ -27,8 +27,8 @@
   "name": "Planck length",
   "lhs": "l",
   "form": "sqrt ( ħ * G / c ^ 3 )",
-  "expr": "( h * G / c ^ 3 ) ^ 0.5 * 1000000000000000000000000000000000000",
-  "ask": "Find l in units of 10⁻³⁶ m (h = 1.0546e-34 for ħ, G = 6.674e-11, c = 2.998e8).",
+  "expr": "( h * G / c ^ 3 ) ^ 0.5",
+  "ask": "Find l (h = 1.0546e-34 J·s for ħ, G = 6.674e-11 m³/(kg·s²), c = 2.998e8 m/s).",
   "vars": {
    "l": "Planck length (×10⁻³⁶ m)",
    "ħ": "reduced Planck constant",
@@ -41,7 +41,7 @@
    "G": 6.674e-11,
    "c": 299800000.0
   },
-  "unit": "×10⁻³⁶ m",
+  "unit": "m",
   "method": "Only one combination of ħ, G and c has the dimensions of a length. At that size a particle's quantum wavelength equals the radius of the black hole its energy would make.",
   "distractors": [
    "π",
