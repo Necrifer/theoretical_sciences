@@ -16,7 +16,7 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 
 /**
- * 1.4.2, client -> server: the player's answer to a machine's meltdown formula. The seed says which puzzle the screen
+ * 1.4.3, client -> server: the player's answer to a machine's meltdown formula. The seed says which puzzle the screen
  * showed; the server draws the same puzzle again and checks the answer itself before anything melts down.
  */
 public record MeltdownPayload(BlockPos pos, long seed, double answer) implements CustomPacketPayload {

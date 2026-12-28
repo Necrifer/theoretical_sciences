@@ -15,7 +15,7 @@ import net.neoforged.neoforge.client.extensions.common.IClientFluidTypeExtension
 import net.neoforged.neoforge.fluids.FluidStack;
 
 /**
- * 1.4.2: the settings of an Entangled Link, Relay or Transceiver. Six rows, one per block around it (send, receive or
+ * 1.4.3: the settings of an Entangled Link, Relay or Transceiver. Six rows, one per block around it (send, receive or
  * off, and which face of that block), then the item and fluid filters and the energy switch.
  */
 public class TransceiverScreen extends AbstractContainerScreen<TransceiverMenu> {

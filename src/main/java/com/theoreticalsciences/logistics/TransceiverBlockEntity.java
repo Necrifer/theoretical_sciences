@@ -27,8 +27,8 @@ public class TransceiverBlockEntity extends BlockEntity {
     public int frequency;
     private int rr;      // round-robin start among receivers
 
-    // 1.4.2: each of the six blocks around a transceiver can be sent from, received into, or left alone, through any
-    // face of that block, and what may pass is filtered. A transceiver from before 1.4.2 works on the block it sits on
+    // 1.4.3: each of the six blocks around a transceiver can be sent from, received into, or left alone, through any
+    // face of that block, and what may pass is filtered. A transceiver from before 1.4.3 works on the block it sits on
     // only, as it always did, until someone changes its settings.
     public static final byte OFF = 0, SEND = 1, RECEIVE = 2;
     public static final byte ALL = 0, ONLY = 1, EXCEPT = 2, NONE = 3;
@@ -67,7 +67,7 @@ public class TransceiverBlockEntity extends BlockEntity {
     }
 
     // 1.3.0: the handlers of the blocks this transceiver works on, cached (the game invalidates a cache when that block
-    // changes). 1.4.2: one set per side, rebuilt when the settings change.
+    // changes). 1.4.3: one set per side, rebuilt when the settings change.
     @SuppressWarnings("unchecked")
     private final net.neoforged.neoforge.capabilities.BlockCapabilityCache<IItemHandler, Direction>[] itemCache = new net.neoforged.neoforge.capabilities.BlockCapabilityCache[6];
     @SuppressWarnings("unchecked")
@@ -379,7 +379,7 @@ public class TransceiverBlockEntity extends BlockEntity {
         return moveFluids(src, dst, budget, f -> true);
     }
 
-    /** 1.4.2: tank by tank, so a filter can pick one fluid out of a machine with several (before, only the first moved). */
+    /** 1.4.3: tank by tank, so a filter can pick one fluid out of a machine with several (before, only the first moved). */
     static int moveFluids(IFluidHandler src, IFluidHandler dst, int budget, java.util.function.Predicate<FluidStack> filter) {
         int moved = 0;
         for (int tank = 0; tank < src.getTanks() && moved < budget; tank++) {
@@ -468,7 +468,7 @@ public class TransceiverBlockEntity extends BlockEntity {
         java.util.Arrays.fill(energyCache, null);
     }
 
-    /** 1.4.2: the window shows the settings, so the client gets them. */
+    /** 1.4.3: the window shows the settings, so the client gets them. */
     @Override
     public CompoundTag getUpdateTag(HolderLookup.Provider r) {
         CompoundTag t = new CompoundTag();

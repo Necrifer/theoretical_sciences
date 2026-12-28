@@ -20,7 +20,7 @@ import java.util.List;
 import java.util.Set;
 
 /**
- * 1.4.2: the creative items the Core's Forge makes (every mod's creative items and Avaritia's infinity gear) are made
+ * 1.4.3: the creative items the Core's Forge makes (every mod's creative items and Avaritia's infinity gear) are made
  * only there. When recipes load (the world starting, and every /reload), every other recipe for them is taken out of
  * the recipe list, before the list is sent to players, so JEI and EMI never show it: Avaritia's Extreme Crafting
  * recipes for Mekanism's, AE2's, Botania's or Ender IO's creative items and for its own infinity gear, and the

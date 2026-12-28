@@ -12,7 +12,7 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.AddPackFindersEvent;
 
 /**
- * 1.4.2: with worldgen.buildingsUnderground on, a built-in data pack (always enabled) moves the template buildings of
+ * 1.4.3: with worldgen.buildingsUnderground on, a built-in data pack (always enabled) moves the template buildings of
  * the Overworld (the abandoned observatory, the crashed satellite, the magnetic anomaly site and the meteorite crater)
  * deep into the stone; the templates hollow out their own rooms. The buildings made in code go through
  * {@link UndergroundBuildings} instead.

@@ -275,13 +275,13 @@ public class PuzzleScreen extends Screen {
         return p == null ? Map.of() : ClientResearch.given(id, p);
     }
 
-    /** 1.4.2: the given values with the units some of them are shown in. */
+    /** 1.4.3: the given values with the units some of them are shown in. */
     private ResearchPuzzle.Drawn drawn() {
         ResearchPuzzle p = puzzle();
         return p == null ? new ResearchPuzzle.Drawn(Map.of(), Map.of(), Map.of()) : ClientResearch.drawn(id, p);
     }
 
-    /** "q = 1.602e-19 C" pieces: the variable, then the rest (1.4.2: in the unit it is shown in, which may not be the usual one). */
+    /** "q = 1.602e-19 C" pieces: the variable, then the rest (1.4.3: in the unit it is shown in, which may not be the usual one). */
     private String givenRest(ResearchPuzzle p, String var, double v) {
         ResearchPuzzle.Drawn d = drawn();
         String alt = d.shown().get(var);
@@ -290,7 +290,7 @@ public class PuzzleScreen extends Screen {
         return " = " + fmt(v) + (u == null ? "" : " " + u);
     }
 
-    /** 1.4.2: step 2 first says what each given term is and the unit it usually takes. */
+    /** 1.4.3: step 2 first says what each given term is and the unit it usually takes. */
     private String termsText(ResearchPuzzle p) {
         Map<String, String> usual = p.usualUnits();
         List<String> parts = new ArrayList<>();
@@ -681,7 +681,7 @@ public class PuzzleScreen extends Screen {
         }
         // (the given values are at the top now, with the question)
         {
-            // 1.4.2: say how precise the answer must be (three significant figures, or a whole number)
+            // 1.4.3: say how precise the answer must be (three significant figures, or a whole number)
             boolean whole;
             try {
                 whole = ResearchPuzzle.whole(p.answer(givenValues()));

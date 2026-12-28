@@ -17,7 +17,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * 1.4.2: Initiate Meltdown. Shows the machine's own formula with freshly drawn values; the right answer (within 1 %)
+ * 1.4.3: Initiate Meltdown. Shows the machine's own formula with freshly drawn values; the right answer (within 1 %)
  * makes its containment fail at once. A wrong one draws new values. Not part of progression: it is there for packs.
  */
 public class MeltdownScreen extends Screen {
@@ -189,7 +189,7 @@ public class MeltdownScreen extends Screen {
             g.drawString(font, f.lhs() + " = " + f.rhs(), x + 10, ty, 0xFFFFE0E0, false);
             ty += 18;
         }
-        // 1.4.2: first what each term is and the unit it usually takes, then the values (not always in those units)
+        // 1.4.3: first what each term is and the unit it usually takes, then the values (not always in those units)
         g.drawString(font, Component.translatable("gui.theoreticalsciences.meltdown_terms"), x + 10, ty, 0xFF907070, false);
         ty += 12;
         for (int i = 0; i < f.vars().size(); i++) {

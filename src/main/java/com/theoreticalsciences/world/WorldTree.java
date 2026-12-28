@@ -11,7 +11,7 @@ import java.util.Random;
  * <p>
  * The whole tree is computed once, deterministically, as a list of tapered capsules (trunk, roots, and
  * four levels of fractal branches reaching nearly three thousand blocks out) plus the positions of the
- * bubble universes hanging from its twigs. 1.4.2: three times its old size: the trunk climbs to 1250 blocks,
+ * bubble universes hanging from its twigs. 1.4.3: three times its old size: the trunk climbs to 1250 blocks,
  * nearly 150 across at its foot, under a crown that reaches the top of the dimension (now 1536 blocks high). Every segment is filed into a coarse 64x64 column grid, so
  * world generation for any chunk only has to look at the handful of segments that can touch it -
  * which means chunks can be generated in any order and the tree is always seamless.
@@ -20,9 +20,9 @@ public final class WorldTree {
     public static final int TRUNK_TOP = 1250;
     public static final int COLLAR_Y = 70;
     public static final int COLLAR_INNER = 78, COLLAR_OUTER = 124;
-    /** 1.4.2: the trunk's radius at its foot and at its top, and the thickness of its wood around the hollow heart. */
+    /** 1.4.3: the trunk's radius at its foot and at its top, and the thickness of its wood around the hollow heart. */
     static final double TRUNK_R0 = 72, TRUNK_R1 = 24, SHELL = 9;
-    /** 1.4.2: how high the crown may spread (the dimension is 1536 blocks high) and how low its limbs may droop. */
+    /** 1.4.3: how high the crown may spread (the dimension is 1536 blocks high) and how low its limbs may droop. */
     static final double CROWN_CAP = 1440, LIMB_FLOOR = 380;
     private static final int CELL = 64;
 
@@ -58,7 +58,7 @@ public final class WorldTree {
         }
         // crown
         SEGMENTS.add(new Seg(px, py, pz, px, py + 90, pz, pr, 4, false));
-        // roots: sprawl across the ocean surface, then dive into it (1.4.2: twelve, three times as long and thick,
+        // roots: sprawl across the ocean surface, then dive into it (1.4.3: twelve, three times as long and thick,
         // each kinked twice so they wander like real roots)
         for (int i = 0; i < 12; i++) {
             double a = i * Math.PI * 2 / 12 + r.nextDouble() * 0.25;

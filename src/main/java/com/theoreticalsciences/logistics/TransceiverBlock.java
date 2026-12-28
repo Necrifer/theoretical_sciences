@@ -23,7 +23,7 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  * An Entangled Transceiver sits on the face of a machine, tank, chest or energy store. Transceivers tuned to the same
  * frequency (with an Entanglement Tuner) share a channel: senders pull items, fluids and energy out of what they sit
  * on, and receivers push them into what they sit on - instantly, at any distance, even across dimensions.
- * 1.4.2: use it (with anything but the tuner) to open its settings: each of the six blocks around it can be sent from,
+ * 1.4.3: use it (with anything but the tuner) to open its settings: each of the six blocks around it can be sent from,
  * received into or left alone, through any face of that block, with item, fluid and energy filters.
  */
 public class TransceiverBlock extends BaseEntityBlock {
@@ -66,7 +66,7 @@ public class TransceiverBlock extends BaseEntityBlock {
         return defaultBlockState().setValue(BlockStateProperties.FACING, ctx.getClickedFace().getOpposite());
     }
 
-    /** 1.4.2: the tuner keeps its own use (tuning, sneak to swap); anything else opens the settings window. */
+    /** 1.4.3: the tuner keeps its own use (tuning, sneak to swap); anything else opens the settings window. */
     @Override
     protected net.minecraft.world.ItemInteractionResult useItemOn(net.minecraft.world.item.ItemStack stack, BlockState state, Level level, BlockPos pos,
                                                                   net.minecraft.world.entity.player.Player player, net.minecraft.world.InteractionHand hand, net.minecraft.world.phys.BlockHitResult hit) {
