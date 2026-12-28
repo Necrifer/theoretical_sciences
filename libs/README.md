@@ -11,3 +11,8 @@ the mod's EMI, AE2 and Jade integrations use their APIs (none of them is needed 
 
 Newer versions of the same Minecraft version should work too. JEI, KubeJS and Rhino come from Maven
 automatically (see `build.gradle`).
+
+`magic-api-stubs.jar` (Botania, Astral Sorcery, Nature's Aura and Thaumaturge) is made by this project itself: it
+holds just the parts of those four mods' APIs that `compat/magic` calls, so the mod builds without the real mods.
+Its source is in `tools/magic-api-stubs/`; to rebuild it, see the README there. It is never bundled either: in game
+the real mods supply those classes, and without them the mod never touches them.
