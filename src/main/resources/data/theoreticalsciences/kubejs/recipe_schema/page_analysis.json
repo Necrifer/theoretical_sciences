@@ -5,6 +5,7 @@
       "role": "output",
       "type": {
         "type": "list",
+        "min": 0,
         "component": "item_stack"
       },
       "optional": []
@@ -14,6 +15,7 @@
       "role": "input",
       "type": {
         "type": "list",
+        "min": 0,
         "component": "flat_sized_ingredient"
       },
       "optional": []
@@ -23,6 +25,7 @@
       "role": "input",
       "type": {
         "type": "list",
+        "min": 0,
         "component": "flat_sized_fluid_ingredient"
       },
       "optional": []
@@ -67,6 +70,7 @@
       "role": "input",
       "type": {
         "type": "list",
+        "min": 0,
         "component": "ingredient"
       },
       "optional": [],
@@ -80,6 +84,7 @@
       "role": "other",
       "type": {
         "type": "list",
+        "min": 0,
         "component": "float"
       },
       "optional": [],
@@ -111,6 +116,7 @@
       ],
       "type": {
         "type": "list",
+        "min": 0,
         "component": {
           "type": "custom_object",
           "keys": [
@@ -137,6 +143,7 @@
       ],
       "type": {
         "type": "list",
+        "min": 0,
         "component": {
           "type": "custom_object",
           "keys": [
@@ -176,6 +183,7 @@
             "name": "windows",
             "component": {
               "type": "list",
+              "min": 0,
               "component": {
                 "type": "custom_object",
                 "keys": [
@@ -246,6 +254,7 @@
             "name": "dimensions",
             "component": {
               "type": "list",
+              "min": 0,
               "component": "string"
             },
             "optional": true
@@ -254,6 +263,7 @@
             "name": "biomes",
             "component": {
               "type": "list",
+              "min": 0,
               "component": "string"
             },
             "optional": true

@@ -51,6 +51,14 @@ public final class FxDraw {
                 .setColor((rgb >> 16 & 255) / 255F, (rgb >> 8 & 255) / 255F, (rgb & 255) / 255F, Math.max(0, Math.min(1, a)));
     }
 
+    /** A flat four cornered face through a, b, c and d. */
+    static void facet(Vec3 a, Vec3 b, Vec3 c, Vec3 d, int rgb, float alpha) {
+        v(a, rgb, alpha);
+        v(b, rgb, alpha);
+        v(c, rgb, alpha);
+        v(d, rgb, alpha);
+    }
+
     /** A flat strip from a to b that turns to face the camera. */
     public static void ribbon(Vec3 a, Vec3 b, float width, int rgbA, float alphaA, int rgbB, float alphaB) {
         if (alphaA <= 0.003F && alphaB <= 0.003F) return;

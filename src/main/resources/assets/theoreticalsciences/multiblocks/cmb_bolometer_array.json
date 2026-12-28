@@ -4,26 +4,52 @@
   "layers": [
     [
       "   PFCFP   ",
-      "  FFFFFFF  ",
+      " TFFFFFFFT ",
       " FFF F FFF ",
-      "FFF  F  FFF",
+      "FFFT F TFFF",
       "FF   F   FF",
       "FF   F   FF",
       "FF       FF",
-      "FFF     FFF",
+      "FFFT   TFFF",
       " FFF   FFF ",
-      "  FFFFFFF  ",
+      " TFFFFFFFT ",
       "   FFFFF   "
     ],
     [
       "           ",
+      "     T     ",
+      "  T     T  ",
+      "   T   T   ",
+      "    FFF    ",
+      " T  FFF  T ",
+      "    FFF    ",
+      "   T   T   ",
+      "  T     T  ",
+      "     T     ",
+      "           "
+    ],
+    [
       "           ",
       "           ",
-      "           ",
+      "  T     T  ",
+      "   T   T   ",
       "    FFF    ",
       "    FFF    ",
       "    FFF    ",
+      "   T   T   ",
+      "  T     T  ",
       "           ",
+      "           "
+    ],
+    [
+      "           ",
+      "           ",
+      "           ",
+      "   T   T   ",
+      "    FFF    ",
+      "    FFF    ",
+      "    FFF    ",
+      "   T   T   ",
       "           ",
       "           ",
       "           "
@@ -32,24 +58,11 @@
       "           ",
       "           ",
       "           ",
-      "           ",
-      "    FFF    ",
-      "    FFF    ",
-      "    FFF    ",
-      "           ",
-      "           ",
-      "           ",
-      "           "
-    ],
-    [
-      "           ",
-      "           ",
-      "           ",
-      "           ",
-      "    FFF    ",
-      "    FFF    ",
-      "    FFF    ",
-      "           ",
+      "   T   T   ",
+      "    FUF    ",
+      "    UUU    ",
+      "    FUF    ",
+      "   T   T   ",
       "           ",
       "           ",
       "           "
@@ -58,24 +71,11 @@
       "           ",
       "           ",
       "           ",
-      "           ",
-      "    FFF    ",
-      "    FFF    ",
-      "    FFF    ",
-      "           ",
-      "           ",
-      "           ",
-      "           "
-    ],
-    [
-      "           ",
-      "           ",
-      "           ",
-      "           ",
-      "    FFF    ",
-      "    FBF    ",
-      "    FFF    ",
-      "           ",
+      "   T   T   ",
+      "    FUF    ",
+      "    UBU    ",
+      "    FUF    ",
+      "   T   T   ",
       "           ",
       "           ",
       "           "
@@ -84,11 +84,11 @@
       "           ",
       "           ",
       "           ",
+      "   T   T   ",
+      "    T T    ",
       "           ",
-      "           ",
-      "           ",
-      "           ",
-      "           ",
+      "    T T    ",
+      "   T   T   ",
       "           ",
       "           ",
       "           "
@@ -98,9 +98,9 @@
       "   TTTTT   ",
       "  TTTTTTT  ",
       "           ",
-      "           ",
-      "           ",
-      "           ",
+      "    TTT    ",
+      "    T T    ",
+      "    TTT    ",
       "           ",
       "           ",
       "           ",
@@ -185,6 +185,9 @@
     "P": [
       "theoreticalsciences:cryostat_shell",
       "theoreticalsciences:interface_port"
+    ],
+    "U": [
+      "theoreticalsciences:containment_field_glass"
     ]
   },
   "tiers": {},
@@ -200,6 +203,212 @@
       "chars": "B",
       "color": "#80C8FF",
       "hot": "#E0F4FF"
+    },
+    {
+      "type": "process_model",
+      "machine": "cmb_bolometer_array",
+      "height": 13,
+      "period": 6,
+      "mounts": {
+        "13": [
+          [
+            "detector",
+            5,
+            5,
+            5,
+            0,
+            1,
+            0,
+            0.46,
+            3,
+            false,
+            "bolometer_focal_plane"
+          ]
+        ]
+      },
+      "family": 3,
+      "palette": 3,
+      "skin": {
+        "frame": "cryostat_shell",
+        "detail": "cryostat_shell",
+        "anchors": {
+          "bolometer_focal_plane": "bolometer_focal_plane"
+        }
+      },
+      "scene": 17
     }
+  ],
+  "legacy": [
+    [
+      [
+        "   PFCFP   ",
+        "  FFFFFFF  ",
+        " FFF F FFF ",
+        "FFF  F  FFF",
+        "FF   F   FF",
+        "FF   F   FF",
+        "FF       FF",
+        "FFF     FFF",
+        " FFF   FFF ",
+        "  FFFFFFF  ",
+        "   FFFFF   "
+      ],
+      [
+        "           ",
+        "           ",
+        "           ",
+        "           ",
+        "    FFF    ",
+        "    FFF    ",
+        "    FFF    ",
+        "           ",
+        "           ",
+        "           ",
+        "           "
+      ],
+      [
+        "           ",
+        "           ",
+        "           ",
+        "           ",
+        "    FFF    ",
+        "    FFF    ",
+        "    FFF    ",
+        "           ",
+        "           ",
+        "           ",
+        "           "
+      ],
+      [
+        "           ",
+        "           ",
+        "           ",
+        "           ",
+        "    FFF    ",
+        "    FFF    ",
+        "    FFF    ",
+        "           ",
+        "           ",
+        "           ",
+        "           "
+      ],
+      [
+        "           ",
+        "           ",
+        "           ",
+        "           ",
+        "    FFF    ",
+        "    FFF    ",
+        "    FFF    ",
+        "           ",
+        "           ",
+        "           ",
+        "           "
+      ],
+      [
+        "           ",
+        "           ",
+        "           ",
+        "           ",
+        "    FFF    ",
+        "    FBF    ",
+        "    FFF    ",
+        "           ",
+        "           ",
+        "           ",
+        "           "
+      ],
+      [
+        "           ",
+        "           ",
+        "           ",
+        "           ",
+        "           ",
+        "           ",
+        "           ",
+        "           ",
+        "           ",
+        "           ",
+        "           "
+      ],
+      [
+        "           ",
+        "   TTTTT   ",
+        "  TTTTTTT  ",
+        "           ",
+        "           ",
+        "           ",
+        "           ",
+        "           ",
+        "           ",
+        "           ",
+        "           "
+      ],
+      [
+        "           ",
+        "           ",
+        " TT     TT ",
+        " TTTTTTTTT ",
+        "   TTTTT   ",
+        "           ",
+        "           ",
+        "           ",
+        "           ",
+        "           ",
+        "           "
+      ],
+      [
+        "           ",
+        "           ",
+        "           ",
+        "           ",
+        "TTTT   TTTT",
+        "  TTTTTTT  ",
+        "           ",
+        "           ",
+        "           ",
+        "           ",
+        "           "
+      ],
+      [
+        "           ",
+        "           ",
+        "           ",
+        "           ",
+        "T         T",
+        "TTT     TTT",
+        "  TTTTTTT  ",
+        "           ",
+        "           ",
+        "           ",
+        "           "
+      ],
+      [
+        "           ",
+        "           ",
+        "           ",
+        "           ",
+        "           ",
+        "T         T",
+        " TT     TT ",
+        "  TTTTTTT  ",
+        "           ",
+        "           ",
+        "           "
+      ],
+      [
+        "           ",
+        "           ",
+        "           ",
+        "           ",
+        "           ",
+        "           ",
+        "           ",
+        "  TTTTTTT  ",
+        "   TTTTT   ",
+        "           ",
+        "           "
+      ]
+    ]
   ]
 }

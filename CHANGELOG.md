@@ -1,5 +1,16 @@
 # Changelog
 
+## Unreleased
+
+### KubeJS: recipes may have empty lists
+* **KubeJS now accepts this mod's machine recipes when a list in them is empty or left out**, such as a recipe with no
+  item inputs, no fluid outputs or no catalysts. Before, KubeJS refused them ("empty" component errors), including
+  recipes copied from the game with `event.custom({...})`, although the same recipe worked as a data pack file.
+* This covers all 191 machine recipe types and the Convergence Altar's pedestals. The Extreme Assembly Table still needs
+  a pattern or ingredients. Recipes that already loaded are unchanged.
+* (The recipe schemas in `data/theoreticalsciences/kubejs/recipe_schema` now give every list `"min": 0`; KubeJS asks
+  for at least one entry unless told otherwise.)
+
 ## 1.4.3: New artwork, a larger World Tree and Initiate Meltdown
 
 **A new look, a far larger World Tree, a way to set off any meltdown on purpose, and smarter Entangled transport.**

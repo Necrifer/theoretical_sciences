@@ -3,29 +3,42 @@
   "controller": "C",
   "layers": [
     [
-      "FFFPFCFPFFF",
-      "FFFFFFFFFFF",
-      "FFFFFFFFFFF",
-      "FFFFFFFFFFF",
-      "FFFFFFFFFFF",
-      "FFFFFFFFFFF",
-      "FFFFFFFFFFF",
-      "FFFFFFFFFFF",
-      "FFFFFFFFFFF",
-      "FFFFFFFFFFF",
-      "FFFFFFFFFFF"
+      "     C     ",
+      "     P     ",
+      "  F PFF F  ",
+      "   FFFFF   ",
+      "  FFFFFFF  ",
+      "   FFFFF   ",
+      "  FFFFFFF  ",
+      "   FFFFF   ",
+      "  F F F F  ",
+      "           ",
+      "           "
     ],
     [
       "           ",
-      " F F F F F ",
-      "  F F F F  ",
-      " F F F F F ",
-      "  F F F F  ",
-      " F F F F F ",
-      "  F F F F  ",
-      " F F F F F ",
-      "  F F F F  ",
-      " F F F F F ",
+      "  FF   FF  ",
+      " FFF   FFF ",
+      " FFF   FFF ",
+      "           ",
+      "           ",
+      "           ",
+      " FFF   FFF ",
+      " FFF   FFF ",
+      "  FF   FF  ",
+      "           "
+    ],
+    [
+      "           ",
+      "           ",
+      "           ",
+      "           ",
+      "           ",
+      "           ",
+      "           ",
+      "           ",
+      "           ",
+      "           ",
       "           "
     ]
   ],
@@ -51,6 +64,190 @@
       "chars": "F",
       "color": "#60C8FF",
       "hot": "#E0F4FF"
+    },
+    {
+      "type": "process_model",
+      "machine": "microwave_rectenna",
+      "height": 3,
+      "period": 6,
+      "mounts": {
+        "3": [
+          [
+            "detector",
+            5,
+            0,
+            1,
+            0,
+            1,
+            0,
+            1.46,
+            2,
+            false,
+            "rectenna_panel"
+          ],
+          [
+            "detector",
+            2,
+            1,
+            9,
+            0,
+            1,
+            0,
+            1.46,
+            1,
+            false,
+            "rectenna_panel"
+          ],
+          [
+            "detector",
+            9,
+            1,
+            7,
+            0,
+            1,
+            0,
+            1.46,
+            1,
+            false,
+            "rectenna_panel"
+          ],
+          [
+            "detector",
+            1,
+            1,
+            3,
+            0,
+            1,
+            0,
+            1.46,
+            1,
+            false,
+            "rectenna_panel"
+          ]
+        ]
+      },
+      "family": 10,
+      "palette": 10,
+      "skin": {
+        "frame": "rectenna_panel",
+        "detail": "rectenna_panel",
+        "anchors": {
+          "rectenna_panel": "rectenna_panel"
+        }
+      },
+      "scene": 54
     }
+  ],
+  "legacy": [
+    [
+      [
+        "   P C P   ",
+        " FFF F FFF ",
+        " FFFFFFFFF ",
+        " FFFFFFFFF ",
+        "  FFFFFFF  ",
+        "FFFFFFFFFFF",
+        "  FFFFFFF  ",
+        " FFFFFFFFF ",
+        " FFFFFFFFF ",
+        " FFF F FFF ",
+        "     F     "
+      ],
+      [
+        "           ",
+        " FFF   FFF ",
+        " FFFFFFFFF ",
+        " FFFFFFFFF ",
+        "  FFFFFFF  ",
+        "  FFFFFFF  ",
+        "  FFFFFFF  ",
+        " FFFFFFFFF ",
+        " FFFFFFFFF ",
+        " FFF   FFF ",
+        "           "
+      ],
+      [
+        "  FF   FF  ",
+        " FFFF FFFF ",
+        "FFF     FFF",
+        "FF F   F FF",
+        " F  F F  F ",
+        "     F     ",
+        " F  F F  F ",
+        "FF F   F FF",
+        "FFF     FFF",
+        " FFFF FFFF ",
+        "  FF   FF  "
+      ]
+    ],
+    [
+      [
+        "   PFCFP   ",
+        " FFFFFFFFF ",
+        " FFFFFFFFF ",
+        "FFFFFFFFFFF",
+        "FFFFFFFFFFF",
+        "FFFFFFFFFFF",
+        "FFFFFFFFFFF",
+        "FFFFFFFFFFF",
+        " FFFFFFFFF ",
+        " FFFFFFFFF ",
+        "   FFFFF   "
+      ],
+      [
+        "           ",
+        " F F F F F ",
+        "  F F F F  ",
+        " F F F F F ",
+        "  F F F F  ",
+        " F F F F F ",
+        "  F F F F  ",
+        " F F F F F ",
+        "  F F F F  ",
+        " F F F F F ",
+        "           "
+      ],
+      [
+        "           ",
+        "           ",
+        "     F     ",
+        "    FFF    ",
+        "   FFFFF   ",
+        "  FFFFFFF  ",
+        "   FFFFF   ",
+        "    FFF    ",
+        "     F     ",
+        "           ",
+        "           "
+      ]
+    ],
+    [
+      [
+        "FFFPFCFPFFF",
+        "FFFFFFFFFFF",
+        "FFFFFFFFFFF",
+        "FFFFFFFFFFF",
+        "FFFFFFFFFFF",
+        "FFFFFFFFFFF",
+        "FFFFFFFFFFF",
+        "FFFFFFFFFFF",
+        "FFFFFFFFFFF",
+        "FFFFFFFFFFF",
+        "FFFFFFFFFFF"
+      ],
+      [
+        "           ",
+        " F F F F F ",
+        "  F F F F  ",
+        " F F F F F ",
+        "  F F F F  ",
+        " F F F F F ",
+        "  F F F F  ",
+        " F F F F F ",
+        "  F F F F  ",
+        " F F F F F ",
+        "           "
+      ]
+    ]
   ]
 }

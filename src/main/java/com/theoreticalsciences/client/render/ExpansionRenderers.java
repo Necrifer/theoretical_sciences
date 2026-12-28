@@ -1,7 +1,10 @@
+// 1.4.3: recovered from the released 1.4.3 jar, because the source of the artwork pass (V2 to V37) was lost.
+// It was turned back into Java by a decompiler, so its comments are gone and local names are placeholders (var1, var2...).
 package com.theoreticalsciences.client.render;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
+import com.mojang.blaze3d.vertex.PoseStack.Pose;
 import com.mojang.math.Axis;
 import com.theoreticalsciences.client.ClientHooks;
 import com.theoreticalsciences.entity.AxiomSentinel;
@@ -9,160 +12,214 @@ import com.theoreticalsciences.entity.FractalWyrm;
 import com.theoreticalsciences.transcend.HyperobjectEntity;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.culling.Frustum;
 import net.minecraft.client.renderer.entity.EntityRenderer;
-import net.minecraft.client.renderer.entity.EntityRendererProvider;
+import net.minecraft.client.renderer.entity.EntityRendererProvider.Context;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 import net.minecraft.world.phys.Vec3;
 
-/** Renderers for the expansion's creatures and the hyperobject. */
 public final class ExpansionRenderers {
     private static final ResourceLocation WHITE = QHEntityRenderers.WHITE;
-    private static final double PHI = (1 + Math.sqrt(5)) / 2;
+    private static final double PHI = (1.0 + Math.sqrt(5.0)) / 2.0;
 
-    /** The collapsed Omnilex: drawn by the effect renderer (a projected penteract with lensing). */
+    private ExpansionRenderers() {
+    }
+
     public static class Hyperobject extends EntityRenderer<HyperobjectEntity> {
-        public Hyperobject(EntityRendererProvider.Context ctx) {
-            super(ctx);
-            this.shadowRadius = 0F;
+        public Hyperobject(Context var1) {
+            super(var1);
+            this.shadowRadius = 0.0F;
         }
 
-        @Override
-        public boolean shouldRender(HyperobjectEntity e, net.minecraft.client.renderer.culling.Frustum f, double x, double y, double z) {
-            ClientHooks.HYPEROBJECTS.add(e);     // always handed over: it is visible from far away
+        public boolean shouldRender(HyperobjectEntity var1, Frustum var2, double var3, double var5, double var7) {
+            ClientHooks.HYPEROBJECTS.add(var1);
             return true;
         }
 
-        @Override
-        public ResourceLocation getTextureLocation(HyperobjectEntity e) {
-            return WHITE;
+        public ResourceLocation getTextureLocation(HyperobjectEntity var1) {
+            return ExpansionRenderers.WHITE;
         }
     }
 
-    /**
-     * Fractal Wyrm: a head and a tail of segments that follow the path the head took. Each segment is a cube with
-     * four smaller cubes at its corners - the wyrm in miniature - and each is 0.86x the one in front.
-     */
-    public static class Wyrm extends EntityRenderer<FractalWyrm> {
-        public Wyrm(EntityRendererProvider.Context ctx) {
-            super(ctx);
-            this.shadowRadius = 0.5F;
-        }
-
-        @Override
-        public void render(FractalWyrm e, float yaw, float partial, PoseStack ps, MultiBufferSource buf, int light) {
-            float t = e.tickCount + partial;
-            int ov = OverlayTexture.pack(0, e.hurtTime > 0);
-            float die = e.deathTime > 0 ? 1F - Math.min(1F, (e.deathTime + partial) / 20F) : 1F;
-            VertexConsumer solid = SafeBuffer.of(buf, RenderType.entitySolid(WHITE));
-            VertexConsumer glow = SafeBuffer.of(buf, RenderType.eyes(WHITE));
-            Vec3 base = e.getPosition(partial).add(0, e.getBbHeight() / 2, 0);
-            Object[] trail = e.trail.toArray();
-            int n = 16;
-            for (int k = n - 1; k >= 0; k--) {
-                int idx = Math.min(trail.length - 1, k * 4);
-                Vec3 p = idx < 0 ? base : (Vec3) trail[idx];
-                if (k == 0) p = base;
-                Vec3 rel = p.subtract(e.getPosition(partial));
-                float s = (float) (0.42 * Math.pow(0.86, k)) * die;
-                if (k > 0 && die < 1F && k > n * die) continue;     // the tail unravels first
-                ps.pushPose();
-                ps.translate(rel.x, rel.y, rel.z);
-                ps.mulPose(Axis.YP.rotationDegrees(t * 4 + k * 23));
-                ps.mulPose(Axis.XP.rotationDegrees(k * 31 + Mth.sin(t * 0.2F + k) * 15));
-                int col = (k & 1) == 0 ? 0xFF2A3A70 : 0xFF6A5420;
-                ProcMesh.box(ps, solid, -s, -s, -s, s, s, s, col, light, ov);
-                float c = s * 0.42F;
-                for (int sx = -1; sx <= 1; sx += 2)
-                    for (int sz = -1; sz <= 1; sz += 2) {
-                        float ox = sx * s, oz = sz * s;
-                        ProcMesh.box(ps, k % 3 == 0 ? glow : solid, ox - c, s - c * 0.5F, oz - c, ox + c, s + c * 1.5F, oz + c,
-                                k % 3 == 0 ? 0xFFFFD060 : 0xFF8090C0, k % 3 == 0 ? 0xF000F0 : light, k % 3 == 0 ? OverlayTexture.NO_OVERLAY : ov);
-                    }
-                if (k == 0) {        // eyes
-                    float es = s * 0.18F;
-                    ProcMesh.box(ps, glow, -s * 0.6F - es, s * 0.2F, -s - 0.01F, -s * 0.6F + es, s * 0.2F + es * 2, -s + 0.02F, 0xFFFFE080, 0xF000F0, OverlayTexture.NO_OVERLAY);
-                    ProcMesh.box(ps, glow, s * 0.6F - es, s * 0.2F, -s - 0.01F, s * 0.6F + es, s * 0.2F + es * 2, -s + 0.02F, 0xFFFFE080, 0xF000F0, OverlayTexture.NO_OVERLAY);
-                }
-                ps.popPose();
-            }
-            super.render(e, yaw, partial, ps, buf, light);
-        }
-
-        @Override
-        public ResourceLocation getTextureLocation(FractalWyrm e) {
-            return WHITE;
-        }
-    }
-
-    /** Axiom Sentinel: a slowly tumbling icosahedron of pale stone around a glowing dodecahedral heart. */
     public static class Sentinel extends EntityRenderer<AxiomSentinel> {
-        private static final float[][] ICO;
+        private static final float[][] ICO = new float[12][3];
         private static final int[][] FACES;
 
-        static {
-            double p = PHI;
-            double[][] v = {{-1, p, 0}, {1, p, 0}, {-1, -p, 0}, {1, -p, 0}, {0, -1, p}, {0, 1, p}, {0, -1, -p}, {0, 1, -p},
-                    {p, 0, -1}, {p, 0, 1}, {-p, 0, -1}, {-p, 0, 1}};
-            ICO = new float[12][3];
-            double len = Math.sqrt(1 + p * p);
-            for (int i = 0; i < 12; i++) for (int k = 0; k < 3; k++) ICO[i][k] = (float) (v[i][k] / len);
-            FACES = new int[][]{{0, 11, 5}, {0, 5, 1}, {0, 1, 7}, {0, 7, 10}, {0, 10, 11}, {1, 5, 9}, {5, 11, 4}, {11, 10, 2}, {10, 7, 6}, {7, 1, 8},
-                    {3, 9, 4}, {3, 4, 2}, {3, 2, 6}, {3, 6, 8}, {3, 8, 9}, {4, 9, 5}, {2, 4, 11}, {6, 2, 10}, {8, 6, 7}, {9, 8, 1}};
-        }
-
-        public Sentinel(EntityRendererProvider.Context ctx) {
-            super(ctx);
+        public Sentinel(Context var1) {
+            super(var1);
             this.shadowRadius = 0.4F;
         }
 
-        @Override
-        public void render(AxiomSentinel e, float yaw, float partial, PoseStack ps, MultiBufferSource buf, int light) {
-            if (e.charge() > 0) ClientHooks.SENTINELS.add(e);
-            float t = e.tickCount + partial;
-            float die = e.deathTime > 0 ? 1F - Math.min(1F, (e.deathTime + partial) / 20F) : 1F;
-            int ov = OverlayTexture.pack(0, e.hurtTime > 0);
-            ps.pushPose();
-            ps.translate(0, 0.7F + Mth.sin(t * 0.08F) * 0.1F, 0);
-            ps.mulPose(Axis.YP.rotationDegrees(t * 1.5F));
-            ps.mulPose(Axis.XP.rotationDegrees(t * 0.9F));
-            float r = 0.7F;
-            VertexConsumer vc = SafeBuffer.of(buf, RenderType.entityCutoutNoCull(WHITE));
-            PoseStack.Pose pose = ps.last();
-            for (int f = 0; f < FACES.length; f++) {
-                int[] fc = FACES[f];
-                // faces fly apart as it dies
-                float[] cen = new float[3];
-                for (int k = 0; k < 3; k++) cen[k] = (ICO[fc[0]][k] + ICO[fc[1]][k] + ICO[fc[2]][k]) / 3F;
-                float push = (1 - die) * 0.8F;
-                float shade = 0.75F + 0.25F * cen[1];
-                int c = f % 5 == 0 ? 0xFFB0C8FF : 0xFFE8ECF8;
-                float cr = ((c >> 16) & 255) / 255F * shade, cg = ((c >> 8) & 255) / 255F * shade, cb = (c & 255) / 255F * shade;
-                for (int k = 0; k < 4; k++) {
-                    int vi = fc[Math.min(k, 2)];
-                    float x = (ICO[vi][0] + cen[0] * push) * r, y = (ICO[vi][1] + cen[1] * push) * r, z = (ICO[vi][2] + cen[2] * push) * r;
-                    vc.addVertex(pose, x, y, z).setColor(cr, cg, cb, 1F).setUv(0, 0).setOverlay(ov).setLight(light).setNormal(pose, cen[0], cen[1], cen[2]);
+        public void render(AxiomSentinel var1, float var2, float var3, PoseStack var4, MultiBufferSource var5, int var6) {
+            if (var1.charge() > 0) {
+                ClientHooks.SENTINELS.add(var1);
+            }
+
+            float var7 = (float)var1.tickCount + var3;
+            float var8 = var1.deathTime > 0 ? 1.0F - Math.min(1.0F, ((float)var1.deathTime + var3) / 20.0F) : 1.0F;
+            int var9 = OverlayTexture.pack(0.0F, var1.hurtTime > 0);
+            var4.pushPose();
+            var4.translate(0.0F, 0.7F + Mth.sin(var7 * 0.08F) * 0.1F, 0.0F);
+            var4.mulPose(Axis.YP.rotationDegrees(var7 * 1.5F));
+            var4.mulPose(Axis.XP.rotationDegrees(var7 * 0.9F));
+            float var10 = 0.7F;
+            VertexConsumer var11 = SafeBuffer.of(var5, RenderType.entityCutoutNoCull(ExpansionRenderers.WHITE));
+            Pose var12 = var4.last();
+
+            for (int var13 = 0; var13 < FACES.length; var13++) {
+                int[] var14 = FACES[var13];
+                float[] var15 = new float[3];
+
+                for (int var16 = 0; var16 < 3; var16++) {
+                    var15[var16] = (ICO[var14[0]][var16] + ICO[var14[1]][var16] + ICO[var14[2]][var16]) / 3.0F;
+                }
+
+                float var30 = (1.0F - var8) * 0.8F;
+                float var17 = 0.75F + 0.25F * var15[1];
+                int var18 = var13 % 5 == 0 ? -5191425 : -1512200;
+                float var19 = (float)(var18 >> 16 & 0xFF) / 255.0F * var17;
+                float var20 = (float)(var18 >> 8 & 0xFF) / 255.0F * var17;
+                float var21 = (float)(var18 & 0xFF) / 255.0F * var17;
+
+                for (int var22 = 0; var22 < 4; var22++) {
+                    int var23 = var14[Math.min(var22, 2)];
+                    float var24 = (ICO[var23][0] + var15[0] * var30) * var10;
+                    float var25 = (ICO[var23][1] + var15[1] * var30) * var10;
+                    float var26 = (ICO[var23][2] + var15[2] * var30) * var10;
+                    var11.addVertex(var12, var24, var25, var26)
+                        .setColor(var19, var20, var21, 1.0F)
+                        .setUv(0.0F, 0.0F)
+                        .setOverlay(var9)
+                        .setLight(var6)
+                        .setNormal(var12, var15[0], var15[1], var15[2]);
                 }
             }
-            VertexConsumer glow = SafeBuffer.of(buf, RenderType.eyes(WHITE));
-            float pulse = 0.18F + 0.05F * Mth.sin(t * 0.3F) + 0.15F * e.charge() / (float) AxiomSentinel.CHARGE_TICKS;
-            ps.mulPose(Axis.ZP.rotationDegrees(-t * 3));
-            ProcMesh.box(ps, glow, -pulse, -pulse, -pulse, pulse, pulse, pulse, 0xFFFFE8A0, 0xF000F0, OverlayTexture.NO_OVERLAY);
-            for (float[] v : ICO) {
-                float s = 0.035F;
-                ProcMesh.box(ps, glow, v[0] * r * 1.02F - s, v[1] * r * 1.02F - s, v[2] * r * 1.02F - s, v[0] * r * 1.02F + s, v[1] * r * 1.02F + s, v[2] * r * 1.02F + s,
-                        0xFF80C0FF, 0xF000F0, OverlayTexture.NO_OVERLAY);
+
+            VertexConsumer var27 = SafeBuffer.of(var5, RenderType.eyes(ExpansionRenderers.WHITE));
+            float var28 = 0.18F + 0.05F * Mth.sin(var7 * 0.3F) + 0.15F * (float)var1.charge() / 40.0F;
+            var4.mulPose(Axis.ZP.rotationDegrees(-var7 * 3.0F));
+            ProcMesh.box(var4, var27, -var28, -var28, -var28, var28, var28, var28, -5984, 15728880, OverlayTexture.NO_OVERLAY);
+
+            for (float[] var33 : ICO) {
+                float var34 = 0.035F;
+                ProcMesh.box(
+                    var4,
+                    var27,
+                    var33[0] * var10 * 1.02F - var34,
+                    var33[1] * var10 * 1.02F - var34,
+                    var33[2] * var10 * 1.02F - var34,
+                    var33[0] * var10 * 1.02F + var34,
+                    var33[1] * var10 * 1.02F + var34,
+                    var33[2] * var10 * 1.02F + var34,
+                    -8339201,
+                    15728880,
+                    OverlayTexture.NO_OVERLAY
+                );
             }
-            ps.popPose();
-            super.render(e, yaw, partial, ps, buf, light);
+
+            var4.popPose();
+            super.render(var1, var2, var3, var4, var5, var6);
         }
 
-        @Override
-        public ResourceLocation getTextureLocation(AxiomSentinel e) {
-            return WHITE;
+        public ResourceLocation getTextureLocation(AxiomSentinel var1) {
+            return ExpansionRenderers.WHITE;
+        }
+
+        static {
+            double var0 = ExpansionRenderers.PHI;
+            double[][] var2 = new double[][]{
+                {-1.0, var0, 0.0},
+                {1.0, var0, 0.0},
+                {-1.0, -var0, 0.0},
+                {1.0, -var0, 0.0},
+                {0.0, -1.0, var0},
+                {0.0, 1.0, var0},
+                {0.0, -1.0, -var0},
+                {0.0, 1.0, -var0},
+                {var0, 0.0, -1.0},
+                {var0, 0.0, 1.0},
+                {-var0, 0.0, -1.0},
+                {-var0, 0.0, 1.0}
+            };
+            double var3 = Math.sqrt(1.0 + var0 * var0);
+
+            for (int var5 = 0; var5 < 12; var5++) {
+                for (int var6 = 0; var6 < 3; var6++) {
+                    ICO[var5][var6] = (float)(var2[var5][var6] / var3);
+                }
+            }
+
+            FACES = new int[][]{
+                {0, 11, 5},
+                {0, 5, 1},
+                {0, 1, 7},
+                {0, 7, 10},
+                {0, 10, 11},
+                {1, 5, 9},
+                {5, 11, 4},
+                {11, 10, 2},
+                {10, 7, 6},
+                {7, 1, 8},
+                {3, 9, 4},
+                {3, 4, 2},
+                {3, 2, 6},
+                {3, 6, 8},
+                {3, 8, 9},
+                {4, 9, 5},
+                {2, 4, 11},
+                {6, 2, 10},
+                {8, 6, 7},
+                {9, 8, 1}
+            };
         }
     }
 
-    private ExpansionRenderers() {}
+    public static class Wyrm extends EntityRenderer<FractalWyrm> {
+        public Wyrm(Context var1) {
+            super(var1);
+            this.shadowRadius = 0.5F;
+        }
+
+        public void render(FractalWyrm var1, float var2, float var3, PoseStack var4, MultiBufferSource var5, int var6) {
+            float var7 = (float)var1.tickCount + var3;
+            int var8 = OverlayTexture.pack(0.0F, var1.hurtTime > 0);
+            float var9 = var1.deathTime > 0 ? 1.0F - Math.min(1.0F, ((float)var1.deathTime + var3) / 20.0F) : 1.0F;
+            VertexConsumer var10 = SafeBuffer.of(var5, RenderType.entitySolid(Skin14.get("fractal_wyrm")));
+            VertexConsumer var11 = SafeBuffer.of(var5, RenderType.eyes(Skin14.get("fractal_wyrm")));
+            Vec3 var12 = var1.getPosition(var3).add(0.0, (double)(var1.getBbHeight() / 2.0F), 0.0);
+            Object[] var13 = var1.trail.toArray();
+            byte var14 = 16;
+
+            for (int var15 = var14 - 1; var15 >= 0; var15--) {
+                int var16 = Math.min(var13.length - 1, var15 * 4);
+                Vec3 var17 = var16 < 0 ? var12 : (Vec3)var13[var16];
+                if (var15 == 0) {
+                    var17 = var12;
+                }
+
+                Vec3 var18 = var17.subtract(var1.getPosition(var3));
+                float var19 = (float)(0.42 * Math.pow(0.86, (double)var15)) * var9;
+                if (var15 <= 0 || !(var9 < 1.0F) || !((float)var15 > (float)var14 * var9)) {
+                    var4.pushPose();
+                    var4.translate(var18.x, var18.y, var18.z);
+                    var4.mulPose(Axis.YP.rotationDegrees(-var1.getYRot()));
+                    var4.pushPose();
+                    var4.scale(var19 / 0.42F / 16.0F, var19 / 0.42F / 16.0F, var19 / 0.42F / 16.0F);
+                    Rig14 var20 = new Rig14(var4, var10, var11, var10, var6, var8, var7, 0.0F, 0.0F);
+                    var20.opacity = 1.0F;
+                    var20.wyrm(var15);
+                    var4.popPose();
+                    var4.popPose();
+                }
+            }
+
+            super.render(var1, var2, var3, var4, var5, var6);
+        }
+
+        public ResourceLocation getTextureLocation(FractalWyrm var1) {
+            return ExpansionRenderers.WHITE;
+        }
+    }
 }

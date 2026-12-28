@@ -2,232 +2,980 @@
  "entity.graviton_wisp.ambient": {
   "subtitle": "subtitles.theoreticalsciences.entity.graviton_wisp.ambient",
   "sounds": [
-   "theoreticalsciences:entity/graviton_wisp/ambient1",
-   "theoreticalsciences:entity/graviton_wisp/ambient2"
+   {
+    "name": "minecraft:mob/breeze/idle_air1",
+    "pitch": 1.07,
+    "volume": 0.662,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/breeze/idle_air2",
+    "pitch": 1.07,
+    "volume": 0.801,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/breeze/idle_air3",
+    "pitch": 1.07,
+    "volume": 0.696,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/breeze/idle_air4",
+    "pitch": 1.07,
+    "volume": 0.686,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/allay/idle_without_item1",
+    "pitch": 1.07,
+    "volume": 0.514,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/allay/idle_without_item2",
+    "pitch": 1.07,
+    "volume": 0.425,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/allay/idle_without_item3",
+    "pitch": 1.07,
+    "volume": 0.469,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/allay/idle_without_item4",
+    "pitch": 1.07,
+    "volume": 0.375,
+    "weight": 1
+   }
   ]
  },
  "entity.graviton_wisp.hurt": {
   "subtitle": "subtitles.theoreticalsciences.entity.graviton_wisp.hurt",
   "sounds": [
-   "theoreticalsciences:entity/graviton_wisp/hurt1",
-   "theoreticalsciences:entity/graviton_wisp/hurt2"
+   {
+    "name": "minecraft:mob/breeze/hurt1",
+    "pitch": 1.07,
+    "volume": 0.755,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/breeze/hurt2",
+    "pitch": 1.07,
+    "volume": 0.767,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/breeze/hurt3",
+    "pitch": 1.07,
+    "volume": 0.795,
+    "weight": 1
+   }
   ]
  },
  "entity.graviton_wisp.death": {
   "subtitle": "subtitles.theoreticalsciences.entity.graviton_wisp.death",
   "sounds": [
-   "theoreticalsciences:entity/graviton_wisp/death1"
+   {
+    "name": "minecraft:mob/allay/death1",
+    "pitch": 1.07,
+    "volume": 0.75,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/allay/death2",
+    "pitch": 1.07,
+    "volume": 0.656,
+    "weight": 1
+   }
   ]
  },
  "entity.graviton_wisp.pull": {
   "subtitle": "subtitles.theoreticalsciences.entity.graviton_wisp.pull",
   "sounds": [
-   "theoreticalsciences:entity/graviton_wisp/pull1"
+   {
+    "name": "minecraft:mob/breeze/inhale1",
+    "pitch": 1.023,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/breeze/inhale2",
+    "pitch": 1.023,
+    "volume": 0.97,
+    "weight": 1
+   }
   ]
  },
  "entity.brane_strider.ambient": {
   "subtitle": "subtitles.theoreticalsciences.entity.brane_strider.ambient",
   "sounds": [
-   "theoreticalsciences:entity/brane_strider/ambient1",
-   "theoreticalsciences:entity/brane_strider/ambient2"
+   {
+    "name": "minecraft:mob/strider/idle1",
+    "pitch": 0.87,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/strider/idle2",
+    "pitch": 0.87,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/strider/idle3",
+    "pitch": 0.87,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/strider/idle4",
+    "pitch": 0.87,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/strider/idle5",
+    "pitch": 0.87,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/strider/idle6",
+    "pitch": 0.87,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/strider/happy1",
+    "pitch": 0.87,
+    "volume": 0.655,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/strider/happy2",
+    "pitch": 0.87,
+    "volume": 0.845,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/strider/happy3",
+    "pitch": 0.87,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/strider/happy4",
+    "pitch": 0.87,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/strider/happy5",
+    "pitch": 0.87,
+    "volume": 0.607,
+    "weight": 1
+   }
   ]
  },
  "entity.brane_strider.hurt": {
   "subtitle": "subtitles.theoreticalsciences.entity.brane_strider.hurt",
   "sounds": [
-   "theoreticalsciences:entity/brane_strider/hurt1",
-   "theoreticalsciences:entity/brane_strider/hurt2"
+   {
+    "name": "minecraft:mob/strider/hurt1",
+    "pitch": 0.87,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/strider/hurt2",
+    "pitch": 0.87,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/strider/hurt3",
+    "pitch": 0.87,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/strider/hurt4",
+    "pitch": 0.87,
+    "volume": 0.97,
+    "weight": 1
+   }
   ]
  },
  "entity.brane_strider.death": {
   "subtitle": "subtitles.theoreticalsciences.entity.brane_strider.death",
   "sounds": [
-   "theoreticalsciences:entity/brane_strider/death1"
+   {
+    "name": "minecraft:mob/strider/death1",
+    "pitch": 0.87,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/strider/death2",
+    "pitch": 0.87,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/strider/death3",
+    "pitch": 0.87,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/strider/death4",
+    "pitch": 0.87,
+    "volume": 0.97,
+    "weight": 1
+   }
   ]
  },
  "entity.brane_strider.step": {
   "subtitle": "subtitles.theoreticalsciences.entity.brane_strider.step",
   "sounds": [
-   "theoreticalsciences:entity/brane_strider/step1",
-   "theoreticalsciences:entity/brane_strider/step2"
+   {
+    "name": "minecraft:mob/strider/step1",
+    "pitch": 0.94,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/strider/step2",
+    "pitch": 0.94,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/strider/step3",
+    "pitch": 0.94,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/strider/step4",
+    "pitch": 0.94,
+    "volume": 0.966,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/strider/step5",
+    "pitch": 0.94,
+    "volume": 0.97,
+    "weight": 1
+   }
   ]
  },
  "entity.brane_strider.phase": {
   "subtitle": "subtitles.theoreticalsciences.entity.brane_strider.phase",
   "sounds": [
-   "theoreticalsciences:entity/brane_strider/phase1"
+   {
+    "name": "minecraft:mob/endermen/portal",
+    "pitch": 0.95,
+    "volume": 0.68,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/endermen/portal2",
+    "pitch": 0.95,
+    "volume": 0.292,
+    "weight": 1
+   }
   ]
  },
  "entity.moduli_crawler.ambient": {
   "subtitle": "subtitles.theoreticalsciences.entity.moduli_crawler.ambient",
   "sounds": [
-   "theoreticalsciences:entity/moduli_crawler/ambient1",
-   "theoreticalsciences:entity/moduli_crawler/ambient2"
+   {
+    "name": "minecraft:mob/spider/say1",
+    "pitch": 0.92,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/spider/say2",
+    "pitch": 0.92,
+    "volume": 0.935,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/spider/say3",
+    "pitch": 0.92,
+    "volume": 0.893,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/spider/say4",
+    "pitch": 0.92,
+    "volume": 0.919,
+    "weight": 1
+   }
   ]
  },
  "entity.moduli_crawler.hurt": {
   "subtitle": "subtitles.theoreticalsciences.entity.moduli_crawler.hurt",
   "sounds": [
-   "theoreticalsciences:entity/moduli_crawler/hurt1",
-   "theoreticalsciences:entity/moduli_crawler/hurt2"
+   {
+    "name": "minecraft:mob/spider/say1",
+    "pitch": 0.92,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/spider/say2",
+    "pitch": 0.92,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/spider/say3",
+    "pitch": 0.92,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/spider/say4",
+    "pitch": 0.92,
+    "volume": 0.97,
+    "weight": 1
+   }
   ]
  },
  "entity.moduli_crawler.death": {
   "subtitle": "subtitles.theoreticalsciences.entity.moduli_crawler.death",
   "sounds": [
-   "theoreticalsciences:entity/moduli_crawler/death1"
+   {
+    "name": "minecraft:mob/spider/death",
+    "pitch": 0.92,
+    "volume": 0.97,
+    "weight": 1
+   }
   ]
  },
  "entity.moduli_crawler.step": {
   "subtitle": "subtitles.theoreticalsciences.entity.moduli_crawler.step",
   "sounds": [
-   "theoreticalsciences:entity/moduli_crawler/step1",
-   "theoreticalsciences:entity/moduli_crawler/step2"
+   {
+    "name": "minecraft:mob/spider/step1",
+    "pitch": 1.04,
+    "volume": 0.639,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/spider/step2",
+    "pitch": 1.04,
+    "volume": 0.579,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/spider/step3",
+    "pitch": 1.04,
+    "volume": 0.828,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/spider/step4",
+    "pitch": 1.04,
+    "volume": 0.572,
+    "weight": 1
+   }
   ]
  },
  "entity.destabilised_husk.ambient": {
   "subtitle": "subtitles.theoreticalsciences.entity.destabilised_husk.ambient",
   "sounds": [
-   "theoreticalsciences:entity/destabilised_husk/ambient1",
-   "theoreticalsciences:entity/destabilised_husk/ambient2",
-   "theoreticalsciences:entity/destabilised_husk/ambient3"
+   {
+    "name": "minecraft:mob/husk/idle1",
+    "pitch": 0.96,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/husk/idle2",
+    "pitch": 0.96,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/husk/idle3",
+    "pitch": 0.96,
+    "volume": 0.698,
+    "weight": 1
+   }
   ]
  },
  "entity.destabilised_husk.hurt": {
   "subtitle": "subtitles.theoreticalsciences.entity.destabilised_husk.hurt",
   "sounds": [
-   "theoreticalsciences:entity/destabilised_husk/hurt1",
-   "theoreticalsciences:entity/destabilised_husk/hurt2"
+   {
+    "name": "minecraft:mob/husk/hurt1",
+    "pitch": 0.96,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/husk/hurt2",
+    "pitch": 0.96,
+    "volume": 0.97,
+    "weight": 1
+   }
   ]
  },
  "entity.destabilised_husk.death": {
   "subtitle": "subtitles.theoreticalsciences.entity.destabilised_husk.death",
   "sounds": [
-   "theoreticalsciences:entity/destabilised_husk/death1"
+   {
+    "name": "minecraft:mob/husk/death1",
+    "pitch": 0.96,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/husk/death2",
+    "pitch": 0.96,
+    "volume": 0.97,
+    "weight": 1
+   }
   ]
  },
  "entity.destabilised_husk.step": {
   "subtitle": "subtitles.theoreticalsciences.entity.destabilised_husk.step",
   "sounds": [
-   "theoreticalsciences:entity/destabilised_husk/step1",
-   "theoreticalsciences:entity/destabilised_husk/step2"
+   {
+    "name": "minecraft:mob/husk/step1",
+    "pitch": 0.96,
+    "volume": 0.621,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/husk/step2",
+    "pitch": 0.96,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/husk/step3",
+    "pitch": 0.96,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/husk/step4",
+    "pitch": 0.96,
+    "volume": 0.809,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/husk/step5",
+    "pitch": 0.96,
+    "volume": 0.97,
+    "weight": 1
+   }
   ]
  },
  "entity.void_wraith.ambient": {
   "subtitle": "subtitles.theoreticalsciences.entity.void_wraith.ambient",
   "sounds": [
-   "theoreticalsciences:entity/void_wraith/ambient1",
-   "theoreticalsciences:entity/void_wraith/ambient2"
+   {
+    "name": "minecraft:mob/phantom/idle1",
+    "pitch": 0.91,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/phantom/idle2",
+    "pitch": 0.91,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/phantom/idle3",
+    "pitch": 0.91,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/phantom/idle4",
+    "pitch": 0.91,
+    "volume": 0.642,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/phantom/idle5",
+    "pitch": 0.91,
+    "volume": 0.97,
+    "weight": 1
+   }
   ]
  },
  "entity.void_wraith.hurt": {
   "subtitle": "subtitles.theoreticalsciences.entity.void_wraith.hurt",
   "sounds": [
-   "theoreticalsciences:entity/void_wraith/hurt1",
-   "theoreticalsciences:entity/void_wraith/hurt2"
+   {
+    "name": "minecraft:mob/phantom/hurt1",
+    "pitch": 0.91,
+    "volume": 0.683,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/phantom/hurt2",
+    "pitch": 0.91,
+    "volume": 0.931,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/phantom/hurt3",
+    "pitch": 0.91,
+    "volume": 0.938,
+    "weight": 1
+   }
   ]
  },
  "entity.void_wraith.death": {
   "subtitle": "subtitles.theoreticalsciences.entity.void_wraith.death",
   "sounds": [
-   "theoreticalsciences:entity/void_wraith/death1"
+   {
+    "name": "minecraft:mob/phantom/death1",
+    "pitch": 0.91,
+    "volume": 0.862,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/phantom/death2",
+    "pitch": 0.91,
+    "volume": 0.918,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/phantom/death3",
+    "pitch": 0.91,
+    "volume": 0.761,
+    "weight": 1
+   }
   ]
  },
  "entity.void_wraith.charge": {
   "subtitle": "subtitles.theoreticalsciences.entity.void_wraith.charge",
   "sounds": [
-   "theoreticalsciences:entity/void_wraith/charge1"
+   {
+    "name": "minecraft:mob/vex/charge1",
+    "pitch": 0.9,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/vex/charge2",
+    "pitch": 0.9,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/vex/charge3",
+    "pitch": 0.9,
+    "volume": 0.97,
+    "weight": 1
+   }
   ]
  },
  "entity.void_wraith.blink": {
   "subtitle": "subtitles.theoreticalsciences.entity.void_wraith.blink",
   "sounds": [
-   "theoreticalsciences:entity/void_wraith/blink1"
+   {
+    "name": "minecraft:mob/endermen/portal",
+    "pitch": 0.92,
+    "volume": 0.68,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/endermen/portal2",
+    "pitch": 0.92,
+    "volume": 0.292,
+    "weight": 1
+   }
   ]
  },
  "entity.nanite_swarm.ambient": {
   "subtitle": "subtitles.theoreticalsciences.entity.nanite_swarm.ambient",
   "sounds": [
-   "theoreticalsciences:entity/nanite_swarm/ambient1",
-   "theoreticalsciences:entity/nanite_swarm/ambient2"
+   {
+    "name": "minecraft:block/sculk_sensor/sculk_clicking1",
+    "pitch": 1.12,
+    "volume": 0.318,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:block/sculk_sensor/sculk_clicking2",
+    "pitch": 1.12,
+    "volume": 0.32,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:block/sculk_sensor/sculk_clicking3",
+    "pitch": 1.12,
+    "volume": 0.25,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:block/sculk_sensor/sculk_clicking4",
+    "pitch": 1.12,
+    "volume": 0.277,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:block/sculk_sensor/sculk_clicking5",
+    "pitch": 1.12,
+    "volume": 0.481,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:block/sculk_sensor/sculk_clicking6",
+    "pitch": 1.12,
+    "volume": 0.418,
+    "weight": 1
+   }
   ]
  },
  "entity.nanite_swarm.hurt": {
   "subtitle": "subtitles.theoreticalsciences.entity.nanite_swarm.hurt",
   "sounds": [
-   "theoreticalsciences:entity/nanite_swarm/hurt1",
-   "theoreticalsciences:entity/nanite_swarm/hurt2"
+   {
+    "name": "minecraft:block/copper_bulb/toggle",
+    "pitch": 0.84,
+    "volume": 0.97,
+    "weight": 1
+   }
   ]
  },
  "entity.nanite_swarm.death": {
   "subtitle": "subtitles.theoreticalsciences.entity.nanite_swarm.death",
   "sounds": [
-   "theoreticalsciences:entity/nanite_swarm/death1"
+   {
+    "name": "minecraft:block/copper_bulb/break1",
+    "pitch": 1.12,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:block/copper_bulb/break2",
+    "pitch": 1.12,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:block/copper_bulb/break3",
+    "pitch": 1.12,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:block/copper_bulb/break4",
+    "pitch": 1.12,
+    "volume": 0.97,
+    "weight": 1
+   }
   ]
  },
  "entity.nanite_swarm.split": {
   "subtitle": "subtitles.theoreticalsciences.entity.nanite_swarm.split",
   "sounds": [
-   "theoreticalsciences:entity/nanite_swarm/split1"
+   {
+    "name": "minecraft:enchant/soulspeed/soulspeed1",
+    "pitch": 1.12,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:enchant/soulspeed/soulspeed2",
+    "pitch": 1.12,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:enchant/soulspeed/soulspeed3",
+    "pitch": 1.12,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:enchant/soulspeed/soulspeed4",
+    "pitch": 1.12,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:enchant/soulspeed/soulspeed5",
+    "pitch": 1.12,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:enchant/soulspeed/soulspeed6",
+    "pitch": 1.12,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:enchant/soulspeed/soulspeed7",
+    "pitch": 1.12,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:enchant/soulspeed/soulspeed8",
+    "pitch": 1.12,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:enchant/soulspeed/soulspeed9",
+    "pitch": 1.12,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:enchant/soulspeed/soulspeed10",
+    "pitch": 1.12,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:enchant/soulspeed/soulspeed11",
+    "pitch": 1.12,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:enchant/soulspeed/soulspeed12",
+    "pitch": 1.12,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:enchant/soulspeed/soulspeed13",
+    "pitch": 1.12,
+    "volume": 0.97,
+    "weight": 1
+   }
   ]
  },
  "entity.paradox_echo.ambient": {
   "subtitle": "subtitles.theoreticalsciences.entity.paradox_echo.ambient",
   "sounds": [
-   "theoreticalsciences:entity/paradox_echo/ambient1",
-   "theoreticalsciences:entity/paradox_echo/ambient2"
+   {
+    "name": "minecraft:mob/endermen/idle1",
+    "pitch": 0.98,
+    "volume": 0.209,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/endermen/idle2",
+    "pitch": 0.98,
+    "volume": 0.661,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/endermen/idle3",
+    "pitch": 0.98,
+    "volume": 0.262,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/endermen/idle4",
+    "pitch": 0.98,
+    "volume": 0.55,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/endermen/idle5",
+    "pitch": 0.98,
+    "volume": 0.359,
+    "weight": 1
+   }
   ]
  },
  "entity.paradox_echo.hurt": {
   "subtitle": "subtitles.theoreticalsciences.entity.paradox_echo.hurt",
   "sounds": [
-   "theoreticalsciences:entity/paradox_echo/hurt1",
-   "theoreticalsciences:entity/paradox_echo/hurt2"
+   {
+    "name": "minecraft:mob/endermen/hit1",
+    "pitch": 0.98,
+    "volume": 0.436,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/endermen/hit2",
+    "pitch": 0.98,
+    "volume": 0.479,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/endermen/hit3",
+    "pitch": 0.98,
+    "volume": 0.539,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/endermen/hit4",
+    "pitch": 0.98,
+    "volume": 0.658,
+    "weight": 1
+   }
   ]
  },
  "entity.paradox_echo.death": {
   "subtitle": "subtitles.theoreticalsciences.entity.paradox_echo.death",
   "sounds": [
-   "theoreticalsciences:entity/paradox_echo/death1"
+   {
+    "name": "minecraft:mob/endermen/death",
+    "pitch": 0.98,
+    "volume": 0.462,
+    "weight": 1
+   }
   ]
  },
  "entity.paradox_echo.step": {
   "subtitle": "subtitles.theoreticalsciences.entity.paradox_echo.step",
   "sounds": [
-   "theoreticalsciences:entity/paradox_echo/step1",
-   "theoreticalsciences:entity/paradox_echo/step2"
+   {
+    "name": "minecraft:mob/stray/step1",
+    "pitch": 0.95,
+    "volume": 0.88,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/stray/step2",
+    "pitch": 0.95,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/stray/step3",
+    "pitch": 0.95,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/stray/step4",
+    "pitch": 0.95,
+    "volume": 0.97,
+    "weight": 1
+   }
   ]
  },
  "entity.paradox_echo.rewind": {
   "subtitle": "subtitles.theoreticalsciences.entity.paradox_echo.rewind",
   "sounds": [
-   "theoreticalsciences:entity/paradox_echo/rewind1"
+   {
+    "name": "minecraft:mob/illusion_illager/mirror_move1",
+    "pitch": 0.88,
+    "volume": 0.635,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/illusion_illager/mirror_move2",
+    "pitch": 0.88,
+    "volume": 0.537,
+    "weight": 1
+   }
   ]
  },
  "entity.law_wraith.ambient": {
   "subtitle": "subtitles.theoreticalsciences.entity.law_wraith.ambient",
   "sounds": [
-   "theoreticalsciences:entity/law_wraith/ambient1",
-   "theoreticalsciences:entity/law_wraith/ambient2"
+   {
+    "name": "minecraft:mob/vex/idle1",
+    "pitch": 0.86,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/vex/idle2",
+    "pitch": 0.86,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/vex/idle3",
+    "pitch": 0.86,
+    "volume": 0.747,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/vex/idle4",
+    "pitch": 0.86,
+    "volume": 0.747,
+    "weight": 1
+   }
   ]
  },
  "entity.law_wraith.hurt": {
   "subtitle": "subtitles.theoreticalsciences.entity.law_wraith.hurt",
   "sounds": [
-   "theoreticalsciences:entity/law_wraith/hurt1",
-   "theoreticalsciences:entity/law_wraith/hurt2"
+   {
+    "name": "minecraft:mob/vex/hurt1",
+    "pitch": 0.86,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/vex/hurt2",
+    "pitch": 0.86,
+    "volume": 0.97,
+    "weight": 1
+   }
   ]
  },
  "entity.law_wraith.death": {
   "subtitle": "subtitles.theoreticalsciences.entity.law_wraith.death",
   "sounds": [
-   "theoreticalsciences:entity/law_wraith/death1"
+   {
+    "name": "minecraft:mob/vex/death1",
+    "pitch": 0.86,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/vex/death2",
+    "pitch": 0.86,
+    "volume": 0.97,
+    "weight": 1
+   }
   ]
  },
  "entity.law_wraith.shoot": {
   "subtitle": "subtitles.theoreticalsciences.entity.law_wraith.shoot",
   "sounds": [
-   "theoreticalsciences:entity/law_wraith/shoot1"
+   {
+    "name": "minecraft:entity/shulker/shoot1",
+    "pitch": 1.03,
+    "volume": 0.765,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:entity/shulker/shoot2",
+    "pitch": 1.03,
+    "volume": 0.829,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:entity/shulker/shoot3",
+    "pitch": 1.03,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:entity/shulker/shoot4",
+    "pitch": 1.03,
+    "volume": 0.92,
+    "weight": 1
+   }
   ]
  },
  "entity.machine.startup": {
@@ -277,73 +1025,296 @@
  "entity.fractal_wyrm.ambient": {
   "subtitle": "subtitles.theoreticalsciences.entity.fractal_wyrm.ambient",
   "sounds": [
-   "theoreticalsciences:entity/fractal_wyrm/ambient1",
-   "theoreticalsciences:entity/fractal_wyrm/ambient2"
+   {
+    "name": "minecraft:mob/enderdragon/growl1",
+    "pitch": 0.94,
+    "volume": 0.135,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/enderdragon/growl2",
+    "pitch": 0.94,
+    "volume": 0.11,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/enderdragon/growl3",
+    "pitch": 0.94,
+    "volume": 0.11,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/enderdragon/growl4",
+    "pitch": 0.94,
+    "volume": 0.11,
+    "weight": 1
+   }
   ]
  },
  "entity.fractal_wyrm.hurt": {
   "subtitle": "subtitles.theoreticalsciences.entity.fractal_wyrm.hurt",
   "sounds": [
-   "theoreticalsciences:entity/fractal_wyrm/hurt1",
-   "theoreticalsciences:entity/fractal_wyrm/hurt2"
+   {
+    "name": "minecraft:mob/enderdragon/hit1",
+    "pitch": 0.94,
+    "volume": 0.373,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/enderdragon/hit2",
+    "pitch": 0.94,
+    "volume": 0.295,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/enderdragon/hit3",
+    "pitch": 0.94,
+    "volume": 0.342,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/enderdragon/hit4",
+    "pitch": 0.94,
+    "volume": 0.287,
+    "weight": 1
+   }
   ]
  },
  "entity.fractal_wyrm.death": {
   "subtitle": "subtitles.theoreticalsciences.entity.fractal_wyrm.death",
   "sounds": [
-   "theoreticalsciences:entity/fractal_wyrm/death1"
+   {
+    "name": "minecraft:mob/ravager/roar1",
+    "pitch": 0.94,
+    "volume": 0.243,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/ravager/roar2",
+    "pitch": 0.94,
+    "volume": 0.283,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/ravager/roar3",
+    "pitch": 0.94,
+    "volume": 0.271,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/ravager/roar4",
+    "pitch": 0.94,
+    "volume": 0.276,
+    "weight": 1
+   }
   ]
  },
  "entity.axiom_sentinel.ambient": {
   "subtitle": "subtitles.theoreticalsciences.entity.axiom_sentinel.ambient",
   "sounds": [
-   "theoreticalsciences:entity/axiom_sentinel/ambient1",
-   "theoreticalsciences:entity/axiom_sentinel/ambient2"
+   {
+    "name": "minecraft:block/trial_spawner/ambient_ominous1",
+    "pitch": 0.91,
+    "volume": 0.747,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:block/trial_spawner/ambient_ominous2",
+    "pitch": 0.91,
+    "volume": 0.747,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:block/trial_spawner/ambient_ominous3",
+    "pitch": 0.91,
+    "volume": 0.747,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:block/trial_spawner/ambient_ominous4",
+    "pitch": 0.91,
+    "volume": 0.747,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:block/trial_spawner/ambient_ominous5",
+    "pitch": 0.91,
+    "volume": 0.747,
+    "weight": 1
+   }
   ]
  },
  "entity.axiom_sentinel.hurt": {
   "subtitle": "subtitles.theoreticalsciences.entity.axiom_sentinel.hurt",
   "sounds": [
-   "theoreticalsciences:entity/axiom_sentinel/hurt1",
-   "theoreticalsciences:entity/axiom_sentinel/hurt2"
+   {
+    "name": "minecraft:mob/irongolem/damage1",
+    "pitch": 0.75,
+    "volume": 0.433,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/irongolem/damage2",
+    "pitch": 0.75,
+    "volume": 0.565,
+    "weight": 1
+   }
   ]
  },
  "entity.axiom_sentinel.death": {
   "subtitle": "subtitles.theoreticalsciences.entity.axiom_sentinel.death",
   "sounds": [
-   "theoreticalsciences:entity/axiom_sentinel/death1"
+   {
+    "name": "minecraft:block/trial_spawner/break1",
+    "pitch": 0.91,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:block/trial_spawner/break2",
+    "pitch": 0.91,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:block/trial_spawner/break3",
+    "pitch": 0.91,
+    "volume": 0.97,
+    "weight": 1
+   }
   ]
  },
  "entity.axiom_sentinel.charge": {
   "subtitle": "subtitles.theoreticalsciences.entity.axiom_sentinel.charge",
   "sounds": [
-   "theoreticalsciences:entity/axiom_sentinel/charge1"
+   {
+    "name": "minecraft:mob/warden/sonic_charge1",
+    "pitch": 0.95,
+    "volume": 0.381,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/warden/sonic_charge2",
+    "pitch": 0.95,
+    "volume": 0.327,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/warden/sonic_charge3",
+    "pitch": 0.95,
+    "volume": 0.306,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/warden/sonic_charge4",
+    "pitch": 0.95,
+    "volume": 0.364,
+    "weight": 1
+   }
   ]
  },
  "entity.axiom_sentinel.fire": {
   "subtitle": "subtitles.theoreticalsciences.entity.axiom_sentinel.fire",
   "sounds": [
-   "theoreticalsciences:entity/axiom_sentinel/fire1"
+   {
+    "name": "minecraft:mob/warden/sonic_boom1",
+    "pitch": 1.04,
+    "volume": 0.433,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/warden/sonic_boom2",
+    "pitch": 1.04,
+    "volume": 0.426,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/warden/sonic_boom3",
+    "pitch": 1.04,
+    "volume": 0.384,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/warden/sonic_boom4",
+    "pitch": 1.04,
+    "volume": 0.403,
+    "weight": 1
+   }
   ]
  },
  "entity.ouroboros.summon": {
   "subtitle": "subtitles.theoreticalsciences.entity.ouroboros.summon",
   "sounds": [
-   "theoreticalsciences:entity/ouroboros/summon1"
+   {
+    "name": "minecraft:mob/enderdragon/wings1",
+    "pitch": 0.9,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/enderdragon/wings2",
+    "pitch": 0.9,
+    "volume": 0.77,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/enderdragon/wings3",
+    "pitch": 0.9,
+    "volume": 0.766,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/enderdragon/wings4",
+    "pitch": 0.9,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/enderdragon/wings5",
+    "pitch": 0.9,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/enderdragon/wings6",
+    "pitch": 0.9,
+    "volume": 0.729,
+    "weight": 1
+   }
   ]
  },
  "entity.ouroboros.open": {
   "subtitle": "subtitles.theoreticalsciences.entity.ouroboros.open",
   "sounds": [
-   "theoreticalsciences:entity/ouroboros/open1",
-   "theoreticalsciences:entity/ouroboros/open2"
+   {
+    "name": "minecraft:block/trial_spawner/ominous_activate",
+    "pitch": 0.91,
+    "volume": 0.793,
+    "weight": 1
+   }
   ]
  },
  "entity.ouroboros.attack": {
   "subtitle": "subtitles.theoreticalsciences.entity.ouroboros.attack",
   "sounds": [
-   "theoreticalsciences:entity/ouroboros/attack1",
-   "theoreticalsciences:entity/ouroboros/attack2"
+   {
+    "name": "minecraft:mob/ravager/bite1",
+    "pitch": 0.94,
+    "volume": 0.427,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/ravager/bite2",
+    "pitch": 0.94,
+    "volume": 0.545,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/ravager/bite3",
+    "pitch": 0.94,
+    "volume": 0.467,
+    "weight": 1
+   }
   ]
  },
  "entity.frontier.pulsar_beat": {
@@ -362,599 +1333,2497 @@
  "entity.hawking_imp.burst": {
   "subtitle": "subtitles.theoreticalsciences.entity.hawking_imp.burst",
   "sounds": [
-   "theoreticalsciences:entity/hawking_imp/burst1"
+   {
+    "name": "minecraft:mob/breeze/wind_burst1",
+    "pitch": 1.296,
+    "volume": 0.803,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/breeze/wind_burst2",
+    "pitch": 1.296,
+    "volume": 0.698,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/breeze/wind_burst3",
+    "pitch": 1.296,
+    "volume": 0.568,
+    "weight": 1
+   }
   ]
  },
  "entity.binary_serpent.summon": {
   "subtitle": "subtitles.theoreticalsciences.entity.binary_serpent.summon",
   "sounds": [
-   "theoreticalsciences:entity/binary_serpent/summon1"
+   {
+    "name": "minecraft:mob/guardian/land_idle1",
+    "pitch": 0.9,
+    "volume": 0.919,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/guardian/land_idle2",
+    "pitch": 0.9,
+    "volume": 0.87,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/guardian/land_idle3",
+    "pitch": 0.9,
+    "volume": 0.645,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/guardian/land_idle4",
+    "pitch": 0.9,
+    "volume": 0.903,
+    "weight": 1
+   }
   ]
  },
  "entity.binary_serpent.wave": {
   "subtitle": "subtitles.theoreticalsciences.entity.binary_serpent.wave",
   "sounds": [
-   "theoreticalsciences:entity/binary_serpent/wave1"
+   {
+    "name": "minecraft:entity/wind_charge/wind_burst1",
+    "pitch": 1.1,
+    "volume": 0.707,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:entity/wind_charge/wind_burst2",
+    "pitch": 1.1,
+    "volume": 0.646,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:entity/wind_charge/wind_burst3",
+    "pitch": 1.1,
+    "volume": 0.638,
+    "weight": 1
+   }
   ]
  },
  "entity.nebuloid.ambient": {
   "subtitle": "subtitles.theoreticalsciences.entity.nebuloid.ambient",
   "sounds": [
-   "theoreticalsciences:entity/nebuloid/ambient1",
-   "theoreticalsciences:entity/nebuloid/ambient2"
+   {
+    "name": "minecraft:mob/allay/idle_with_item1",
+    "pitch": 1.163,
+    "volume": 0.31,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/allay/idle_with_item2",
+    "pitch": 1.163,
+    "volume": 0.32,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/allay/idle_with_item3",
+    "pitch": 1.163,
+    "volume": 0.429,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/allay/idle_with_item4",
+    "pitch": 1.163,
+    "volume": 0.669,
+    "weight": 1
+   }
   ]
  },
  "entity.nebuloid.hurt": {
   "subtitle": "subtitles.theoreticalsciences.entity.nebuloid.hurt",
   "sounds": [
-   "theoreticalsciences:entity/nebuloid/hurt1",
-   "theoreticalsciences:entity/nebuloid/hurt2"
+   {
+    "name": "minecraft:mob/allay/hurt1",
+    "pitch": 1.35,
+    "volume": 0.501,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/allay/hurt2",
+    "pitch": 1.35,
+    "volume": 0.53,
+    "weight": 1
+   }
   ]
  },
  "entity.nebuloid.death": {
   "subtitle": "subtitles.theoreticalsciences.entity.nebuloid.death",
   "sounds": [
-   "theoreticalsciences:entity/nebuloid/death1"
+   {
+    "name": "minecraft:mob/allay/death1",
+    "pitch": 0.93,
+    "volume": 0.75,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/allay/death2",
+    "pitch": 0.93,
+    "volume": 0.656,
+    "weight": 1
+   }
   ]
  },
  "entity.pulsar_wisp.ambient": {
   "subtitle": "subtitles.theoreticalsciences.entity.pulsar_wisp.ambient",
   "sounds": [
-   "theoreticalsciences:entity/pulsar_wisp/ambient1",
-   "theoreticalsciences:entity/pulsar_wisp/ambient2"
+   {
+    "name": "minecraft:block/amethyst/resonate1",
+    "pitch": 1.1,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:block/amethyst/resonate2",
+    "pitch": 1.1,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:block/amethyst/resonate3",
+    "pitch": 1.1,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:block/amethyst/resonate4",
+    "pitch": 1.1,
+    "volume": 0.97,
+    "weight": 1
+   }
   ]
  },
  "entity.pulsar_wisp.hurt": {
   "subtitle": "subtitles.theoreticalsciences.entity.pulsar_wisp.hurt",
   "sounds": [
-   "theoreticalsciences:entity/pulsar_wisp/hurt1",
-   "theoreticalsciences:entity/pulsar_wisp/hurt2"
+   {
+    "name": "minecraft:block/amethyst/step1",
+    "pitch": 1.1,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:block/amethyst/step2",
+    "pitch": 1.1,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:block/amethyst/step3",
+    "pitch": 1.1,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:block/amethyst/step4",
+    "pitch": 1.1,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:block/amethyst/step5",
+    "pitch": 1.1,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:block/amethyst/step6",
+    "pitch": 1.1,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:block/amethyst/step7",
+    "pitch": 1.1,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:block/amethyst/step8",
+    "pitch": 1.1,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:block/amethyst/step9",
+    "pitch": 1.1,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:block/amethyst/step10",
+    "pitch": 1.1,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:block/amethyst/step11",
+    "pitch": 1.1,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:block/amethyst/step12",
+    "pitch": 1.1,
+    "volume": 0.97,
+    "weight": 1
+   }
   ]
  },
  "entity.pulsar_wisp.death": {
   "subtitle": "subtitles.theoreticalsciences.entity.pulsar_wisp.death",
   "sounds": [
-   "theoreticalsciences:entity/pulsar_wisp/death1"
+   {
+    "name": "minecraft:block/amethyst/break1",
+    "pitch": 1.1,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:block/amethyst/break2",
+    "pitch": 1.1,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:block/amethyst/break3",
+    "pitch": 1.1,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:block/amethyst/break4",
+    "pitch": 1.1,
+    "volume": 0.97,
+    "weight": 1
+   }
   ]
  },
  "entity.tidal_stretcher.ambient": {
   "subtitle": "subtitles.theoreticalsciences.entity.tidal_stretcher.ambient",
   "sounds": [
-   "theoreticalsciences:entity/tidal_stretcher/ambient1",
-   "theoreticalsciences:entity/tidal_stretcher/ambient2"
+   {
+    "name": "minecraft:mob/drowned/idle1",
+    "pitch": 0.87,
+    "volume": 0.921,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/drowned/idle2",
+    "pitch": 0.87,
+    "volume": 0.951,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/drowned/idle3",
+    "pitch": 0.87,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/drowned/idle4",
+    "pitch": 0.87,
+    "volume": 0.747,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/drowned/idle5",
+    "pitch": 0.87,
+    "volume": 0.955,
+    "weight": 1
+   }
   ]
  },
  "entity.tidal_stretcher.hurt": {
   "subtitle": "subtitles.theoreticalsciences.entity.tidal_stretcher.hurt",
   "sounds": [
-   "theoreticalsciences:entity/tidal_stretcher/hurt1",
-   "theoreticalsciences:entity/tidal_stretcher/hurt2"
+   {
+    "name": "minecraft:mob/drowned/hurt1",
+    "pitch": 0.87,
+    "volume": 0.884,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/drowned/hurt2",
+    "pitch": 0.87,
+    "volume": 0.865,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/drowned/hurt3",
+    "pitch": 0.87,
+    "volume": 0.97,
+    "weight": 1
+   }
   ]
  },
  "entity.tidal_stretcher.death": {
   "subtitle": "subtitles.theoreticalsciences.entity.tidal_stretcher.death",
   "sounds": [
-   "theoreticalsciences:entity/tidal_stretcher/death1"
+   {
+    "name": "minecraft:mob/drowned/death1",
+    "pitch": 0.87,
+    "volume": 0.947,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/drowned/death2",
+    "pitch": 0.87,
+    "volume": 0.97,
+    "weight": 1
+   }
   ]
  },
  "entity.lens_phantom.ambient": {
   "subtitle": "subtitles.theoreticalsciences.entity.lens_phantom.ambient",
   "sounds": [
-   "theoreticalsciences:entity/lens_phantom/ambient1",
-   "theoreticalsciences:entity/lens_phantom/ambient2"
+   {
+    "name": "minecraft:mob/breeze/whirl",
+    "pitch": 1.06,
+    "volume": 0.97,
+    "weight": 1
+   }
   ]
  },
  "entity.lens_phantom.hurt": {
   "subtitle": "subtitles.theoreticalsciences.entity.lens_phantom.hurt",
   "sounds": [
-   "theoreticalsciences:entity/lens_phantom/hurt1",
-   "theoreticalsciences:entity/lens_phantom/hurt2"
+   {
+    "name": "minecraft:mob/breeze/deflect1",
+    "pitch": 1.06,
+    "volume": 0.852,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/breeze/deflect2",
+    "pitch": 1.06,
+    "volume": 0.893,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/breeze/deflect3",
+    "pitch": 1.06,
+    "volume": 0.911,
+    "weight": 1
+   }
   ]
  },
  "entity.lens_phantom.death": {
   "subtitle": "subtitles.theoreticalsciences.entity.lens_phantom.death",
   "sounds": [
-   "theoreticalsciences:entity/lens_phantom/death1"
+   {
+    "name": "minecraft:random/glass1",
+    "pitch": 1.06,
+    "volume": 0.699,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:random/glass2",
+    "pitch": 1.06,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:random/glass3",
+    "pitch": 1.06,
+    "volume": 0.97,
+    "weight": 1
+   }
   ]
  },
  "entity.hawking_imp.ambient": {
   "subtitle": "subtitles.theoreticalsciences.entity.hawking_imp.ambient",
   "sounds": [
-   "theoreticalsciences:entity/hawking_imp/ambient1",
-   "theoreticalsciences:entity/hawking_imp/ambient2"
+   {
+    "name": "minecraft:mob/fox/aggro1",
+    "pitch": 1.13,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/fox/aggro2",
+    "pitch": 1.13,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/fox/aggro3",
+    "pitch": 1.13,
+    "volume": 0.6,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/fox/aggro4",
+    "pitch": 1.13,
+    "volume": 0.579,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/fox/aggro5",
+    "pitch": 1.13,
+    "volume": 0.521,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/fox/aggro6",
+    "pitch": 1.13,
+    "volume": 0.692,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/fox/aggro7",
+    "pitch": 1.13,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/fox/sniff1",
+    "pitch": 1.13,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/fox/sniff2",
+    "pitch": 1.13,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/fox/sniff3",
+    "pitch": 1.13,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/fox/sniff4",
+    "pitch": 1.13,
+    "volume": 0.97,
+    "weight": 1
+   }
   ]
  },
  "entity.hawking_imp.hurt": {
   "subtitle": "subtitles.theoreticalsciences.entity.hawking_imp.hurt",
   "sounds": [
-   "theoreticalsciences:entity/hawking_imp/hurt1",
-   "theoreticalsciences:entity/hawking_imp/hurt2"
+   {
+    "name": "minecraft:mob/fox/hurt1",
+    "pitch": 1.13,
+    "volume": 0.665,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/fox/hurt2",
+    "pitch": 1.13,
+    "volume": 0.881,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/fox/hurt3",
+    "pitch": 1.13,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/fox/hurt4",
+    "pitch": 1.13,
+    "volume": 0.607,
+    "weight": 1
+   }
   ]
  },
  "entity.hawking_imp.death": {
   "subtitle": "subtitles.theoreticalsciences.entity.hawking_imp.death",
   "sounds": [
-   "theoreticalsciences:entity/hawking_imp/death1"
+   {
+    "name": "minecraft:mob/fox/death1",
+    "pitch": 1.13,
+    "volume": 0.466,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/fox/death2",
+    "pitch": 1.13,
+    "volume": 0.671,
+    "weight": 1
+   }
   ]
  },
  "entity.boltzmann_brain.ambient": {
   "subtitle": "subtitles.theoreticalsciences.entity.boltzmann_brain.ambient",
   "sounds": [
-   "theoreticalsciences:entity/boltzmann_brain/ambient1",
-   "theoreticalsciences:entity/boltzmann_brain/ambient2"
+   {
+    "name": "minecraft:mob/warden/listening_1",
+    "pitch": 0.94,
+    "volume": 0.443,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/warden/listening_2",
+    "pitch": 0.94,
+    "volume": 0.506,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/warden/listening_3",
+    "pitch": 0.94,
+    "volume": 0.428,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/warden/listening_4",
+    "pitch": 0.94,
+    "volume": 0.424,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/warden/listening_5",
+    "pitch": 0.94,
+    "volume": 0.515,
+    "weight": 1
+   }
   ]
  },
  "entity.boltzmann_brain.hurt": {
   "subtitle": "subtitles.theoreticalsciences.entity.boltzmann_brain.hurt",
   "sounds": [
-   "theoreticalsciences:entity/boltzmann_brain/hurt1",
-   "theoreticalsciences:entity/boltzmann_brain/hurt2"
+   {
+    "name": "minecraft:mob/warden/tendril_clicks_1",
+    "pitch": 0.94,
+    "volume": 0.752,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/warden/tendril_clicks_2",
+    "pitch": 0.94,
+    "volume": 0.757,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/warden/tendril_clicks_3",
+    "pitch": 0.94,
+    "volume": 0.591,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/warden/tendril_clicks_4",
+    "pitch": 0.94,
+    "volume": 0.655,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/warden/tendril_clicks_5",
+    "pitch": 0.94,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/warden/tendril_clicks_6",
+    "pitch": 0.94,
+    "volume": 0.97,
+    "weight": 1
+   }
   ]
  },
  "entity.boltzmann_brain.death": {
   "subtitle": "subtitles.theoreticalsciences.entity.boltzmann_brain.death",
   "sounds": [
-   "theoreticalsciences:entity/boltzmann_brain/death1"
+   {
+    "name": "minecraft:block/sculk_shrieker/break1",
+    "pitch": 0.94,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:block/sculk_shrieker/break2",
+    "pitch": 0.94,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:block/sculk_shrieker/break3",
+    "pitch": 0.94,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:block/sculk_shrieker/break4",
+    "pitch": 0.94,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:block/sculk_shrieker/break5",
+    "pitch": 0.94,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:block/sculk_shrieker/break6",
+    "pitch": 0.94,
+    "volume": 0.97,
+    "weight": 1
+   }
   ]
  },
  "entity.black_swan.ambient": {
   "subtitle": "subtitles.theoreticalsciences.entity.black_swan.ambient",
   "sounds": [
-   "theoreticalsciences:entity/black_swan/ambient1",
-   "theoreticalsciences:entity/black_swan/ambient2"
+   {
+    "name": "minecraft:mob/parrot/idle1",
+    "pitch": 0.89,
+    "volume": 0.808,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/parrot/idle2",
+    "pitch": 0.89,
+    "volume": 0.598,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/parrot/idle3",
+    "pitch": 0.89,
+    "volume": 0.383,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/parrot/idle4",
+    "pitch": 0.89,
+    "volume": 0.711,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/parrot/idle5",
+    "pitch": 0.89,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/parrot/idle6",
+    "pitch": 0.89,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/parrot/fly1",
+    "pitch": 0.89,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/parrot/fly2",
+    "pitch": 0.89,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/parrot/fly3",
+    "pitch": 0.89,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/parrot/fly4",
+    "pitch": 0.89,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/parrot/fly5",
+    "pitch": 0.89,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/parrot/fly6",
+    "pitch": 0.89,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/parrot/fly7",
+    "pitch": 0.89,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/parrot/fly8",
+    "pitch": 0.89,
+    "volume": 0.97,
+    "weight": 1
+   }
   ]
  },
  "entity.black_swan.hurt": {
   "subtitle": "subtitles.theoreticalsciences.entity.black_swan.hurt",
   "sounds": [
-   "theoreticalsciences:entity/black_swan/hurt1",
-   "theoreticalsciences:entity/black_swan/hurt2"
+   {
+    "name": "minecraft:mob/chicken/hurt1",
+    "pitch": 0.89,
+    "volume": 0.454,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/chicken/hurt2",
+    "pitch": 0.89,
+    "volume": 0.842,
+    "weight": 1
+   }
   ]
  },
  "entity.black_swan.death": {
   "subtitle": "subtitles.theoreticalsciences.entity.black_swan.death",
   "sounds": [
-   "theoreticalsciences:entity/black_swan/death1"
+   {
+    "name": "minecraft:mob/chicken/hurt1",
+    "pitch": 0.89,
+    "volume": 0.501,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/chicken/hurt2",
+    "pitch": 0.89,
+    "volume": 0.93,
+    "weight": 1
+   }
   ]
  },
  "entity.binary_serpent.ambient": {
   "subtitle": "subtitles.theoreticalsciences.entity.binary_serpent.ambient",
   "sounds": [
-   "theoreticalsciences:entity/binary_serpent/ambient1",
-   "theoreticalsciences:entity/binary_serpent/ambient2"
+   {
+    "name": "minecraft:mob/guardian/land_idle1",
+    "pitch": 0.89,
+    "volume": 0.49,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/guardian/land_idle2",
+    "pitch": 0.89,
+    "volume": 0.464,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/guardian/land_idle3",
+    "pitch": 0.89,
+    "volume": 0.344,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/guardian/land_idle4",
+    "pitch": 0.89,
+    "volume": 0.482,
+    "weight": 1
+   }
   ]
  },
  "entity.binary_serpent.hurt": {
   "subtitle": "subtitles.theoreticalsciences.entity.binary_serpent.hurt",
   "sounds": [
-   "theoreticalsciences:entity/binary_serpent/hurt1",
-   "theoreticalsciences:entity/binary_serpent/hurt2"
+   {
+    "name": "minecraft:mob/guardian/land_hit1",
+    "pitch": 0.89,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/guardian/land_hit2",
+    "pitch": 0.89,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/guardian/land_hit3",
+    "pitch": 0.89,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/guardian/land_hit4",
+    "pitch": 0.89,
+    "volume": 0.97,
+    "weight": 1
+   }
   ]
  },
  "entity.binary_serpent.death": {
   "subtitle": "subtitles.theoreticalsciences.entity.binary_serpent.death",
   "sounds": [
-   "theoreticalsciences:entity/binary_serpent/death1"
+   {
+    "name": "minecraft:mob/guardian/land_death",
+    "pitch": 0.89,
+    "volume": 0.829,
+    "weight": 1
+   }
   ]
  },
  "entity.tholin_drifter.ambient": {
   "subtitle": "subtitles.theoreticalsciences.entity.tholin_drifter.ambient",
   "sounds": [
-   "theoreticalsciences:entity/tholin_drifter/ambient1",
-   "theoreticalsciences:entity/tholin_drifter/ambient2"
+   {
+    "name": "minecraft:mob/breeze/idle1",
+    "pitch": 0.91,
+    "volume": 0.595,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/breeze/idle2",
+    "pitch": 0.91,
+    "volume": 0.768,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/breeze/idle3",
+    "pitch": 0.91,
+    "volume": 0.602,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/breeze/idle4",
+    "pitch": 0.91,
+    "volume": 0.476,
+    "weight": 1
+   }
   ]
  },
  "entity.tholin_drifter.hurt": {
   "subtitle": "subtitles.theoreticalsciences.entity.tholin_drifter.hurt",
   "sounds": [
-   "theoreticalsciences:entity/tholin_drifter/hurt1",
-   "theoreticalsciences:entity/tholin_drifter/hurt2"
+   {
+    "name": "minecraft:mob/breeze/slide1",
+    "pitch": 0.91,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/breeze/slide2",
+    "pitch": 0.91,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/breeze/slide3",
+    "pitch": 0.91,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/breeze/slide4",
+    "pitch": 0.91,
+    "volume": 0.97,
+    "weight": 1
+   }
   ]
  },
  "entity.tholin_drifter.death": {
   "subtitle": "subtitles.theoreticalsciences.entity.tholin_drifter.death",
   "sounds": [
-   "theoreticalsciences:entity/tholin_drifter/death1"
+   {
+    "name": "minecraft:mob/breeze/death1",
+    "pitch": 0.91,
+    "volume": 0.544,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/breeze/death2",
+    "pitch": 0.91,
+    "volume": 0.627,
+    "weight": 1
+   }
   ]
  },
  "entity.catalyst_sprite.ambient": {
   "subtitle": "subtitles.theoreticalsciences.entity.catalyst_sprite.ambient",
   "sounds": [
-   "theoreticalsciences:entity/catalyst_sprite/ambient1",
-   "theoreticalsciences:entity/catalyst_sprite/ambient2"
+   {
+    "name": "minecraft:block/amethyst/shimmer",
+    "pitch": 1.12,
+    "volume": 0.747,
+    "weight": 1
+   }
   ]
  },
  "entity.catalyst_sprite.hurt": {
   "subtitle": "subtitles.theoreticalsciences.entity.catalyst_sprite.hurt",
   "sounds": [
-   "theoreticalsciences:entity/catalyst_sprite/hurt1",
-   "theoreticalsciences:entity/catalyst_sprite/hurt2"
+   {
+    "name": "minecraft:block/copper_bulb/toggle",
+    "pitch": 1.12,
+    "volume": 0.97,
+    "weight": 1
+   }
   ]
  },
  "entity.catalyst_sprite.death": {
   "subtitle": "subtitles.theoreticalsciences.entity.catalyst_sprite.death",
   "sounds": [
-   "theoreticalsciences:entity/catalyst_sprite/death1"
+   {
+    "name": "minecraft:block/amethyst_cluster/break1",
+    "pitch": 0.896,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:block/amethyst_cluster/break2",
+    "pitch": 0.896,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:block/amethyst_cluster/break3",
+    "pitch": 0.896,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:block/amethyst_cluster/break4",
+    "pitch": 0.896,
+    "volume": 0.97,
+    "weight": 1
+   }
   ]
  },
  "entity.methane_skater.ambient": {
   "subtitle": "subtitles.theoreticalsciences.entity.methane_skater.ambient",
   "sounds": [
-   "theoreticalsciences:entity/methane_skater/ambient1",
-   "theoreticalsciences:entity/methane_skater/ambient2"
+   {
+    "name": "minecraft:mob/turtle/swim/swim1",
+    "pitch": 1.04,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/turtle/swim/swim2",
+    "pitch": 1.04,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/turtle/swim/swim3",
+    "pitch": 1.04,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/turtle/swim/swim4",
+    "pitch": 1.04,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/turtle/swim/swim5",
+    "pitch": 1.04,
+    "volume": 0.97,
+    "weight": 1
+   }
   ]
  },
  "entity.methane_skater.hurt": {
   "subtitle": "subtitles.theoreticalsciences.entity.methane_skater.hurt",
   "sounds": [
-   "theoreticalsciences:entity/methane_skater/hurt1",
-   "theoreticalsciences:entity/methane_skater/hurt2"
+   {
+    "name": "minecraft:mob/turtle/baby/hurt1",
+    "pitch": 1.04,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/turtle/baby/hurt2",
+    "pitch": 1.04,
+    "volume": 0.97,
+    "weight": 1
+   }
   ]
  },
  "entity.methane_skater.death": {
   "subtitle": "subtitles.theoreticalsciences.entity.methane_skater.death",
   "sounds": [
-   "theoreticalsciences:entity/methane_skater/death1"
+   {
+    "name": "minecraft:mob/turtle/baby/death1",
+    "pitch": 1.04,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/turtle/baby/death2",
+    "pitch": 1.04,
+    "volume": 0.97,
+    "weight": 1
+   }
   ]
  },
  "entity.cryolava_slug.ambient": {
   "subtitle": "subtitles.theoreticalsciences.entity.cryolava_slug.ambient",
   "sounds": [
-   "theoreticalsciences:entity/cryolava_slug/ambient1",
-   "theoreticalsciences:entity/cryolava_slug/ambient2"
+   {
+    "name": "minecraft:block/honeyblock/slide1",
+    "pitch": 0.774,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:block/honeyblock/slide2",
+    "pitch": 0.75,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:block/honeyblock/slide3",
+    "pitch": 0.75,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:block/honeyblock/slide4",
+    "pitch": 0.75,
+    "volume": 0.97,
+    "weight": 1
+   }
   ]
  },
  "entity.cryolava_slug.hurt": {
   "subtitle": "subtitles.theoreticalsciences.entity.cryolava_slug.hurt",
   "sounds": [
-   "theoreticalsciences:entity/cryolava_slug/hurt1",
-   "theoreticalsciences:entity/cryolava_slug/hurt2"
+   {
+    "name": "minecraft:mob/slime/big1",
+    "pitch": 0.86,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/slime/big2",
+    "pitch": 0.86,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/slime/big3",
+    "pitch": 0.86,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/slime/big4",
+    "pitch": 0.86,
+    "volume": 0.745,
+    "weight": 1
+   }
   ]
  },
  "entity.cryolava_slug.death": {
   "subtitle": "subtitles.theoreticalsciences.entity.cryolava_slug.death",
   "sounds": [
-   "theoreticalsciences:entity/cryolava_slug/death1"
+   {
+    "name": "minecraft:block/honeyblock/break1",
+    "pitch": 0.86,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:block/honeyblock/break2",
+    "pitch": 0.86,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:block/honeyblock/break3",
+    "pitch": 0.86,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:block/honeyblock/break4",
+    "pitch": 0.86,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:block/honeyblock/break5",
+    "pitch": 0.86,
+    "volume": 0.97,
+    "weight": 1
+   }
   ]
  },
  "entity.ouroboros.ambient": {
   "subtitle": "subtitles.theoreticalsciences.entity.ouroboros.ambient",
   "sounds": [
-   "theoreticalsciences:entity/ouroboros/ambient1",
-   "theoreticalsciences:entity/ouroboros/ambient2"
+   {
+    "name": "minecraft:mob/warden/agitated_1",
+    "pitch": 0.86,
+    "volume": 0.272,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/warden/agitated_2",
+    "pitch": 0.86,
+    "volume": 0.329,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/warden/agitated_3",
+    "pitch": 0.86,
+    "volume": 0.47,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/warden/agitated_4",
+    "pitch": 0.86,
+    "volume": 0.415,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/warden/agitated_5",
+    "pitch": 0.86,
+    "volume": 0.34,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/warden/agitated_6",
+    "pitch": 0.86,
+    "volume": 0.327,
+    "weight": 1
+   }
   ]
  },
  "entity.ouroboros.hurt": {
   "subtitle": "subtitles.theoreticalsciences.entity.ouroboros.hurt",
   "sounds": [
-   "theoreticalsciences:entity/ouroboros/hurt1",
-   "theoreticalsciences:entity/ouroboros/hurt2"
+   {
+    "name": "minecraft:mob/warden/hurt_1",
+    "pitch": 0.86,
+    "volume": 0.618,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/warden/hurt_2",
+    "pitch": 0.86,
+    "volume": 0.646,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/warden/hurt_3",
+    "pitch": 0.86,
+    "volume": 0.624,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/warden/hurt_4",
+    "pitch": 0.86,
+    "volume": 0.678,
+    "weight": 1
+   }
   ]
  },
  "entity.ouroboros.death": {
   "subtitle": "subtitles.theoreticalsciences.entity.ouroboros.death",
   "sounds": [
-   "theoreticalsciences:entity/ouroboros/death1"
+   {
+    "name": "minecraft:mob/warden/death_1",
+    "pitch": 0.86,
+    "volume": 0.899,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/warden/death_2",
+    "pitch": 0.86,
+    "volume": 0.97,
+    "weight": 1
+   }
   ]
  },
  "entity.random_walker.ambient": {
   "subtitle": "subtitles.theoreticalsciences.entity.random_walker.ambient",
   "sounds": [
-   "theoreticalsciences:entity/random_walker/ambient1",
-   "theoreticalsciences:entity/random_walker/ambient2"
+   {
+    "name": "minecraft:mob/armadillo/peek",
+    "pitch": 1.04,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/armadillo/ambient1",
+    "pitch": 1.04,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/armadillo/ambient2",
+    "pitch": 1.04,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/armadillo/ambient3",
+    "pitch": 1.04,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/armadillo/ambient4",
+    "pitch": 1.04,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/armadillo/ambient5",
+    "pitch": 1.04,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/armadillo/ambient6",
+    "pitch": 1.04,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/armadillo/ambient7",
+    "pitch": 1.04,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/armadillo/ambient8",
+    "pitch": 1.04,
+    "volume": 0.97,
+    "weight": 1
+   }
   ]
  },
  "entity.virtual_pair.ambient": {
   "subtitle": "subtitles.theoreticalsciences.entity.virtual_pair.ambient",
   "sounds": [
-   "theoreticalsciences:entity/virtual_pair/ambient1",
-   "theoreticalsciences:entity/virtual_pair/ambient2"
+   {
+    "name": "minecraft:mob/allay/item_given1",
+    "pitch": 1.1,
+    "volume": 0.262,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/allay/item_given2",
+    "pitch": 1.1,
+    "volume": 0.202,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/allay/item_given3",
+    "pitch": 1.1,
+    "volume": 0.258,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/allay/item_given4",
+    "pitch": 1.1,
+    "volume": 0.313,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/allay/item_taken1",
+    "pitch": 1.35,
+    "volume": 0.336,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/allay/item_taken2",
+    "pitch": 1.35,
+    "volume": 0.339,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/allay/item_taken3",
+    "pitch": 1.35,
+    "volume": 0.41,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/allay/item_taken4",
+    "pitch": 1.35,
+    "volume": 0.279,
+    "weight": 1
+   }
   ]
  },
  "entity.planck_mite.ambient": {
   "subtitle": "subtitles.theoreticalsciences.entity.planck_mite.ambient",
   "sounds": [
-   "theoreticalsciences:entity/planck_mite/ambient1",
-   "theoreticalsciences:entity/planck_mite/ambient2"
+   {
+    "name": "minecraft:mob/silverfish/say1",
+    "pitch": 1.12,
+    "volume": 0.812,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/silverfish/say2",
+    "pitch": 1.12,
+    "volume": 0.811,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/silverfish/say3",
+    "pitch": 1.12,
+    "volume": 0.739,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/silverfish/say4",
+    "pitch": 1.12,
+    "volume": 0.328,
+    "weight": 1
+   }
   ]
  },
  "entity.vacuum_drifter.ambient": {
   "subtitle": "subtitles.theoreticalsciences.entity.vacuum_drifter.ambient",
   "sounds": [
-   "theoreticalsciences:entity/vacuum_drifter/ambient1",
-   "theoreticalsciences:entity/vacuum_drifter/ambient2"
+   {
+    "name": "minecraft:entity/glow_squid/ambient1",
+    "pitch": 0.92,
+    "volume": 0.747,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:entity/glow_squid/ambient2",
+    "pitch": 0.92,
+    "volume": 0.747,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:entity/glow_squid/ambient3",
+    "pitch": 0.92,
+    "volume": 0.747,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:entity/glow_squid/ambient4",
+    "pitch": 0.92,
+    "volume": 0.747,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:entity/glow_squid/ambient5",
+    "pitch": 0.92,
+    "volume": 0.747,
+    "weight": 1
+   }
   ]
  },
  "entity.hilbert_bellhop.ambient": {
   "subtitle": "subtitles.theoreticalsciences.entity.hilbert_bellhop.ambient",
   "sounds": [
-   "theoreticalsciences:entity/hilbert_bellhop/ambient1",
-   "theoreticalsciences:entity/hilbert_bellhop/ambient2"
+   {
+    "name": "minecraft:mob/villager/yes1",
+    "pitch": 1.03,
+    "volume": 0.441,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/villager/yes2",
+    "pitch": 1.03,
+    "volume": 0.716,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/villager/yes3",
+    "pitch": 1.03,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/villager/haggle1",
+    "pitch": 1.03,
+    "volume": 0.507,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/villager/haggle2",
+    "pitch": 1.03,
+    "volume": 0.563,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/villager/haggle3",
+    "pitch": 1.03,
+    "volume": 0.692,
+    "weight": 1
+   }
   ]
  },
  "entity.ordinal_hound.ambient": {
   "subtitle": "subtitles.theoreticalsciences.entity.ordinal_hound.ambient",
   "sounds": [
-   "theoreticalsciences:entity/ordinal_hound/ambient1",
-   "theoreticalsciences:entity/ordinal_hound/ambient2"
+   {
+    "name": "minecraft:mob/wolf/bark1",
+    "pitch": 0.96,
+    "volume": 0.285,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/wolf/bark2",
+    "pitch": 0.96,
+    "volume": 0.239,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/wolf/bark3",
+    "pitch": 0.96,
+    "volume": 0.251,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/wolf/panting",
+    "pitch": 0.96,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/wolf/growl1",
+    "pitch": 0.96,
+    "volume": 0.315,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/wolf/growl2",
+    "pitch": 0.96,
+    "volume": 0.244,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/wolf/growl3",
+    "pitch": 0.96,
+    "volume": 0.26,
+    "weight": 1
+   }
   ]
  },
  "entity.hypercube_drifter.ambient": {
   "subtitle": "subtitles.theoreticalsciences.entity.hypercube_drifter.ambient",
   "sounds": [
-   "theoreticalsciences:entity/hypercube_drifter/ambient1",
-   "theoreticalsciences:entity/hypercube_drifter/ambient2"
+   {
+    "name": "minecraft:entity/shulker/ambient1",
+    "pitch": 0.96,
+    "volume": 0.194,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:entity/shulker/ambient2",
+    "pitch": 0.96,
+    "volume": 0.247,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:entity/shulker/ambient3",
+    "pitch": 0.96,
+    "volume": 0.316,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:entity/shulker/ambient4",
+    "pitch": 0.96,
+    "volume": 0.135,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:entity/shulker/ambient5",
+    "pitch": 0.96,
+    "volume": 0.247,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:entity/shulker/ambient6",
+    "pitch": 0.96,
+    "volume": 0.272,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:entity/shulker/ambient7",
+    "pitch": 0.96,
+    "volume": 0.149,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:entity/shulker/open1",
+    "pitch": 0.96,
+    "volume": 0.395,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:entity/shulker/open2",
+    "pitch": 0.96,
+    "volume": 0.339,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:entity/shulker/open3",
+    "pitch": 0.96,
+    "volume": 0.562,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:entity/shulker/open4",
+    "pitch": 0.96,
+    "volume": 0.413,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:entity/shulker/open5",
+    "pitch": 0.96,
+    "volume": 0.48,
+    "weight": 1
+   }
   ]
  },
  "entity.tidal_horror.ambient": {
   "subtitle": "subtitles.theoreticalsciences.entity.tidal_horror.ambient",
   "sounds": [
-   "theoreticalsciences:entity/tidal_horror/ambient1",
-   "theoreticalsciences:entity/tidal_horror/ambient2"
+   {
+    "name": "minecraft:mob/guardian/elder_idle1",
+    "pitch": 0.92,
+    "volume": 0.325,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/guardian/elder_idle2",
+    "pitch": 0.92,
+    "volume": 0.204,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/guardian/elder_idle3",
+    "pitch": 0.92,
+    "volume": 0.232,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/guardian/elder_idle4",
+    "pitch": 0.92,
+    "volume": 0.177,
+    "weight": 1
+   }
   ]
  },
  "entity.photon_moth.ambient": {
   "subtitle": "subtitles.theoreticalsciences.entity.photon_moth.ambient",
   "sounds": [
-   "theoreticalsciences:entity/photon_moth/ambient1",
-   "theoreticalsciences:entity/photon_moth/ambient2"
+   {
+    "name": "minecraft:mob/parrot/fly1",
+    "pitch": 1.14,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/parrot/fly2",
+    "pitch": 1.14,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/parrot/fly3",
+    "pitch": 1.14,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/parrot/fly4",
+    "pitch": 1.14,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/parrot/fly5",
+    "pitch": 1.14,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/parrot/fly6",
+    "pitch": 1.14,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/parrot/fly7",
+    "pitch": 1.14,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/parrot/fly8",
+    "pitch": 1.14,
+    "volume": 0.97,
+    "weight": 1
+   }
   ]
  },
  "entity.annihilator.ambient": {
   "subtitle": "subtitles.theoreticalsciences.entity.annihilator.ambient",
   "sounds": [
-   "theoreticalsciences:entity/annihilator/ambient1",
-   "theoreticalsciences:entity/annihilator/ambient2"
+   {
+    "name": "minecraft:mob/blaze/breathe1",
+    "pitch": 0.93,
+    "volume": 0.258,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/blaze/breathe2",
+    "pitch": 0.93,
+    "volume": 0.246,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/blaze/breathe3",
+    "pitch": 0.93,
+    "volume": 0.337,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/blaze/breathe4",
+    "pitch": 0.93,
+    "volume": 0.332,
+    "weight": 1
+   }
   ]
  },
  "entity.positronium_skitterer.ambient": {
   "subtitle": "subtitles.theoreticalsciences.entity.positronium_skitterer.ambient",
   "sounds": [
-   "theoreticalsciences:entity/positronium_skitterer/ambient1",
-   "theoreticalsciences:entity/positronium_skitterer/ambient2"
+   {
+    "name": "minecraft:mob/silverfish/say1",
+    "pitch": 1.02,
+    "volume": 0.812,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/silverfish/say2",
+    "pitch": 1.02,
+    "volume": 0.811,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/silverfish/say3",
+    "pitch": 1.02,
+    "volume": 0.739,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/silverfish/say4",
+    "pitch": 1.02,
+    "volume": 0.328,
+    "weight": 1
+   }
   ]
  },
  "entity.magma_crawler.ambient": {
   "subtitle": "subtitles.theoreticalsciences.entity.magma_crawler.ambient",
   "sounds": [
-   "theoreticalsciences:entity/magma_crawler/ambient1",
-   "theoreticalsciences:entity/magma_crawler/ambient2"
+   {
+    "name": "minecraft:mob/magmacube/big1",
+    "pitch": 0.88,
+    "volume": 0.779,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/magmacube/big2",
+    "pitch": 0.88,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/magmacube/big3",
+    "pitch": 0.88,
+    "volume": 0.671,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/magmacube/big4",
+    "pitch": 0.88,
+    "volume": 0.414,
+    "weight": 1
+   }
   ]
  },
  "entity.plume_elemental.ambient": {
   "subtitle": "subtitles.theoreticalsciences.entity.plume_elemental.ambient",
   "sounds": [
-   "theoreticalsciences:entity/plume_elemental/ambient1",
-   "theoreticalsciences:entity/plume_elemental/ambient2"
+   {
+    "name": "minecraft:fire/fire",
+    "pitch": 1.05,
+    "volume": 0.97,
+    "weight": 1
+   }
   ]
  },
  "entity.fission_husk.ambient": {
   "subtitle": "subtitles.theoreticalsciences.entity.fission_husk.ambient",
   "sounds": [
-   "theoreticalsciences:entity/fission_husk/ambient1",
-   "theoreticalsciences:entity/fission_husk/ambient2"
+   {
+    "name": "minecraft:mob/zombie/say1",
+    "pitch": 0.94,
+    "volume": 0.583,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/zombie/say2",
+    "pitch": 0.94,
+    "volume": 0.547,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/zombie/say3",
+    "pitch": 0.94,
+    "volume": 0.573,
+    "weight": 1
+   }
   ]
  },
  "entity.geodynamo_wraith.ambient": {
   "subtitle": "subtitles.theoreticalsciences.entity.geodynamo_wraith.ambient",
   "sounds": [
-   "theoreticalsciences:entity/geodynamo_wraith/ambient1",
-   "theoreticalsciences:entity/geodynamo_wraith/ambient2"
+   {
+    "name": "minecraft:mob/ghast/moan1",
+    "pitch": 0.87,
+    "volume": 0.57,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/ghast/moan2",
+    "pitch": 0.87,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/ghast/moan3",
+    "pitch": 0.87,
+    "volume": 0.353,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/ghast/moan4",
+    "pitch": 0.87,
+    "volume": 0.562,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/ghast/moan5",
+    "pitch": 0.87,
+    "volume": 0.464,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/ghast/moan6",
+    "pitch": 0.87,
+    "volume": 0.542,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/ghast/moan7",
+    "pitch": 0.87,
+    "volume": 0.97,
+    "weight": 1
+   }
   ]
  },
  "entity.antihydrogen_wisp.ambient": {
   "subtitle": "subtitles.theoreticalsciences.entity.antihydrogen_wisp.ambient",
   "sounds": [
-   "theoreticalsciences:entity/antihydrogen_wisp/ambient1",
-   "theoreticalsciences:entity/antihydrogen_wisp/ambient2"
+   {
+    "name": "minecraft:mob/allay/idle_without_item1",
+    "pitch": 1.09,
+    "volume": 0.514,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/allay/idle_without_item2",
+    "pitch": 1.09,
+    "volume": 0.425,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/allay/idle_without_item3",
+    "pitch": 1.09,
+    "volume": 0.469,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/allay/idle_without_item4",
+    "pitch": 1.09,
+    "volume": 0.375,
+    "weight": 1
+   }
   ]
  },
  "entity.random_walker.hurt": {
   "subtitle": "subtitles.theoreticalsciences.entity.random_walker.hurt",
   "sounds": [
-   "theoreticalsciences:entity/random_walker/hurt1",
-   "theoreticalsciences:entity/random_walker/hurt2"
+   {
+    "name": "minecraft:mob/armadillo/hurt1",
+    "pitch": 1.04,
+    "volume": 0.755,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/armadillo/hurt2",
+    "pitch": 1.04,
+    "volume": 0.688,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/armadillo/hurt3",
+    "pitch": 1.04,
+    "volume": 0.854,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/armadillo/hurt4",
+    "pitch": 1.04,
+    "volume": 0.681,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/armadillo/hurt5",
+    "pitch": 1.04,
+    "volume": 0.679,
+    "weight": 1
+   }
   ]
  },
  "entity.virtual_pair.hurt": {
   "subtitle": "subtitles.theoreticalsciences.entity.virtual_pair.hurt",
   "sounds": [
-   "theoreticalsciences:entity/virtual_pair/hurt1",
-   "theoreticalsciences:entity/virtual_pair/hurt2"
+   {
+    "name": "minecraft:mob/silverfish/hit1",
+    "pitch": 1.1,
+    "volume": 0.345,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/silverfish/hit2",
+    "pitch": 1.1,
+    "volume": 0.416,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/silverfish/hit3",
+    "pitch": 1.1,
+    "volume": 0.85,
+    "weight": 1
+   }
   ]
  },
  "entity.planck_mite.hurt": {
   "subtitle": "subtitles.theoreticalsciences.entity.planck_mite.hurt",
   "sounds": [
-   "theoreticalsciences:entity/planck_mite/hurt1",
-   "theoreticalsciences:entity/planck_mite/hurt2"
+   {
+    "name": "minecraft:mob/silverfish/hit1",
+    "pitch": 1.12,
+    "volume": 0.345,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/silverfish/hit2",
+    "pitch": 1.12,
+    "volume": 0.416,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/silverfish/hit3",
+    "pitch": 1.12,
+    "volume": 0.85,
+    "weight": 1
+   }
   ]
  },
  "entity.vacuum_drifter.hurt": {
   "subtitle": "subtitles.theoreticalsciences.entity.vacuum_drifter.hurt",
   "sounds": [
-   "theoreticalsciences:entity/vacuum_drifter/hurt1",
-   "theoreticalsciences:entity/vacuum_drifter/hurt2"
+   {
+    "name": "minecraft:entity/glow_squid/hurt1",
+    "pitch": 0.92,
+    "volume": 0.791,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:entity/glow_squid/hurt2",
+    "pitch": 0.92,
+    "volume": 0.842,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:entity/glow_squid/hurt3",
+    "pitch": 0.92,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:entity/glow_squid/hurt4",
+    "pitch": 0.92,
+    "volume": 0.877,
+    "weight": 1
+   }
   ]
  },
  "entity.hilbert_bellhop.hurt": {
   "subtitle": "subtitles.theoreticalsciences.entity.hilbert_bellhop.hurt",
   "sounds": [
-   "theoreticalsciences:entity/hilbert_bellhop/hurt1",
-   "theoreticalsciences:entity/hilbert_bellhop/hurt2"
+   {
+    "name": "minecraft:mob/villager/no1",
+    "pitch": 1.03,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/villager/no2",
+    "pitch": 1.03,
+    "volume": 0.831,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/villager/no3",
+    "pitch": 1.03,
+    "volume": 0.97,
+    "weight": 1
+   }
   ]
  },
  "entity.ordinal_hound.hurt": {
   "subtitle": "subtitles.theoreticalsciences.entity.ordinal_hound.hurt",
   "sounds": [
-   "theoreticalsciences:entity/ordinal_hound/hurt1",
-   "theoreticalsciences:entity/ordinal_hound/hurt2"
+   {
+    "name": "minecraft:mob/wolf/hurt1",
+    "pitch": 0.96,
+    "volume": 0.298,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/wolf/hurt2",
+    "pitch": 0.96,
+    "volume": 0.348,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/wolf/hurt3",
+    "pitch": 0.96,
+    "volume": 0.326,
+    "weight": 1
+   }
   ]
  },
  "entity.hypercube_drifter.hurt": {
   "subtitle": "subtitles.theoreticalsciences.entity.hypercube_drifter.hurt",
   "sounds": [
-   "theoreticalsciences:entity/hypercube_drifter/hurt1",
-   "theoreticalsciences:entity/hypercube_drifter/hurt2"
+   {
+    "name": "minecraft:entity/shulker/hurt_closed1",
+    "pitch": 0.96,
+    "volume": 0.437,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:entity/shulker/hurt_closed2",
+    "pitch": 0.96,
+    "volume": 0.643,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:entity/shulker/hurt_closed3",
+    "pitch": 0.96,
+    "volume": 0.427,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:entity/shulker/hurt_closed4",
+    "pitch": 0.96,
+    "volume": 0.582,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:entity/shulker/hurt_closed5",
+    "pitch": 0.96,
+    "volume": 0.462,
+    "weight": 1
+   }
   ]
  },
  "entity.tidal_horror.hurt": {
   "subtitle": "subtitles.theoreticalsciences.entity.tidal_horror.hurt",
   "sounds": [
-   "theoreticalsciences:entity/tidal_horror/hurt1",
-   "theoreticalsciences:entity/tidal_horror/hurt2"
+   {
+    "name": "minecraft:mob/guardian/elder_hit1",
+    "pitch": 0.92,
+    "volume": 0.747,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/guardian/elder_hit2",
+    "pitch": 0.92,
+    "volume": 0.417,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/guardian/elder_hit3",
+    "pitch": 0.92,
+    "volume": 0.554,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/guardian/elder_hit4",
+    "pitch": 0.92,
+    "volume": 0.438,
+    "weight": 1
+   }
   ]
  },
  "entity.photon_moth.hurt": {
   "subtitle": "subtitles.theoreticalsciences.entity.photon_moth.hurt",
   "sounds": [
-   "theoreticalsciences:entity/photon_moth/hurt1",
-   "theoreticalsciences:entity/photon_moth/hurt2"
+   {
+    "name": "minecraft:mob/bat/hurt1",
+    "pitch": 1.14,
+    "volume": 0.214,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/bat/hurt2",
+    "pitch": 1.14,
+    "volume": 0.192,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/bat/hurt3",
+    "pitch": 1.14,
+    "volume": 0.203,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/bat/hurt4",
+    "pitch": 1.14,
+    "volume": 0.237,
+    "weight": 1
+   }
   ]
  },
  "entity.annihilator.hurt": {
   "subtitle": "subtitles.theoreticalsciences.entity.annihilator.hurt",
   "sounds": [
-   "theoreticalsciences:entity/annihilator/hurt1",
-   "theoreticalsciences:entity/annihilator/hurt2"
+   {
+    "name": "minecraft:mob/blaze/hit1",
+    "pitch": 0.93,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/blaze/hit2",
+    "pitch": 0.93,
+    "volume": 0.75,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/blaze/hit3",
+    "pitch": 0.93,
+    "volume": 0.821,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/blaze/hit4",
+    "pitch": 0.93,
+    "volume": 0.655,
+    "weight": 1
+   }
   ]
  },
  "entity.positronium_skitterer.hurt": {
   "subtitle": "subtitles.theoreticalsciences.entity.positronium_skitterer.hurt",
   "sounds": [
-   "theoreticalsciences:entity/positronium_skitterer/hurt1",
-   "theoreticalsciences:entity/positronium_skitterer/hurt2"
+   {
+    "name": "minecraft:mob/silverfish/hit1",
+    "pitch": 1.02,
+    "volume": 0.345,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/silverfish/hit2",
+    "pitch": 1.02,
+    "volume": 0.416,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/silverfish/hit3",
+    "pitch": 1.02,
+    "volume": 0.85,
+    "weight": 1
+   }
   ]
  },
  "entity.magma_crawler.hurt": {
   "subtitle": "subtitles.theoreticalsciences.entity.magma_crawler.hurt",
   "sounds": [
-   "theoreticalsciences:entity/magma_crawler/hurt1",
-   "theoreticalsciences:entity/magma_crawler/hurt2"
+   {
+    "name": "minecraft:mob/slime/big1",
+    "pitch": 0.88,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/slime/big2",
+    "pitch": 0.88,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/slime/big3",
+    "pitch": 0.88,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/slime/big4",
+    "pitch": 0.88,
+    "volume": 0.745,
+    "weight": 1
+   }
   ]
  },
  "entity.plume_elemental.hurt": {
   "subtitle": "subtitles.theoreticalsciences.entity.plume_elemental.hurt",
   "sounds": [
-   "theoreticalsciences:entity/plume_elemental/hurt1",
-   "theoreticalsciences:entity/plume_elemental/hurt2"
+   {
+    "name": "minecraft:mob/breeze/hurt1",
+    "pitch": 1.05,
+    "volume": 0.755,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/breeze/hurt2",
+    "pitch": 1.05,
+    "volume": 0.767,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/breeze/hurt3",
+    "pitch": 1.05,
+    "volume": 0.795,
+    "weight": 1
+   }
   ]
  },
  "entity.fission_husk.hurt": {
   "subtitle": "subtitles.theoreticalsciences.entity.fission_husk.hurt",
   "sounds": [
-   "theoreticalsciences:entity/fission_husk/hurt1",
-   "theoreticalsciences:entity/fission_husk/hurt2"
+   {
+    "name": "minecraft:mob/zombie/hurt1",
+    "pitch": 0.94,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/zombie/hurt2",
+    "pitch": 0.94,
+    "volume": 0.899,
+    "weight": 1
+   }
   ]
  },
  "entity.geodynamo_wraith.hurt": {
   "subtitle": "subtitles.theoreticalsciences.entity.geodynamo_wraith.hurt",
   "sounds": [
-   "theoreticalsciences:entity/geodynamo_wraith/hurt1",
-   "theoreticalsciences:entity/geodynamo_wraith/hurt2"
+   {
+    "name": "minecraft:mob/ghast/scream1",
+    "pitch": 0.87,
+    "volume": 0.345,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/ghast/scream2",
+    "pitch": 0.87,
+    "volume": 0.32,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/ghast/scream3",
+    "pitch": 0.87,
+    "volume": 0.387,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/ghast/scream4",
+    "pitch": 0.87,
+    "volume": 0.272,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/ghast/scream5",
+    "pitch": 0.87,
+    "volume": 0.319,
+    "weight": 1
+   }
   ]
  },
  "entity.antihydrogen_wisp.hurt": {
   "subtitle": "subtitles.theoreticalsciences.entity.antihydrogen_wisp.hurt",
   "sounds": [
-   "theoreticalsciences:entity/antihydrogen_wisp/hurt1",
-   "theoreticalsciences:entity/antihydrogen_wisp/hurt2"
+   {
+    "name": "minecraft:mob/allay/hurt1",
+    "pitch": 1.35,
+    "volume": 0.501,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/allay/hurt2",
+    "pitch": 1.35,
+    "volume": 0.53,
+    "weight": 1
+   }
   ]
  },
  "entity.random_walker.death": {
   "subtitle": "subtitles.theoreticalsciences.entity.random_walker.death",
   "sounds": [
-   "theoreticalsciences:entity/random_walker/death1"
+   {
+    "name": "minecraft:mob/armadillo/death1",
+    "pitch": 1.04,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/armadillo/death2",
+    "pitch": 1.04,
+    "volume": 0.76,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/armadillo/death3",
+    "pitch": 1.04,
+    "volume": 0.79,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/armadillo/death4",
+    "pitch": 1.04,
+    "volume": 0.942,
+    "weight": 1
+   }
   ]
  },
  "entity.virtual_pair.death": {
   "subtitle": "subtitles.theoreticalsciences.entity.virtual_pair.death",
   "sounds": [
-   "theoreticalsciences:entity/virtual_pair/death1"
+   {
+    "name": "minecraft:mob/silverfish/kill",
+    "pitch": 1.1,
+    "volume": 0.636,
+    "weight": 1
+   }
   ]
  },
  "entity.planck_mite.death": {
   "subtitle": "subtitles.theoreticalsciences.entity.planck_mite.death",
   "sounds": [
-   "theoreticalsciences:entity/planck_mite/death1"
+   {
+    "name": "minecraft:mob/silverfish/kill",
+    "pitch": 1.12,
+    "volume": 0.636,
+    "weight": 1
+   }
   ]
  },
  "entity.vacuum_drifter.death": {
   "subtitle": "subtitles.theoreticalsciences.entity.vacuum_drifter.death",
   "sounds": [
-   "theoreticalsciences:entity/vacuum_drifter/death1"
+   {
+    "name": "minecraft:entity/glow_squid/death1",
+    "pitch": 0.92,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:entity/glow_squid/death2",
+    "pitch": 0.92,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:entity/glow_squid/death3",
+    "pitch": 0.92,
+    "volume": 0.935,
+    "weight": 1
+   }
   ]
  },
  "entity.hilbert_bellhop.death": {
   "subtitle": "subtitles.theoreticalsciences.entity.hilbert_bellhop.death",
   "sounds": [
-   "theoreticalsciences:entity/hilbert_bellhop/death1"
+   {
+    "name": "minecraft:mob/villager/death",
+    "pitch": 1.03,
+    "volume": 0.625,
+    "weight": 1
+   }
   ]
  },
  "entity.ordinal_hound.death": {
   "subtitle": "subtitles.theoreticalsciences.entity.ordinal_hound.death",
   "sounds": [
-   "theoreticalsciences:entity/ordinal_hound/death1"
+   {
+    "name": "minecraft:mob/wolf/death",
+    "pitch": 0.96,
+    "volume": 0.306,
+    "weight": 1
+   }
   ]
  },
  "entity.hypercube_drifter.death": {
   "subtitle": "subtitles.theoreticalsciences.entity.hypercube_drifter.death",
   "sounds": [
-   "theoreticalsciences:entity/hypercube_drifter/death1"
+   {
+    "name": "minecraft:entity/shulker/death1",
+    "pitch": 0.96,
+    "volume": 0.706,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:entity/shulker/death2",
+    "pitch": 0.96,
+    "volume": 0.594,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:entity/shulker/death3",
+    "pitch": 0.96,
+    "volume": 0.579,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:entity/shulker/death4",
+    "pitch": 0.96,
+    "volume": 0.665,
+    "weight": 1
+   }
   ]
  },
  "entity.tidal_horror.death": {
   "subtitle": "subtitles.theoreticalsciences.entity.tidal_horror.death",
   "sounds": [
-   "theoreticalsciences:entity/tidal_horror/death1"
+   {
+    "name": "minecraft:mob/guardian/elder_death",
+    "pitch": 0.92,
+    "volume": 0.591,
+    "weight": 1
+   }
   ]
  },
  "entity.photon_moth.death": {
   "subtitle": "subtitles.theoreticalsciences.entity.photon_moth.death",
   "sounds": [
-   "theoreticalsciences:entity/photon_moth/death1"
+   {
+    "name": "minecraft:mob/bat/death",
+    "pitch": 1.14,
+    "volume": 0.233,
+    "weight": 1
+   }
   ]
  },
  "entity.annihilator.death": {
   "subtitle": "subtitles.theoreticalsciences.entity.annihilator.death",
   "sounds": [
-   "theoreticalsciences:entity/annihilator/death1"
+   {
+    "name": "minecraft:mob/blaze/death",
+    "pitch": 0.93,
+    "volume": 0.647,
+    "weight": 1
+   }
   ]
  },
  "entity.positronium_skitterer.death": {
   "subtitle": "subtitles.theoreticalsciences.entity.positronium_skitterer.death",
   "sounds": [
-   "theoreticalsciences:entity/positronium_skitterer/death1"
+   {
+    "name": "minecraft:mob/spider/death",
+    "pitch": 1.02,
+    "volume": 0.97,
+    "weight": 1
+   }
   ]
  },
  "entity.magma_crawler.death": {
   "subtitle": "subtitles.theoreticalsciences.entity.magma_crawler.death",
   "sounds": [
-   "theoreticalsciences:entity/magma_crawler/death1"
+   {
+    "name": "minecraft:mob/slime/big1",
+    "pitch": 0.88,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/slime/big2",
+    "pitch": 0.88,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/slime/big3",
+    "pitch": 0.88,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/slime/big4",
+    "pitch": 0.88,
+    "volume": 0.822,
+    "weight": 1
+   }
   ]
  },
  "entity.plume_elemental.death": {
   "subtitle": "subtitles.theoreticalsciences.entity.plume_elemental.death",
   "sounds": [
-   "theoreticalsciences:entity/plume_elemental/death1"
+   {
+    "name": "minecraft:fireworks/twinkle1",
+    "pitch": 1.05,
+    "volume": 0.908,
+    "weight": 1
+   }
   ]
  },
  "entity.fission_husk.death": {
   "subtitle": "subtitles.theoreticalsciences.entity.fission_husk.death",
   "sounds": [
-   "theoreticalsciences:entity/fission_husk/death1"
+   {
+    "name": "minecraft:mob/zombie/death",
+    "pitch": 0.94,
+    "volume": 0.894,
+    "weight": 1
+   }
   ]
  },
  "entity.geodynamo_wraith.death": {
   "subtitle": "subtitles.theoreticalsciences.entity.geodynamo_wraith.death",
   "sounds": [
-   "theoreticalsciences:entity/geodynamo_wraith/death1"
+   {
+    "name": "minecraft:mob/ghast/death",
+    "pitch": 0.87,
+    "volume": 0.97,
+    "weight": 1
+   }
   ]
  },
  "entity.antihydrogen_wisp.death": {
   "subtitle": "subtitles.theoreticalsciences.entity.antihydrogen_wisp.death",
   "sounds": [
-   "theoreticalsciences:entity/antihydrogen_wisp/death1"
+   {
+    "name": "minecraft:mob/breeze/death1",
+    "pitch": 1.09,
+    "volume": 0.715,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/breeze/death2",
+    "pitch": 1.09,
+    "volume": 0.825,
+    "weight": 1
+   }
   ]
  },
  "entity.fx.ui_click": {
@@ -1108,30 +3977,42 @@
  "entity.machine_block.break": {
   "subtitle": "subtitles.theoreticalsciences.entity.machine_block.break",
   "sounds": [
-   "theoreticalsciences:entity/machine_block/break1",
-   "theoreticalsciences:entity/machine_block/break2"
-  ]
+   {
+    "name": "minecraft:block.metal.break",
+    "type": "event"
+   }
+  ],
+  "replace": true
  },
  "entity.crystal_block.break": {
   "subtitle": "subtitles.theoreticalsciences.entity.crystal_block.break",
   "sounds": [
-   "theoreticalsciences:entity/crystal_block/break1",
-   "theoreticalsciences:entity/crystal_block/break2"
-  ]
+   {
+    "name": "minecraft:block.amethyst_block.break",
+    "type": "event"
+   }
+  ],
+  "replace": true
  },
  "entity.machine_block.place": {
   "subtitle": "subtitles.theoreticalsciences.entity.machine_block.place",
   "sounds": [
-   "theoreticalsciences:entity/machine_block/place1",
-   "theoreticalsciences:entity/machine_block/place2"
-  ]
+   {
+    "name": "minecraft:block.metal.place",
+    "type": "event"
+   }
+  ],
+  "replace": true
  },
  "entity.crystal_block.place": {
   "subtitle": "subtitles.theoreticalsciences.entity.crystal_block.place",
   "sounds": [
-   "theoreticalsciences:entity/crystal_block/place1",
-   "theoreticalsciences:entity/crystal_block/place2"
-  ]
+   {
+    "name": "minecraft:block.amethyst_block.place",
+    "type": "event"
+   }
+  ],
+  "replace": true
  },
  "entity.machine_block.step": {
   "subtitle": "subtitles.theoreticalsciences.entity.machine_block.step",
@@ -1182,281 +4063,1339 @@
  "entity.euclids_automaton.ambient": {
   "subtitle": "subtitles.theoreticalsciences.entity.euclids_automaton.ambient",
   "sounds": [
-   "theoreticalsciences:entity/euclids_automaton/ambient1",
-   "theoreticalsciences:entity/euclids_automaton/ambient2"
+   {
+    "name": "minecraft:block/copper_door/toggle1",
+    "pitch": 0.98,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:block/copper_door/toggle2",
+    "pitch": 1.078,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:block/copper_door/toggle3",
+    "pitch": 1.078,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:block/trial_spawner/open_shutter",
+    "pitch": 0.98,
+    "volume": 0.583,
+    "weight": 1
+   }
   ]
  },
  "entity.euclids_automaton.hurt": {
   "subtitle": "subtitles.theoreticalsciences.entity.euclids_automaton.hurt",
   "sounds": [
-   "theoreticalsciences:entity/euclids_automaton/hurt1",
-   "theoreticalsciences:entity/euclids_automaton/hurt2"
+   {
+    "name": "minecraft:mob/irongolem/hit1",
+    "pitch": 0.98,
+    "volume": 0.549,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/irongolem/hit2",
+    "pitch": 0.98,
+    "volume": 0.549,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/irongolem/hit3",
+    "pitch": 0.98,
+    "volume": 0.488,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/irongolem/hit4",
+    "pitch": 0.98,
+    "volume": 0.679,
+    "weight": 1
+   }
   ]
  },
  "entity.euclids_automaton.death": {
   "subtitle": "subtitles.theoreticalsciences.entity.euclids_automaton.death",
   "sounds": [
-   "theoreticalsciences:entity/euclids_automaton/death1"
+   {
+    "name": "minecraft:mob/irongolem/death",
+    "pitch": 0.98,
+    "volume": 0.495,
+    "weight": 1
+   }
   ]
  },
  "entity.paradox_shade.ambient": {
   "subtitle": "subtitles.theoreticalsciences.entity.paradox_shade.ambient",
   "sounds": [
-   "theoreticalsciences:entity/paradox_shade/ambient1",
-   "theoreticalsciences:entity/paradox_shade/ambient2"
+   {
+    "name": "minecraft:mob/stray/idle1",
+    "pitch": 0.91,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/stray/idle2",
+    "pitch": 0.91,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/stray/idle3",
+    "pitch": 0.91,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/stray/idle4",
+    "pitch": 0.91,
+    "volume": 0.97,
+    "weight": 1
+   }
   ]
  },
  "entity.paradox_shade.hurt": {
   "subtitle": "subtitles.theoreticalsciences.entity.paradox_shade.hurt",
   "sounds": [
-   "theoreticalsciences:entity/paradox_shade/hurt1",
-   "theoreticalsciences:entity/paradox_shade/hurt2"
+   {
+    "name": "minecraft:mob/stray/hurt1",
+    "pitch": 0.91,
+    "volume": 0.794,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/stray/hurt2",
+    "pitch": 0.91,
+    "volume": 0.872,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/stray/hurt3",
+    "pitch": 0.91,
+    "volume": 0.567,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/stray/hurt4",
+    "pitch": 0.91,
+    "volume": 0.862,
+    "weight": 1
+   }
   ]
  },
  "entity.paradox_shade.death": {
   "subtitle": "subtitles.theoreticalsciences.entity.paradox_shade.death",
   "sounds": [
-   "theoreticalsciences:entity/paradox_shade/death1"
+   {
+    "name": "minecraft:mob/stray/death1",
+    "pitch": 0.91,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/stray/death2",
+    "pitch": 0.91,
+    "volume": 0.97,
+    "weight": 1
+   }
   ]
  },
  "entity.tessellate.ambient": {
   "subtitle": "subtitles.theoreticalsciences.entity.tessellate.ambient",
   "sounds": [
-   "theoreticalsciences:entity/tessellate/ambient1",
-   "theoreticalsciences:entity/tessellate/ambient2"
+   {
+    "name": "minecraft:block/amethyst/step1",
+    "pitch": 0.98,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:block/amethyst/step2",
+    "pitch": 0.98,
+    "volume": 0.747,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:block/amethyst/step3",
+    "pitch": 0.98,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:block/amethyst/step4",
+    "pitch": 0.98,
+    "volume": 0.747,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:block/amethyst/step5",
+    "pitch": 0.98,
+    "volume": 0.747,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:block/amethyst/step6",
+    "pitch": 0.98,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:block/amethyst/step7",
+    "pitch": 0.98,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:block/amethyst/step8",
+    "pitch": 0.98,
+    "volume": 0.747,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:block/amethyst/step9",
+    "pitch": 0.98,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:block/amethyst/step10",
+    "pitch": 0.98,
+    "volume": 0.747,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:block/amethyst/step11",
+    "pitch": 0.98,
+    "volume": 0.747,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:block/amethyst/step12",
+    "pitch": 0.98,
+    "volume": 0.97,
+    "weight": 1
+   }
   ]
  },
  "entity.tessellate.hurt": {
   "subtitle": "subtitles.theoreticalsciences.entity.tessellate.hurt",
   "sounds": [
-   "theoreticalsciences:entity/tessellate/hurt1",
-   "theoreticalsciences:entity/tessellate/hurt2"
+   {
+    "name": "minecraft:block/amethyst_cluster/break1",
+    "pitch": 0.98,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:block/amethyst_cluster/break2",
+    "pitch": 0.98,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:block/amethyst_cluster/break3",
+    "pitch": 0.98,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:block/amethyst_cluster/break4",
+    "pitch": 0.98,
+    "volume": 0.97,
+    "weight": 1
+   }
   ]
  },
  "entity.tessellate.death": {
   "subtitle": "subtitles.theoreticalsciences.entity.tessellate.death",
   "sounds": [
-   "theoreticalsciences:entity/tessellate/death1"
+   {
+    "name": "minecraft:block/amethyst_cluster/break1",
+    "pitch": 0.833,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:block/amethyst_cluster/break2",
+    "pitch": 0.833,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:block/amethyst_cluster/break3",
+    "pitch": 0.833,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:block/amethyst_cluster/break4",
+    "pitch": 0.833,
+    "volume": 0.97,
+    "weight": 1
+   }
   ]
  },
  "entity.fourier_wisp.ambient": {
   "subtitle": "subtitles.theoreticalsciences.entity.fourier_wisp.ambient",
   "sounds": [
-   "theoreticalsciences:entity/fourier_wisp/ambient1",
-   "theoreticalsciences:entity/fourier_wisp/ambient2"
+   {
+    "name": "minecraft:block/amethyst/shimmer",
+    "pitch": 1.03,
+    "volume": 0.747,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/allay/item_given1",
+    "pitch": 1.03,
+    "volume": 0.344,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/allay/item_given2",
+    "pitch": 1.03,
+    "volume": 0.266,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/allay/item_given3",
+    "pitch": 1.03,
+    "volume": 0.339,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/allay/item_given4",
+    "pitch": 1.03,
+    "volume": 0.411,
+    "weight": 1
+   }
   ]
  },
  "entity.fourier_wisp.hurt": {
   "subtitle": "subtitles.theoreticalsciences.entity.fourier_wisp.hurt",
   "sounds": [
-   "theoreticalsciences:entity/fourier_wisp/hurt1",
-   "theoreticalsciences:entity/fourier_wisp/hurt2"
+   {
+    "name": "minecraft:block/amethyst/place1",
+    "pitch": 1.03,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:block/amethyst/place2",
+    "pitch": 1.03,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:block/amethyst/place3",
+    "pitch": 1.03,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:block/amethyst/place4",
+    "pitch": 1.03,
+    "volume": 0.97,
+    "weight": 1
+   }
   ]
  },
  "entity.fourier_wisp.death": {
   "subtitle": "subtitles.theoreticalsciences.entity.fourier_wisp.death",
   "sounds": [
-   "theoreticalsciences:entity/fourier_wisp/death1"
+   {
+    "name": "minecraft:mob/allay/death1",
+    "pitch": 1.03,
+    "volume": 0.75,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/allay/death2",
+    "pitch": 1.03,
+    "volume": 0.656,
+    "weight": 1
+   }
   ]
  },
  "entity.red_cell.ambient": {
   "subtitle": "subtitles.theoreticalsciences.entity.red_cell.ambient",
   "sounds": [
-   "theoreticalsciences:entity/red_cell/ambient1",
-   "theoreticalsciences:entity/red_cell/ambient2"
+   {
+    "name": "minecraft:block/bubble_column/bubble1",
+    "pitch": 1.04,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:block/bubble_column/bubble2",
+    "pitch": 1.04,
+    "volume": 0.858,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:block/bubble_column/bubble3",
+    "pitch": 1.04,
+    "volume": 0.97,
+    "weight": 1
+   }
   ]
  },
  "entity.red_cell.hurt": {
   "subtitle": "subtitles.theoreticalsciences.entity.red_cell.hurt",
   "sounds": [
-   "theoreticalsciences:entity/red_cell/hurt1",
-   "theoreticalsciences:entity/red_cell/hurt2"
+   {
+    "name": "minecraft:mob/slime/small1",
+    "pitch": 1.04,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/slime/small2",
+    "pitch": 1.04,
+    "volume": 0.967,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/slime/small3",
+    "pitch": 1.04,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/slime/small4",
+    "pitch": 1.04,
+    "volume": 0.915,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/slime/small5",
+    "pitch": 1.04,
+    "volume": 0.97,
+    "weight": 1
+   }
   ]
  },
  "entity.red_cell.death": {
   "subtitle": "subtitles.theoreticalsciences.entity.red_cell.death",
   "sounds": [
-   "theoreticalsciences:entity/red_cell/death1"
+   {
+    "name": "minecraft:mob/slime/small1",
+    "pitch": 1.04,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/slime/small2",
+    "pitch": 1.04,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/slime/small3",
+    "pitch": 1.04,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/slime/small4",
+    "pitch": 1.04,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/slime/small5",
+    "pitch": 1.04,
+    "volume": 0.97,
+    "weight": 1
+   }
   ]
  },
  "entity.macrophage.ambient": {
   "subtitle": "subtitles.theoreticalsciences.entity.macrophage.ambient",
   "sounds": [
-   "theoreticalsciences:entity/macrophage/ambient1",
-   "theoreticalsciences:entity/macrophage/ambient2"
+   {
+    "name": "minecraft:mob/slime/big1",
+    "pitch": 0.94,
+    "volume": 0.779,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/slime/big2",
+    "pitch": 0.94,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/slime/big3",
+    "pitch": 0.94,
+    "volume": 0.671,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/slime/big4",
+    "pitch": 0.94,
+    "volume": 0.414,
+    "weight": 1
+   }
   ]
  },
  "entity.macrophage.hurt": {
   "subtitle": "subtitles.theoreticalsciences.entity.macrophage.hurt",
   "sounds": [
-   "theoreticalsciences:entity/macrophage/hurt1",
-   "theoreticalsciences:entity/macrophage/hurt2"
+   {
+    "name": "minecraft:mob/slime/big1",
+    "pitch": 0.94,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/slime/big2",
+    "pitch": 0.94,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/slime/big3",
+    "pitch": 0.94,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/slime/big4",
+    "pitch": 0.94,
+    "volume": 0.745,
+    "weight": 1
+   }
   ]
  },
  "entity.macrophage.death": {
   "subtitle": "subtitles.theoreticalsciences.entity.macrophage.death",
   "sounds": [
-   "theoreticalsciences:entity/macrophage/death1"
+   {
+    "name": "minecraft:mob/slime/big1",
+    "pitch": 0.94,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/slime/big2",
+    "pitch": 0.94,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/slime/big3",
+    "pitch": 0.94,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/slime/big4",
+    "pitch": 0.94,
+    "volume": 0.822,
+    "weight": 1
+   }
   ]
  },
  "entity.t_cell.ambient": {
   "subtitle": "subtitles.theoreticalsciences.entity.t_cell.ambient",
   "sounds": [
-   "theoreticalsciences:entity/t_cell/ambient1",
-   "theoreticalsciences:entity/t_cell/ambient2"
+   {
+    "name": "minecraft:mob/slime/small1",
+    "pitch": 1.1,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/slime/small2",
+    "pitch": 1.1,
+    "volume": 0.708,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/slime/small3",
+    "pitch": 1.1,
+    "volume": 0.853,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/slime/small4",
+    "pitch": 1.1,
+    "volume": 0.67,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/slime/small5",
+    "pitch": 1.1,
+    "volume": 0.711,
+    "weight": 1
+   }
   ]
  },
  "entity.t_cell.hurt": {
   "subtitle": "subtitles.theoreticalsciences.entity.t_cell.hurt",
   "sounds": [
-   "theoreticalsciences:entity/t_cell/hurt1",
-   "theoreticalsciences:entity/t_cell/hurt2"
+   {
+    "name": "minecraft:mob/frog/hurt1",
+    "pitch": 1.1,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/frog/hurt2",
+    "pitch": 1.1,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/frog/hurt3",
+    "pitch": 1.1,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/frog/hurt4",
+    "pitch": 1.1,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/frog/hurt5",
+    "pitch": 1.1,
+    "volume": 0.97,
+    "weight": 1
+   }
   ]
  },
  "entity.t_cell.death": {
   "subtitle": "subtitles.theoreticalsciences.entity.t_cell.death",
   "sounds": [
-   "theoreticalsciences:entity/t_cell/death1"
+   {
+    "name": "minecraft:mob/frog/death1",
+    "pitch": 1.1,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/frog/death2",
+    "pitch": 1.1,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/frog/death3",
+    "pitch": 1.1,
+    "volume": 0.97,
+    "weight": 1
+   }
   ]
  },
  "entity.polymerase.ambient": {
   "subtitle": "subtitles.theoreticalsciences.entity.polymerase.ambient",
   "sounds": [
-   "theoreticalsciences:entity/polymerase/ambient1",
-   "theoreticalsciences:entity/polymerase/ambient2"
+   {
+    "name": "minecraft:block/sculk_sensor/sculk_clicking_stop1",
+    "pitch": 0.98,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:block/sculk_sensor/sculk_clicking_stop2",
+    "pitch": 0.98,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:block/sculk_sensor/sculk_clicking_stop3",
+    "pitch": 0.98,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:block/sculk_sensor/sculk_clicking_stop4",
+    "pitch": 0.98,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:block/sculk_sensor/sculk_clicking_stop5",
+    "pitch": 0.98,
+    "volume": 0.97,
+    "weight": 1
+   }
   ]
  },
  "entity.polymerase.hurt": {
   "subtitle": "subtitles.theoreticalsciences.entity.polymerase.hurt",
   "sounds": [
-   "theoreticalsciences:entity/polymerase/hurt1",
-   "theoreticalsciences:entity/polymerase/hurt2"
+   {
+    "name": "minecraft:block/sculk/step1",
+    "pitch": 0.98,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:block/sculk/step2",
+    "pitch": 0.98,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:block/sculk/step3",
+    "pitch": 0.98,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:block/sculk/step4",
+    "pitch": 0.98,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:block/sculk/step5",
+    "pitch": 0.98,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:block/sculk/step6",
+    "pitch": 0.98,
+    "volume": 0.97,
+    "weight": 1
+   }
   ]
  },
  "entity.polymerase.death": {
   "subtitle": "subtitles.theoreticalsciences.entity.polymerase.death",
   "sounds": [
-   "theoreticalsciences:entity/polymerase/death1"
+   {
+    "name": "minecraft:block/sculk_sensor/break1",
+    "pitch": 1.176,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:block/sculk_sensor/break2",
+    "pitch": 1.176,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:block/sculk_sensor/break3",
+    "pitch": 1.176,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:block/sculk_sensor/break4",
+    "pitch": 1.176,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:block/sculk_sensor/break5",
+    "pitch": 1.176,
+    "volume": 0.97,
+    "weight": 1
+   }
   ]
  },
  "entity.tumour_hydra.ambient": {
   "subtitle": "subtitles.theoreticalsciences.entity.tumour_hydra.ambient",
   "sounds": [
-   "theoreticalsciences:entity/tumour_hydra/ambient1",
-   "theoreticalsciences:entity/tumour_hydra/ambient2"
+   {
+    "name": "minecraft:mob/hoglin/idle1",
+    "pitch": 0.91,
+    "volume": 0.154,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/hoglin/idle2",
+    "pitch": 0.91,
+    "volume": 0.23,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/hoglin/idle3",
+    "pitch": 0.91,
+    "volume": 0.265,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/hoglin/idle4",
+    "pitch": 0.91,
+    "volume": 0.2,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/hoglin/idle5",
+    "pitch": 0.91,
+    "volume": 0.275,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/hoglin/idle6",
+    "pitch": 0.91,
+    "volume": 0.172,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/hoglin/idle7",
+    "pitch": 0.91,
+    "volume": 0.172,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/hoglin/idle8",
+    "pitch": 0.91,
+    "volume": 0.447,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/hoglin/idle9",
+    "pitch": 0.91,
+    "volume": 0.273,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/hoglin/idle10",
+    "pitch": 0.91,
+    "volume": 0.242,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/hoglin/idle11",
+    "pitch": 0.91,
+    "volume": 0.193,
+    "weight": 1
+   }
   ]
  },
  "entity.tumour_hydra.hurt": {
   "subtitle": "subtitles.theoreticalsciences.entity.tumour_hydra.hurt",
   "sounds": [
-   "theoreticalsciences:entity/tumour_hydra/hurt1",
-   "theoreticalsciences:entity/tumour_hydra/hurt2"
+   {
+    "name": "minecraft:mob/hoglin/hurt1",
+    "pitch": 0.91,
+    "volume": 0.334,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/hoglin/hurt2",
+    "pitch": 0.91,
+    "volume": 0.314,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/hoglin/hurt3",
+    "pitch": 0.91,
+    "volume": 0.284,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/hoglin/hurt4",
+    "pitch": 0.91,
+    "volume": 0.358,
+    "weight": 1
+   }
   ]
  },
  "entity.tumour_hydra.death": {
   "subtitle": "subtitles.theoreticalsciences.entity.tumour_hydra.death",
   "sounds": [
-   "theoreticalsciences:entity/tumour_hydra/death1"
+   {
+    "name": "minecraft:mob/hoglin/death1",
+    "pitch": 0.91,
+    "volume": 0.316,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/hoglin/death2",
+    "pitch": 0.91,
+    "volume": 0.324,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/hoglin/death3",
+    "pitch": 0.91,
+    "volume": 0.343,
+    "weight": 1
+   }
   ]
  },
  "entity.vent_grazer.ambient": {
   "subtitle": "subtitles.theoreticalsciences.entity.vent_grazer.ambient",
   "sounds": [
-   "theoreticalsciences:entity/vent_grazer/ambient1",
-   "theoreticalsciences:entity/vent_grazer/ambient2"
+   {
+    "name": "minecraft:entity/fish/swim5",
+    "pitch": 1.07,
+    "volume": 0.471,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:entity/fish/swim6",
+    "pitch": 1.07,
+    "volume": 0.451,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:entity/fish/swim7",
+    "pitch": 1.07,
+    "volume": 0.47,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/dolphin/swim1",
+    "pitch": 1.07,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/dolphin/swim2",
+    "pitch": 1.07,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/dolphin/swim3",
+    "pitch": 1.07,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/dolphin/swim4",
+    "pitch": 1.07,
+    "volume": 0.97,
+    "weight": 1
+   }
   ]
  },
  "entity.vent_grazer.hurt": {
   "subtitle": "subtitles.theoreticalsciences.entity.vent_grazer.hurt",
   "sounds": [
-   "theoreticalsciences:entity/vent_grazer/hurt1",
-   "theoreticalsciences:entity/vent_grazer/hurt2"
+   {
+    "name": "minecraft:mob/axolotl/hurt1",
+    "pitch": 1.07,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/axolotl/hurt2",
+    "pitch": 1.07,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/axolotl/hurt3",
+    "pitch": 1.07,
+    "volume": 0.962,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/axolotl/hurt4",
+    "pitch": 1.07,
+    "volume": 0.97,
+    "weight": 1
+   }
   ]
  },
  "entity.vent_grazer.death": {
   "subtitle": "subtitles.theoreticalsciences.entity.vent_grazer.death",
   "sounds": [
-   "theoreticalsciences:entity/vent_grazer/death1"
+   {
+    "name": "minecraft:mob/axolotl/death1",
+    "pitch": 1.07,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/axolotl/death2",
+    "pitch": 1.07,
+    "volume": 0.97,
+    "weight": 1
+   }
   ]
  },
  "entity.ice_eel.ambient": {
   "subtitle": "subtitles.theoreticalsciences.entity.ice_eel.ambient",
   "sounds": [
-   "theoreticalsciences:entity/ice_eel/ambient1",
-   "theoreticalsciences:entity/ice_eel/ambient2"
+   {
+    "name": "minecraft:entity/guardian/ambient1",
+    "pitch": 1.06,
+    "volume": 0.305,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:entity/guardian/ambient2",
+    "pitch": 1.06,
+    "volume": 0.398,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:entity/guardian/ambient3",
+    "pitch": 1.06,
+    "volume": 0.244,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:entity/guardian/ambient4",
+    "pitch": 1.06,
+    "volume": 0.195,
+    "weight": 1
+   }
   ]
  },
  "entity.ice_eel.hurt": {
   "subtitle": "subtitles.theoreticalsciences.entity.ice_eel.hurt",
   "sounds": [
-   "theoreticalsciences:entity/ice_eel/hurt1",
-   "theoreticalsciences:entity/ice_eel/hurt2"
+   {
+    "name": "minecraft:mob/guardian/guardian_hit1",
+    "pitch": 1.06,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/guardian/guardian_hit2",
+    "pitch": 1.06,
+    "volume": 0.553,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/guardian/guardian_hit3",
+    "pitch": 1.06,
+    "volume": 0.933,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/guardian/guardian_hit4",
+    "pitch": 1.06,
+    "volume": 0.653,
+    "weight": 1
+   }
   ]
  },
  "entity.ice_eel.death": {
   "subtitle": "subtitles.theoreticalsciences.entity.ice_eel.death",
   "sounds": [
-   "theoreticalsciences:entity/ice_eel/death1"
+   {
+    "name": "minecraft:mob/guardian/guardian_death",
+    "pitch": 1.06,
+    "volume": 0.609,
+    "weight": 1
+   }
   ]
  },
  "entity.mirror_microbe.ambient": {
   "subtitle": "subtitles.theoreticalsciences.entity.mirror_microbe.ambient",
   "sounds": [
-   "theoreticalsciences:entity/mirror_microbe/ambient1",
-   "theoreticalsciences:entity/mirror_microbe/ambient2"
+   {
+    "name": "minecraft:mob/slime/small1",
+    "pitch": 1.12,
+    "volume": 0.8,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/slime/small2",
+    "pitch": 1.12,
+    "volume": 0.538,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/slime/small3",
+    "pitch": 1.12,
+    "volume": 0.648,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/slime/small4",
+    "pitch": 1.12,
+    "volume": 0.509,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/slime/small5",
+    "pitch": 1.12,
+    "volume": 0.54,
+    "weight": 1
+   }
   ]
  },
  "entity.mirror_microbe.hurt": {
   "subtitle": "subtitles.theoreticalsciences.entity.mirror_microbe.hurt",
   "sounds": [
-   "theoreticalsciences:entity/mirror_microbe/hurt1",
-   "theoreticalsciences:entity/mirror_microbe/hurt2"
+   {
+    "name": "minecraft:mob/slime/small1",
+    "pitch": 1.12,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/slime/small2",
+    "pitch": 1.12,
+    "volume": 0.967,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/slime/small3",
+    "pitch": 1.12,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/slime/small4",
+    "pitch": 1.12,
+    "volume": 0.915,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/slime/small5",
+    "pitch": 1.12,
+    "volume": 0.97,
+    "weight": 1
+   }
   ]
  },
  "entity.mirror_microbe.death": {
   "subtitle": "subtitles.theoreticalsciences.entity.mirror_microbe.death",
   "sounds": [
-   "theoreticalsciences:entity/mirror_microbe/death1"
+   {
+    "name": "minecraft:mob/slime/big1",
+    "pitch": 1.12,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/slime/big2",
+    "pitch": 1.12,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/slime/big3",
+    "pitch": 1.12,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/slime/big4",
+    "pitch": 1.12,
+    "volume": 0.625,
+    "weight": 1
+   }
   ]
  },
  "entity.brine_jelly.ambient": {
   "subtitle": "subtitles.theoreticalsciences.entity.brine_jelly.ambient",
   "sounds": [
-   "theoreticalsciences:entity/brine_jelly/ambient1",
-   "theoreticalsciences:entity/brine_jelly/ambient2"
+   {
+    "name": "minecraft:entity/squid/ambient1",
+    "pitch": 1.03,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:entity/squid/ambient2",
+    "pitch": 1.03,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:entity/squid/ambient3",
+    "pitch": 1.03,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:entity/squid/ambient4",
+    "pitch": 1.03,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:entity/squid/ambient5",
+    "pitch": 1.03,
+    "volume": 0.97,
+    "weight": 1
+   }
   ]
  },
  "entity.brine_jelly.hurt": {
   "subtitle": "subtitles.theoreticalsciences.entity.brine_jelly.hurt",
   "sounds": [
-   "theoreticalsciences:entity/brine_jelly/hurt1",
-   "theoreticalsciences:entity/brine_jelly/hurt2"
+   {
+    "name": "minecraft:entity/squid/hurt1",
+    "pitch": 1.03,
+    "volume": 0.452,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:entity/squid/hurt2",
+    "pitch": 1.03,
+    "volume": 0.522,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:entity/squid/hurt3",
+    "pitch": 1.03,
+    "volume": 0.623,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:entity/squid/hurt4",
+    "pitch": 1.03,
+    "volume": 0.574,
+    "weight": 1
+   }
   ]
  },
  "entity.brine_jelly.death": {
   "subtitle": "subtitles.theoreticalsciences.entity.brine_jelly.death",
   "sounds": [
-   "theoreticalsciences:entity/brine_jelly/death1"
+   {
+    "name": "minecraft:entity/squid/death1",
+    "pitch": 1.03,
+    "volume": 0.837,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:entity/squid/death2",
+    "pitch": 1.03,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:entity/squid/death3",
+    "pitch": 1.03,
+    "volume": 0.78,
+    "weight": 1
+   }
   ]
  },
  "entity.vent_crab.ambient": {
   "subtitle": "subtitles.theoreticalsciences.entity.vent_crab.ambient",
   "sounds": [
-   "theoreticalsciences:entity/vent_crab/ambient1",
-   "theoreticalsciences:entity/vent_crab/ambient2"
+   {
+    "name": "minecraft:mob/turtle/walk1",
+    "pitch": 0.94,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/turtle/walk2",
+    "pitch": 0.94,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/turtle/walk3",
+    "pitch": 0.94,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/turtle/walk4",
+    "pitch": 0.94,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/turtle/walk5",
+    "pitch": 0.94,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/armadillo/step1",
+    "pitch": 0.94,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/armadillo/step2",
+    "pitch": 0.94,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/armadillo/step3",
+    "pitch": 0.94,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/armadillo/step4",
+    "pitch": 0.94,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/armadillo/step5",
+    "pitch": 0.94,
+    "volume": 0.97,
+    "weight": 1
+   }
   ]
  },
  "entity.vent_crab.hurt": {
   "subtitle": "subtitles.theoreticalsciences.entity.vent_crab.hurt",
   "sounds": [
-   "theoreticalsciences:entity/vent_crab/hurt1",
-   "theoreticalsciences:entity/vent_crab/hurt2"
+   {
+    "name": "minecraft:mob/turtle/hurt1",
+    "pitch": 0.94,
+    "volume": 0.736,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/turtle/hurt2",
+    "pitch": 0.94,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/turtle/hurt3",
+    "pitch": 0.94,
+    "volume": 0.763,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/turtle/hurt4",
+    "pitch": 0.94,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/turtle/hurt5",
+    "pitch": 0.94,
+    "volume": 0.744,
+    "weight": 1
+   }
   ]
  },
  "entity.vent_crab.death": {
   "subtitle": "subtitles.theoreticalsciences.entity.vent_crab.death",
   "sounds": [
-   "theoreticalsciences:entity/vent_crab/death1"
+   {
+    "name": "minecraft:mob/turtle/death1",
+    "pitch": 0.94,
+    "volume": 0.852,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/turtle/death2",
+    "pitch": 0.94,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/turtle/death3",
+    "pitch": 0.94,
+    "volume": 0.707,
+    "weight": 1
+   }
   ]
  },
  "music.antiverse": {
@@ -1622,61 +5561,208 @@
  "entity.karman_wraith.ambient": {
   "subtitle": "subtitles.theoreticalsciences.entity.karman_wraith.ambient",
   "sounds": [
-   "theoreticalsciences:entity/karman_wraith/ambient1",
-   "theoreticalsciences:entity/karman_wraith/ambient2"
+   {
+    "name": "minecraft:mob/breeze/idle_air1",
+    "pitch": 0.93,
+    "volume": 0.662,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/breeze/idle_air2",
+    "pitch": 0.93,
+    "volume": 0.801,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/breeze/idle_air3",
+    "pitch": 0.93,
+    "volume": 0.696,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/breeze/idle_air4",
+    "pitch": 0.93,
+    "volume": 0.686,
+    "weight": 1
+   }
   ]
  },
  "entity.karman_wraith.hurt": {
   "subtitle": "subtitles.theoreticalsciences.entity.karman_wraith.hurt",
   "sounds": [
-   "theoreticalsciences:entity/karman_wraith/hurt1",
-   "theoreticalsciences:entity/karman_wraith/hurt2"
+   {
+    "name": "minecraft:mob/phantom/hurt1",
+    "pitch": 0.93,
+    "volume": 0.683,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/phantom/hurt2",
+    "pitch": 0.93,
+    "volume": 0.931,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/phantom/hurt3",
+    "pitch": 0.93,
+    "volume": 0.938,
+    "weight": 1
+   }
   ]
  },
  "entity.karman_wraith.death": {
   "subtitle": "subtitles.theoreticalsciences.entity.karman_wraith.death",
   "sounds": [
-   "theoreticalsciences:entity/karman_wraith/death1"
+   {
+    "name": "minecraft:mob/breeze/death1",
+    "pitch": 0.93,
+    "volume": 0.715,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/breeze/death2",
+    "pitch": 0.93,
+    "volume": 0.825,
+    "weight": 1
+   }
   ]
  },
  "entity.hadal_anglerfish.ambient": {
   "subtitle": "subtitles.theoreticalsciences.entity.hadal_anglerfish.ambient",
   "sounds": [
-   "theoreticalsciences:entity/hadal_anglerfish/ambient1",
-   "theoreticalsciences:entity/hadal_anglerfish/ambient2"
+   {
+    "name": "minecraft:mob/axolotl/idle1",
+    "pitch": 0.89,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/axolotl/idle2",
+    "pitch": 0.89,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/axolotl/idle3",
+    "pitch": 0.89,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/axolotl/idle4",
+    "pitch": 0.89,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/axolotl/idle5",
+    "pitch": 0.89,
+    "volume": 0.97,
+    "weight": 1
+   }
   ]
  },
  "entity.hadal_anglerfish.hurt": {
   "subtitle": "subtitles.theoreticalsciences.entity.hadal_anglerfish.hurt",
   "sounds": [
-   "theoreticalsciences:entity/hadal_anglerfish/hurt1",
-   "theoreticalsciences:entity/hadal_anglerfish/hurt2"
+   {
+    "name": "minecraft:entity/pufferfish/hurt1",
+    "pitch": 0.89,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:entity/pufferfish/hurt2",
+    "pitch": 0.89,
+    "volume": 0.97,
+    "weight": 1
+   }
   ]
  },
  "entity.hadal_anglerfish.death": {
   "subtitle": "subtitles.theoreticalsciences.entity.hadal_anglerfish.death",
   "sounds": [
-   "theoreticalsciences:entity/hadal_anglerfish/death1"
+   {
+    "name": "minecraft:entity/pufferfish/death1",
+    "pitch": 0.89,
+    "volume": 0.741,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:entity/pufferfish/death2",
+    "pitch": 0.89,
+    "volume": 0.639,
+    "weight": 1
+   }
   ]
  },
  "entity.siphonophore.ambient": {
   "subtitle": "subtitles.theoreticalsciences.entity.siphonophore.ambient",
   "sounds": [
-   "theoreticalsciences:entity/siphonophore/ambient1",
-   "theoreticalsciences:entity/siphonophore/ambient2"
+   {
+    "name": "minecraft:entity/glow_squid/squirt1",
+    "pitch": 0.95,
+    "volume": 0.6,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:entity/glow_squid/squirt2",
+    "pitch": 0.95,
+    "volume": 0.649,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:entity/glow_squid/squirt3",
+    "pitch": 0.95,
+    "volume": 0.778,
+    "weight": 1
+   }
   ]
  },
  "entity.siphonophore.hurt": {
   "subtitle": "subtitles.theoreticalsciences.entity.siphonophore.hurt",
   "sounds": [
-   "theoreticalsciences:entity/siphonophore/hurt1",
-   "theoreticalsciences:entity/siphonophore/hurt2"
+   {
+    "name": "minecraft:entity/squid/squirt1",
+    "pitch": 0.95,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:entity/squid/squirt2",
+    "pitch": 0.95,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:entity/squid/squirt3",
+    "pitch": 0.95,
+    "volume": 0.97,
+    "weight": 1
+   }
   ]
  },
  "entity.siphonophore.death": {
   "subtitle": "subtitles.theoreticalsciences.entity.siphonophore.death",
   "sounds": [
-   "theoreticalsciences:entity/siphonophore/death1"
+   {
+    "name": "minecraft:entity/glow_squid/death1",
+    "pitch": 0.95,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:entity/glow_squid/death2",
+    "pitch": 0.95,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:entity/glow_squid/death3",
+    "pitch": 0.95,
+    "volume": 0.935,
+    "weight": 1
+   }
   ]
  },
  "music.hadal_trench": {
@@ -1690,160 +5776,746 @@
  "entity.storm_elemental.ambient": {
   "subtitle": "subtitles.theoreticalsciences.entity.storm_elemental.ambient",
   "sounds": [
-   "theoreticalsciences:entity/storm_elemental/ambient1",
-   "theoreticalsciences:entity/storm_elemental/ambient2"
+   {
+    "name": "minecraft:mob/breeze/whirl",
+    "pitch": 0.93,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/breeze/inhale1",
+    "pitch": 1.023,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/breeze/inhale2",
+    "pitch": 1.023,
+    "volume": 0.97,
+    "weight": 1
+   }
   ]
  },
  "entity.storm_elemental.hurt": {
   "subtitle": "subtitles.theoreticalsciences.entity.storm_elemental.hurt",
   "sounds": [
-   "theoreticalsciences:entity/storm_elemental/hurt1",
-   "theoreticalsciences:entity/storm_elemental/hurt2"
+   {
+    "name": "minecraft:mob/breeze/hurt1",
+    "pitch": 0.93,
+    "volume": 0.755,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/breeze/hurt2",
+    "pitch": 0.93,
+    "volume": 0.767,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/breeze/hurt3",
+    "pitch": 0.93,
+    "volume": 0.795,
+    "weight": 1
+   }
   ]
  },
  "entity.storm_elemental.death": {
   "subtitle": "subtitles.theoreticalsciences.entity.storm_elemental.death",
   "sounds": [
-   "theoreticalsciences:entity/storm_elemental/death1"
+   {
+    "name": "minecraft:random/explode1",
+    "pitch": 0.93,
+    "volume": 0.336,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:random/explode2",
+    "pitch": 0.93,
+    "volume": 0.39,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:random/explode3",
+    "pitch": 0.93,
+    "volume": 0.39,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:random/explode4",
+    "pitch": 0.93,
+    "volume": 0.449,
+    "weight": 1
+   }
   ]
  },
  "entity.mammoth.ambient": {
   "subtitle": "subtitles.theoreticalsciences.entity.mammoth.ambient",
   "sounds": [
-   "theoreticalsciences:entity/mammoth/ambient1",
-   "theoreticalsciences:entity/mammoth/ambient2",
-   "theoreticalsciences:entity/mammoth/ambient3"
+   {
+    "name": "minecraft:mob/sniffer/idle1",
+    "pitch": 0.86,
+    "volume": 0.217,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/sniffer/idle2",
+    "pitch": 0.86,
+    "volume": 0.313,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/sniffer/idle3",
+    "pitch": 0.86,
+    "volume": 0.315,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/sniffer/idle4",
+    "pitch": 0.86,
+    "volume": 0.37,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/sniffer/idle5",
+    "pitch": 0.86,
+    "volume": 0.276,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/sniffer/idle6",
+    "pitch": 0.86,
+    "volume": 0.376,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/sniffer/idle7",
+    "pitch": 0.86,
+    "volume": 0.331,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/sniffer/idle8",
+    "pitch": 0.86,
+    "volume": 0.312,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/sniffer/idle9",
+    "pitch": 0.86,
+    "volume": 0.307,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/sniffer/idle10",
+    "pitch": 0.86,
+    "volume": 0.343,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/sniffer/idle11",
+    "pitch": 0.86,
+    "volume": 0.424,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/sniffer/sniffing1",
+    "pitch": 0.86,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/sniffer/sniffing2",
+    "pitch": 0.86,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/sniffer/sniffing3",
+    "pitch": 0.86,
+    "volume": 0.97,
+    "weight": 1
+   }
   ]
  },
  "entity.mammoth.hurt": {
   "subtitle": "subtitles.theoreticalsciences.entity.mammoth.hurt",
   "sounds": [
-   "theoreticalsciences:entity/mammoth/hurt1",
-   "theoreticalsciences:entity/mammoth/hurt2"
+   {
+    "name": "minecraft:mob/ravager/hurt1",
+    "pitch": 0.86,
+    "volume": 0.341,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/ravager/hurt2",
+    "pitch": 0.86,
+    "volume": 0.25,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/ravager/hurt3",
+    "pitch": 0.86,
+    "volume": 0.34,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/ravager/hurt4",
+    "pitch": 0.86,
+    "volume": 0.281,
+    "weight": 1
+   }
   ]
  },
  "entity.mammoth.death": {
   "subtitle": "subtitles.theoreticalsciences.entity.mammoth.death",
   "sounds": [
-   "theoreticalsciences:entity/mammoth/death1"
+   {
+    "name": "minecraft:mob/ravager/death1",
+    "pitch": 0.86,
+    "volume": 0.385,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/ravager/death2",
+    "pitch": 0.86,
+    "volume": 0.437,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/ravager/death3",
+    "pitch": 0.86,
+    "volume": 0.415,
+    "weight": 1
+   }
   ]
  },
  "entity.mammoth.step": {
   "subtitle": "subtitles.theoreticalsciences.entity.mammoth.step",
   "sounds": [
-   "theoreticalsciences:entity/mammoth/step1",
-   "theoreticalsciences:entity/mammoth/step2",
-   "theoreticalsciences:entity/mammoth/step3"
+   {
+    "name": "minecraft:mob/ravager/step1",
+    "pitch": 0.86,
+    "volume": 0.182,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/ravager/step2",
+    "pitch": 0.86,
+    "volume": 0.177,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/ravager/step3",
+    "pitch": 0.86,
+    "volume": 0.17,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/ravager/step4",
+    "pitch": 0.86,
+    "volume": 0.184,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/ravager/step5",
+    "pitch": 0.86,
+    "volume": 0.192,
+    "weight": 1
+   }
   ]
  },
  "entity.meganeura.ambient": {
   "subtitle": "subtitles.theoreticalsciences.entity.meganeura.ambient",
   "sounds": [
-   "theoreticalsciences:entity/meganeura/ambient1",
-   "theoreticalsciences:entity/meganeura/ambient2"
+   {
+    "name": "minecraft:mob/bee/pollinate1",
+    "pitch": 0.94,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/bee/pollinate2",
+    "pitch": 0.94,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/bee/pollinate3",
+    "pitch": 0.94,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/bee/pollinate4",
+    "pitch": 0.94,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/bat/takeoff",
+    "pitch": 0.94,
+    "volume": 0.318,
+    "weight": 1
+   }
   ]
  },
  "entity.meganeura.hurt": {
   "subtitle": "subtitles.theoreticalsciences.entity.meganeura.hurt",
   "sounds": [
-   "theoreticalsciences:entity/meganeura/hurt1",
-   "theoreticalsciences:entity/meganeura/hurt2"
+   {
+    "name": "minecraft:mob/bee/hurt1",
+    "pitch": 1.128,
+    "volume": 0.455,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/bee/hurt2",
+    "pitch": 1.128,
+    "volume": 0.587,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/bee/hurt3",
+    "pitch": 1.128,
+    "volume": 0.514,
+    "weight": 1
+   }
   ]
  },
  "entity.meganeura.death": {
   "subtitle": "subtitles.theoreticalsciences.entity.meganeura.death",
   "sounds": [
-   "theoreticalsciences:entity/meganeura/death1"
+   {
+    "name": "minecraft:mob/bee/death1",
+    "pitch": 0.94,
+    "volume": 0.493,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/bee/death2",
+    "pitch": 0.94,
+    "volume": 0.605,
+    "weight": 1
+   }
   ]
  },
  "entity.mammoth.trumpet": {
   "subtitle": "subtitles.theoreticalsciences.entity.mammoth.trumpet",
   "sounds": [
-   "theoreticalsciences:entity/mammoth/trumpet1",
-   "theoreticalsciences:entity/mammoth/trumpet2"
+   {
+    "name": "minecraft:mob/horse/angry1",
+    "pitch": 0.84,
+    "volume": 0.97,
+    "weight": 1
+   }
   ]
  },
  "entity.karman_wraith.gust": {
   "subtitle": "subtitles.theoreticalsciences.entity.karman_wraith.gust",
   "sounds": [
-   "theoreticalsciences:entity/karman_wraith/gust1",
-   "theoreticalsciences:entity/karman_wraith/gust2"
+   {
+    "name": "minecraft:mob/breeze/wind_burst1",
+    "pitch": 1.128,
+    "volume": 0.803,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/breeze/wind_burst2",
+    "pitch": 1.128,
+    "volume": 0.698,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/breeze/wind_burst3",
+    "pitch": 1.128,
+    "volume": 0.568,
+    "weight": 1
+   }
   ]
  },
  "entity.storm_elemental.strike": {
   "subtitle": "subtitles.theoreticalsciences.entity.storm_elemental.strike",
   "sounds": [
-   "theoreticalsciences:entity/storm_elemental/strike1",
-   "theoreticalsciences:entity/storm_elemental/strike2"
+   {
+    "name": "minecraft:random/explode1",
+    "pitch": 0.98,
+    "volume": 0.317,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:random/explode2",
+    "pitch": 0.98,
+    "volume": 0.369,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:random/explode3",
+    "pitch": 0.98,
+    "volume": 0.368,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:random/explode4",
+    "pitch": 0.98,
+    "volume": 0.424,
+    "weight": 1
+   }
   ]
  },
  "entity.hadal_anglerfish.lunge": {
   "subtitle": "subtitles.theoreticalsciences.entity.hadal_anglerfish.lunge",
   "sounds": [
-   "theoreticalsciences:entity/hadal_anglerfish/lunge1",
-   "theoreticalsciences:entity/hadal_anglerfish/lunge2"
+   {
+    "name": "minecraft:mob/phantom/bite1",
+    "pitch": 0.91,
+    "volume": 0.549,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/phantom/bite2",
+    "pitch": 0.91,
+    "volume": 0.529,
+    "weight": 1
+   }
   ]
  },
  "entity.siphonophore.sting": {
   "subtitle": "subtitles.theoreticalsciences.entity.siphonophore.sting",
   "sounds": [
-   "theoreticalsciences:entity/siphonophore/sting1",
-   "theoreticalsciences:entity/siphonophore/sting2"
+   {
+    "name": "minecraft:mob/bee/sting",
+    "pitch": 0.75,
+    "volume": 0.97,
+    "weight": 1
+   }
   ]
  },
  "entity.dreaming_colony.ambient": {
   "subtitle": "subtitles.theoreticalsciences.entity.dreaming_colony.ambient",
   "sounds": [
-   "theoreticalsciences:entity/dreaming_colony/ambient1",
-   "theoreticalsciences:entity/dreaming_colony/ambient2",
-   "theoreticalsciences:entity/dreaming_colony/ambient3"
+   {
+    "name": "minecraft:block/sculk_sensor/sculk_clicking1",
+    "pitch": 0.92,
+    "volume": 0.418,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:block/sculk_sensor/sculk_clicking2",
+    "pitch": 0.92,
+    "volume": 0.421,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:block/sculk_sensor/sculk_clicking3",
+    "pitch": 0.92,
+    "volume": 0.329,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:block/sculk_sensor/sculk_clicking4",
+    "pitch": 0.92,
+    "volume": 0.365,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:block/sculk_sensor/sculk_clicking5",
+    "pitch": 0.92,
+    "volume": 0.634,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:block/sculk_sensor/sculk_clicking6",
+    "pitch": 0.92,
+    "volume": 0.55,
+    "weight": 1
+   }
   ]
  },
  "entity.dreaming_colony.hurt": {
   "subtitle": "subtitles.theoreticalsciences.entity.dreaming_colony.hurt",
   "sounds": [
-   "theoreticalsciences:entity/dreaming_colony/hurt1",
-   "theoreticalsciences:entity/dreaming_colony/hurt2"
+   {
+    "name": "minecraft:block/sculk/step1",
+    "pitch": 0.92,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:block/sculk/step2",
+    "pitch": 0.92,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:block/sculk/step3",
+    "pitch": 0.92,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:block/sculk/step4",
+    "pitch": 0.92,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:block/sculk/step5",
+    "pitch": 0.92,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:block/sculk/step6",
+    "pitch": 0.92,
+    "volume": 0.97,
+    "weight": 1
+   }
   ]
  },
  "entity.dreaming_colony.death": {
   "subtitle": "subtitles.theoreticalsciences.entity.dreaming_colony.death",
   "sounds": [
-   "theoreticalsciences:entity/dreaming_colony/death1"
+   {
+    "name": "minecraft:block/sculk/break1",
+    "pitch": 0.92,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:block/sculk/break2",
+    "pitch": 0.92,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:block/sculk/break3",
+    "pitch": 0.92,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:block/sculk/break4",
+    "pitch": 0.92,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:block/sculk/break5",
+    "pitch": 0.92,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:block/sculk/break6",
+    "pitch": 0.92,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:block/sculk/break7",
+    "pitch": 0.92,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:block/sculk/break8",
+    "pitch": 0.92,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:block/sculk/break9",
+    "pitch": 0.92,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:block/sculk/break10",
+    "pitch": 0.92,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:block/sculk/break11",
+    "pitch": 0.92,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:block/sculk/break12",
+    "pitch": 0.92,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:block/sculk/break13",
+    "pitch": 0.92,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:block/sculk/break14",
+    "pitch": 0.92,
+    "volume": 0.97,
+    "weight": 1
+   }
   ]
  },
  "entity.dreaming_colony.pulse": {
   "subtitle": "subtitles.theoreticalsciences.entity.dreaming_colony.pulse",
   "sounds": [
-   "theoreticalsciences:entity/dreaming_colony/pulse1",
-   "theoreticalsciences:entity/dreaming_colony/pulse2"
+   {
+    "name": "minecraft:mob/warden/heartbeat_1",
+    "pitch": 0.94,
+    "volume": 0.323,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/warden/heartbeat_2",
+    "pitch": 0.94,
+    "volume": 0.277,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/warden/heartbeat_3",
+    "pitch": 0.94,
+    "volume": 0.317,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/warden/heartbeat_4",
+    "pitch": 0.94,
+    "volume": 0.308,
+    "weight": 1
+   }
   ]
  },
  "entity.rust_mite.ambient": {
   "subtitle": "subtitles.theoreticalsciences.entity.rust_mite.ambient",
   "sounds": [
-   "theoreticalsciences:entity/rust_mite/ambient1",
-   "theoreticalsciences:entity/rust_mite/ambient2"
+   {
+    "name": "minecraft:mob/silverfish/step1",
+    "pitch": 0.98,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/silverfish/step2",
+    "pitch": 0.98,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/silverfish/step3",
+    "pitch": 0.98,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/silverfish/step4",
+    "pitch": 0.98,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/armadillo/roll1",
+    "pitch": 0.98,
+    "volume": 0.766,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/armadillo/roll2",
+    "pitch": 0.98,
+    "volume": 0.531,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/armadillo/roll3",
+    "pitch": 0.98,
+    "volume": 0.709,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/armadillo/roll4",
+    "pitch": 0.98,
+    "volume": 0.937,
+    "weight": 1
+   }
   ]
  },
  "entity.rust_mite.hurt": {
   "subtitle": "subtitles.theoreticalsciences.entity.rust_mite.hurt",
   "sounds": [
-   "theoreticalsciences:entity/rust_mite/hurt1",
-   "theoreticalsciences:entity/rust_mite/hurt2"
+   {
+    "name": "minecraft:mob/silverfish/hit1",
+    "pitch": 0.98,
+    "volume": 0.345,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/silverfish/hit2",
+    "pitch": 0.98,
+    "volume": 0.416,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/silverfish/hit3",
+    "pitch": 0.98,
+    "volume": 0.85,
+    "weight": 1
+   }
   ]
  },
  "entity.rust_mite.death": {
   "subtitle": "subtitles.theoreticalsciences.entity.rust_mite.death",
   "sounds": [
-   "theoreticalsciences:entity/rust_mite/death1"
+   {
+    "name": "minecraft:block/copper_grate/break1",
+    "pitch": 0.98,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:block/copper_grate/break2",
+    "pitch": 0.98,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:block/copper_grate/break3",
+    "pitch": 0.98,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:block/copper_grate/break4",
+    "pitch": 0.98,
+    "volume": 0.97,
+    "weight": 1
+   }
   ]
  },
  "entity.rust_mite.chew": {
   "subtitle": "subtitles.theoreticalsciences.entity.rust_mite.chew",
   "sounds": [
-   "theoreticalsciences:entity/rust_mite/chew1",
-   "theoreticalsciences:entity/rust_mite/chew2"
+   {
+    "name": "minecraft:mob/armadillo/eat1",
+    "pitch": 1.08,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/armadillo/eat2",
+    "pitch": 1.08,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/armadillo/eat3",
+    "pitch": 1.08,
+    "volume": 0.97,
+    "weight": 1
+   }
   ]
  },
  "machine.work.quantum": {
@@ -1983,17 +6655,22 @@
  "entity.choir_crystal.break": {
   "subtitle": "subtitles.theoreticalsciences.entity.choir_crystal.break",
   "sounds": [
-   "theoreticalsciences:entity/choir_crystal/break1",
-   "theoreticalsciences:entity/choir_crystal/break2",
-   "theoreticalsciences:entity/choir_crystal/break3"
-  ]
+   {
+    "name": "minecraft:block.amethyst_cluster.break",
+    "type": "event"
+   }
+  ],
+  "replace": true
  },
  "entity.choir_crystal.place": {
   "subtitle": "subtitles.theoreticalsciences.entity.choir_crystal.place",
   "sounds": [
-   "theoreticalsciences:entity/choir_crystal/place1",
-   "theoreticalsciences:entity/choir_crystal/place2"
-  ]
+   {
+    "name": "minecraft:block.amethyst_cluster.place",
+    "type": "event"
+   }
+  ],
+  "replace": true
  },
  "entity.choir_crystal.hit": {
   "subtitle": "subtitles.theoreticalsciences.entity.choir_crystal.hit",
@@ -2028,141 +6705,682 @@
  "entity.halo_lamb.ambient": {
   "subtitle": "subtitles.theoreticalsciences.entity.halo_lamb.ambient",
   "sounds": [
-   "theoreticalsciences:entity/halo_lamb/ambient1",
-   "theoreticalsciences:entity/halo_lamb/ambient2"
+   {
+    "name": "minecraft:mob/sheep/say1",
+    "pitch": 1.11,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/sheep/say2",
+    "pitch": 1.11,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/sheep/say3",
+    "pitch": 1.11,
+    "volume": 0.97,
+    "weight": 1
+   }
   ]
  },
  "entity.halo_lamb.hurt": {
   "subtitle": "subtitles.theoreticalsciences.entity.halo_lamb.hurt",
   "sounds": [
-   "theoreticalsciences:entity/halo_lamb/hurt1",
-   "theoreticalsciences:entity/halo_lamb/hurt2"
+   {
+    "name": "minecraft:mob/sheep/say1",
+    "pitch": 1.11,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/sheep/say2",
+    "pitch": 1.11,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/sheep/say3",
+    "pitch": 1.11,
+    "volume": 0.97,
+    "weight": 1
+   }
   ]
  },
  "entity.halo_lamb.death": {
   "subtitle": "subtitles.theoreticalsciences.entity.halo_lamb.death",
   "sounds": [
-   "theoreticalsciences:entity/halo_lamb/death1"
+   {
+    "name": "minecraft:mob/sheep/say1",
+    "pitch": 1.11,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/sheep/say2",
+    "pitch": 1.11,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/sheep/say3",
+    "pitch": 1.11,
+    "volume": 0.97,
+    "weight": 1
+   }
   ]
  },
  "entity.cherub.ambient": {
   "subtitle": "subtitles.theoreticalsciences.entity.cherub.ambient",
   "sounds": [
-   "theoreticalsciences:entity/cherub/ambient1",
-   "theoreticalsciences:entity/cherub/ambient2"
+   {
+    "name": "minecraft:mob/allay/idle_with_item1",
+    "pitch": 1.325,
+    "volume": 0.31,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/allay/idle_with_item2",
+    "pitch": 1.325,
+    "volume": 0.32,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/allay/idle_with_item3",
+    "pitch": 1.325,
+    "volume": 0.429,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/allay/idle_with_item4",
+    "pitch": 1.325,
+    "volume": 0.669,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/parrot/fly1",
+    "pitch": 1.06,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/parrot/fly2",
+    "pitch": 1.06,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/parrot/fly3",
+    "pitch": 1.06,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/parrot/fly4",
+    "pitch": 1.06,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/parrot/fly5",
+    "pitch": 1.06,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/parrot/fly6",
+    "pitch": 1.06,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/parrot/fly7",
+    "pitch": 1.06,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/parrot/fly8",
+    "pitch": 1.06,
+    "volume": 0.97,
+    "weight": 1
+   }
   ]
  },
  "entity.cherub.hurt": {
   "subtitle": "subtitles.theoreticalsciences.entity.cherub.hurt",
   "sounds": [
-   "theoreticalsciences:entity/cherub/hurt1",
-   "theoreticalsciences:entity/cherub/hurt2"
+   {
+    "name": "minecraft:mob/allay/hurt1",
+    "pitch": 1.35,
+    "volume": 0.501,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/allay/hurt2",
+    "pitch": 1.35,
+    "volume": 0.53,
+    "weight": 1
+   }
   ]
  },
  "entity.cherub.death": {
   "subtitle": "subtitles.theoreticalsciences.entity.cherub.death",
   "sounds": [
-   "theoreticalsciences:entity/cherub/death1"
+   {
+    "name": "minecraft:mob/allay/death1",
+    "pitch": 1.06,
+    "volume": 0.75,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/allay/death2",
+    "pitch": 1.06,
+    "volume": 0.656,
+    "weight": 1
+   }
   ]
  },
  "entity.choir_seraph.ambient": {
   "subtitle": "subtitles.theoreticalsciences.entity.choir_seraph.ambient",
   "sounds": [
-   "theoreticalsciences:entity/choir_seraph/ambient1",
-   "theoreticalsciences:entity/choir_seraph/ambient2"
+   {
+    "name": "minecraft:mob/allay/idle_without_item1",
+    "pitch": 0.95,
+    "volume": 0.396,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/allay/idle_without_item2",
+    "pitch": 0.95,
+    "volume": 0.327,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/allay/idle_without_item3",
+    "pitch": 0.95,
+    "volume": 0.361,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/allay/idle_without_item4",
+    "pitch": 0.95,
+    "volume": 0.289,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:block/amethyst/shimmer",
+    "pitch": 0.95,
+    "volume": 0.747,
+    "weight": 1
+   }
   ]
  },
  "entity.choir_seraph.hurt": {
   "subtitle": "subtitles.theoreticalsciences.entity.choir_seraph.hurt",
   "sounds": [
-   "theoreticalsciences:entity/choir_seraph/hurt1",
-   "theoreticalsciences:entity/choir_seraph/hurt2"
+   {
+    "name": "minecraft:mob/vex/hurt1",
+    "pitch": 0.95,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/vex/hurt2",
+    "pitch": 0.95,
+    "volume": 0.97,
+    "weight": 1
+   }
   ]
  },
  "entity.choir_seraph.death": {
   "subtitle": "subtitles.theoreticalsciences.entity.choir_seraph.death",
   "sounds": [
-   "theoreticalsciences:entity/choir_seraph/death1"
+   {
+    "name": "minecraft:mob/allay/death1",
+    "pitch": 0.95,
+    "volume": 0.75,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/allay/death2",
+    "pitch": 0.95,
+    "volume": 0.656,
+    "weight": 1
+   }
   ]
  },
  "entity.choir_seraph.sing": {
   "subtitle": "subtitles.theoreticalsciences.entity.choir_seraph.sing",
   "sounds": [
-   "theoreticalsciences:entity/choir_seraph/sing1",
-   "theoreticalsciences:entity/choir_seraph/sing2"
+   {
+    "name": "minecraft:mob/allay/idle_with_item1",
+    "pitch": 1.188,
+    "volume": 0.581,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/allay/idle_with_item2",
+    "pitch": 1.188,
+    "volume": 0.6,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/allay/idle_with_item3",
+    "pitch": 1.188,
+    "volume": 0.805,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/allay/idle_with_item4",
+    "pitch": 1.188,
+    "volume": 0.97,
+    "weight": 1
+   }
   ]
  },
  "entity.cloud_ray.ambient": {
   "subtitle": "subtitles.theoreticalsciences.entity.cloud_ray.ambient",
   "sounds": [
-   "theoreticalsciences:entity/cloud_ray/ambient1",
-   "theoreticalsciences:entity/cloud_ray/ambient2"
+   {
+    "name": "minecraft:mob/dolphin/idle_water1",
+    "pitch": 0.9,
+    "volume": 0.832,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/dolphin/idle_water2",
+    "pitch": 0.9,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/dolphin/idle_water3",
+    "pitch": 0.9,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/dolphin/idle_water4",
+    "pitch": 0.9,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/dolphin/idle_water5",
+    "pitch": 0.9,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/dolphin/idle_water6",
+    "pitch": 0.9,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/dolphin/idle_water7",
+    "pitch": 0.9,
+    "volume": 0.312,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/dolphin/idle_water8",
+    "pitch": 0.9,
+    "volume": 0.28,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/dolphin/idle_water9",
+    "pitch": 0.9,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/dolphin/idle_water10",
+    "pitch": 0.9,
+    "volume": 0.747,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/dolphin/play1",
+    "pitch": 0.9,
+    "volume": 0.764,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/dolphin/play2",
+    "pitch": 0.9,
+    "volume": 0.514,
+    "weight": 1
+   }
   ]
  },
  "entity.cloud_ray.hurt": {
   "subtitle": "subtitles.theoreticalsciences.entity.cloud_ray.hurt",
   "sounds": [
-   "theoreticalsciences:entity/cloud_ray/hurt1",
-   "theoreticalsciences:entity/cloud_ray/hurt2"
+   {
+    "name": "minecraft:mob/dolphin/hurt1",
+    "pitch": 0.9,
+    "volume": 0.575,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/dolphin/hurt2",
+    "pitch": 0.9,
+    "volume": 0.792,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/dolphin/hurt3",
+    "pitch": 0.9,
+    "volume": 0.443,
+    "weight": 1
+   }
   ]
  },
  "entity.cloud_ray.death": {
   "subtitle": "subtitles.theoreticalsciences.entity.cloud_ray.death",
   "sounds": [
-   "theoreticalsciences:entity/cloud_ray/death1"
+   {
+    "name": "minecraft:mob/dolphin/death1",
+    "pitch": 0.9,
+    "volume": 0.576,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/dolphin/death2",
+    "pitch": 0.9,
+    "volume": 0.694,
+    "weight": 1
+   }
   ]
  },
  "entity.dweller.ambient": {
   "subtitle": "subtitles.theoreticalsciences.entity.dweller.ambient",
   "sounds": [
-   "theoreticalsciences:entity/dweller/ambient1",
-   "theoreticalsciences:entity/dweller/ambient2"
+   {
+    "name": "minecraft:mob/villager/idle1",
+    "pitch": 0.97,
+    "volume": 0.902,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/villager/idle2",
+    "pitch": 0.97,
+    "volume": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/villager/idle3",
+    "pitch": 0.97,
+    "volume": 0.834,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/villager/yes1",
+    "pitch": 0.97,
+    "volume": 0.441,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/villager/yes2",
+    "pitch": 0.97,
+    "volume": 0.716,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/villager/yes3",
+    "pitch": 0.97,
+    "volume": 0.97,
+    "weight": 1
+   }
   ]
  },
  "entity.dweller.hurt": {
   "subtitle": "subtitles.theoreticalsciences.entity.dweller.hurt",
   "sounds": [
-   "theoreticalsciences:entity/dweller/hurt1",
-   "theoreticalsciences:entity/dweller/hurt2"
+   {
+    "name": "minecraft:mob/villager/hit1",
+    "pitch": 0.97,
+    "volume": 0.477,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/villager/hit2",
+    "pitch": 0.97,
+    "volume": 0.439,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/villager/hit3",
+    "pitch": 0.97,
+    "volume": 0.366,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/villager/hit4",
+    "pitch": 0.97,
+    "volume": 0.404,
+    "weight": 1
+   }
   ]
  },
  "entity.dweller.death": {
   "subtitle": "subtitles.theoreticalsciences.entity.dweller.death",
   "sounds": [
-   "theoreticalsciences:entity/dweller/death1"
+   {
+    "name": "minecraft:mob/villager/death",
+    "pitch": 0.97,
+    "volume": 0.625,
+    "weight": 1
+   }
   ]
  },
  "entity.threshold_warden.ambient": {
   "subtitle": "subtitles.theoreticalsciences.entity.threshold_warden.ambient",
   "sounds": [
-   "theoreticalsciences:entity/threshold_warden/ambient1",
-   "theoreticalsciences:entity/threshold_warden/ambient2"
+   {
+    "name": "minecraft:mob/warden/ambient_1",
+    "pitch": 0.89,
+    "volume": 0.451,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/warden/ambient_2",
+    "pitch": 0.89,
+    "volume": 0.403,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/warden/ambient_3",
+    "pitch": 0.89,
+    "volume": 0.308,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/warden/ambient_4",
+    "pitch": 0.89,
+    "volume": 0.602,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/warden/ambient_5",
+    "pitch": 0.89,
+    "volume": 0.402,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/warden/ambient_6",
+    "pitch": 0.89,
+    "volume": 0.43,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/warden/ambient_7",
+    "pitch": 0.89,
+    "volume": 0.408,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/warden/ambient_8",
+    "pitch": 0.89,
+    "volume": 0.363,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/warden/ambient_9",
+    "pitch": 0.89,
+    "volume": 0.493,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/warden/ambient_10",
+    "pitch": 0.89,
+    "volume": 0.462,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/warden/ambient_11",
+    "pitch": 0.89,
+    "volume": 0.352,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/warden/ambient_12",
+    "pitch": 0.89,
+    "volume": 0.427,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/warden/listening_1",
+    "pitch": 0.89,
+    "volume": 0.443,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/warden/listening_2",
+    "pitch": 0.89,
+    "volume": 0.506,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/warden/listening_3",
+    "pitch": 0.89,
+    "volume": 0.428,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/warden/listening_4",
+    "pitch": 0.89,
+    "volume": 0.424,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/warden/listening_5",
+    "pitch": 0.89,
+    "volume": 0.515,
+    "weight": 1
+   }
   ]
  },
  "entity.threshold_warden.hurt": {
   "subtitle": "subtitles.theoreticalsciences.entity.threshold_warden.hurt",
   "sounds": [
-   "theoreticalsciences:entity/threshold_warden/hurt1",
-   "theoreticalsciences:entity/threshold_warden/hurt2"
+   {
+    "name": "minecraft:mob/irongolem/hit1",
+    "pitch": 0.89,
+    "volume": 0.549,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/irongolem/hit2",
+    "pitch": 0.89,
+    "volume": 0.549,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/irongolem/hit3",
+    "pitch": 0.89,
+    "volume": 0.488,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/irongolem/hit4",
+    "pitch": 0.89,
+    "volume": 0.679,
+    "weight": 1
+   }
   ]
  },
  "entity.threshold_warden.death": {
   "subtitle": "subtitles.theoreticalsciences.entity.threshold_warden.death",
   "sounds": [
-   "theoreticalsciences:entity/threshold_warden/death1"
+   {
+    "name": "minecraft:mob/warden/death_1",
+    "pitch": 0.89,
+    "volume": 0.899,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/warden/death_2",
+    "pitch": 0.89,
+    "volume": 0.97,
+    "weight": 1
+   }
   ]
  },
  "entity.threshold_warden.wake": {
   "subtitle": "subtitles.theoreticalsciences.entity.threshold_warden.wake",
   "sounds": [
-   "theoreticalsciences:entity/threshold_warden/wake1"
+   {
+    "name": "minecraft:mob/warden/roar_1",
+    "pitch": 0.88,
+    "volume": 0.496,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/warden/roar_2",
+    "pitch": 0.88,
+    "volume": 0.52,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/warden/roar_3",
+    "pitch": 0.88,
+    "volume": 0.508,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/warden/roar_4",
+    "pitch": 0.88,
+    "volume": 0.484,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/warden/roar_5",
+    "pitch": 0.88,
+    "volume": 0.518,
+    "weight": 1
+   }
   ]
  },
  "entity.threshold_warden.strike": {
   "subtitle": "subtitles.theoreticalsciences.entity.threshold_warden.strike",
   "sounds": [
-   "theoreticalsciences:entity/threshold_warden/strike1",
-   "theoreticalsciences:entity/threshold_warden/strike2"
+   {
+    "name": "minecraft:mob/warden/attack_impact_1",
+    "pitch": 0.92,
+    "volume": 0.483,
+    "weight": 1
+   },
+   {
+    "name": "minecraft:mob/warden/attack_impact_2",
+    "pitch": 0.92,
+    "volume": 0.352,
+    "weight": 1
+   }
   ]
  },
  "music_disc.homecoming": {

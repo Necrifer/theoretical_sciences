@@ -3,23 +3,34 @@
   "controller": "C",
   "layers": [
     [
-      " PMCMP ",
+      "  PCP  ",
+      "  MMM  ",
       "MMMMMMM",
       "MMMMMMM",
       "MMMMMMM",
       "MMMMMMM",
       "MMMMMMM",
-      "MMMMMMM",
-      "MMMMMMM",
-      "MMMMMMM"
+      "M MMM M",
+      "  MMM  "
+    ],
+    [
+      "       ",
+      "  M M  ",
+      " MKKKM ",
+      "KKKKKKK",
+      "MKKKKKM",
+      "KKKKKKK",
+      " MKKKM ",
+      "K M M K",
+      "       "
     ],
     [
       "       ",
       "       ",
       "  KKK  ",
-      " KKKKK ",
-      " KKKKK ",
-      " KKKKK ",
+      "KKK KKK",
+      " K   K ",
+      "KKK KKK",
       "  KKK  ",
       "K     K",
       "       "
@@ -28,9 +39,9 @@
       "       ",
       "       ",
       "  KKK  ",
-      " KK KK ",
+      "KKK KKK",
       " K   K ",
-      " KK KK ",
+      "KKK KKK",
       "  KKK  ",
       "K     K",
       "       "
@@ -39,20 +50,9 @@
       "       ",
       "       ",
       "  KKK  ",
-      " KK KK ",
+      "KKK KKK",
       " K   K ",
-      " KK KK ",
-      "  KKK  ",
-      "K     K",
-      "       "
-    ],
-    [
-      "       ",
-      "       ",
-      "  KKK  ",
-      " KK KK ",
-      " K   K ",
-      " KK KK ",
+      "KKK KKK",
       "  KKK  ",
       "       ",
       "       "
@@ -61,9 +61,31 @@
       "       ",
       "       ",
       "  KKK  ",
-      " KK KK ",
+      "KKK KKK",
       " K   K ",
-      " KK KK ",
+      "KKK KKK",
+      "  KKK  ",
+      "       ",
+      "       "
+    ],
+    [
+      "       ",
+      "       ",
+      " MKKKM ",
+      "KKK KKK",
+      "MK   KM",
+      "KKK KKK",
+      " MKKKM ",
+      "       ",
+      "       "
+    ],
+    [
+      "       ",
+      "       ",
+      "  KKK  ",
+      "KKK KKK",
+      " K   K ",
+      "KKK KKK",
       "  KKK  ",
       "       ",
       "       "
@@ -72,9 +94,9 @@
       "       ",
       "       ",
       "  KKK  ",
-      " KK KK ",
+      "KKK KKK",
       " K   K ",
-      " KK KK ",
+      "KKK KKK",
       "  KKK  ",
       "       ",
       "       "
@@ -83,9 +105,9 @@
       "       ",
       "       ",
       "  KKK  ",
-      " KK KK ",
+      "KKK KKK",
       " K   K ",
-      " KK KK ",
+      "KKK KKK",
       "  KKK  ",
       "       ",
       "       "
@@ -94,31 +116,9 @@
       "       ",
       "       ",
       "  KKK  ",
-      " KK KK ",
+      "KKK KKK",
       " K   K ",
-      " KK KK ",
-      "  KKK  ",
-      "       ",
-      "       "
-    ],
-    [
-      "       ",
-      "       ",
-      "  KKK  ",
-      " KK KK ",
-      " K   K ",
-      " KK KK ",
-      "  KKK  ",
-      "       ",
-      "       "
-    ],
-    [
-      "       ",
-      "       ",
-      "  KKK  ",
-      " KK KK ",
-      " K   K ",
-      " KK KK ",
+      "KKK KKK",
       "  KKK  ",
       "       ",
       "       "
@@ -131,6 +131,39 @@
       " KKSKK ",
       " KKKKK ",
       "  KKK  ",
+      "       ",
+      "       "
+    ],
+    [
+      "       ",
+      "       ",
+      "       ",
+      " K   K ",
+      "       ",
+      " K   K ",
+      "       ",
+      "       ",
+      "       "
+    ],
+    [
+      "       ",
+      "       ",
+      "       ",
+      " KK KK ",
+      "       ",
+      " KK KK ",
+      "       ",
+      "       ",
+      "       "
+    ],
+    [
+      "       ",
+      "       ",
+      "       ",
+      "  KKK  ",
+      "       ",
+      "  KKK  ",
+      "       ",
       "       ",
       "       "
     ]
@@ -163,6 +196,522 @@
       "chars": "S",
       "color": "#A0E0FF",
       "hot": "#FFFFFF"
+    },
+    {
+      "type": "process_model",
+      "machine": "helium_liquefier",
+      "height": 15,
+      "period": 6,
+      "mounts": {
+        "15": [
+          [
+            "condenser",
+            2,
+            13,
+            3,
+            0,
+            -1,
+            0,
+            0.46,
+            1,
+            false,
+            "cold_box_casing"
+          ],
+          [
+            "condenser",
+            6,
+            1,
+            7,
+            0,
+            0,
+            -1,
+            0.46,
+            1,
+            false,
+            "cold_box_casing"
+          ]
+        ]
+      },
+      "family": 1,
+      "palette": 1,
+      "skin": {
+        "frame": "cold_box_casing",
+        "detail": "cold_box_casing",
+        "anchors": {
+          "cold_box_casing": "cold_box_casing"
+        }
+      },
+      "scene": 42
     }
+  ],
+  "legacy": [
+    [
+      [
+        " PMCMP ",
+        "MMMMMMM",
+        "MMMMMMM",
+        "MMMMMMM",
+        "MMMMMMM",
+        "MMMMMMM",
+        "MMMMMMM",
+        "MMMMMMM",
+        "MMMMMMM"
+      ],
+      [
+        "M M M M",
+        "MMM MMM",
+        "MMKKKMM",
+        "KKKKKKK",
+        "MKKKKKM",
+        "KKKKKKK",
+        "MMKKKMM",
+        "KMM MMK",
+        "MMM MMM"
+      ],
+      [
+        "MM   MM",
+        "MM   MM",
+        "  KKK  ",
+        "KKK KKK",
+        " K   K ",
+        "KKK KKK",
+        "  KKK  ",
+        "KM   MK",
+        "MM   MM"
+      ],
+      [
+        "MM   MM",
+        "MM   MM",
+        "  KKK  ",
+        "KKK KKK",
+        " K   K ",
+        "KKK KKK",
+        "  KKK  ",
+        "KM   MK",
+        "MM   MM"
+      ],
+      [
+        "M     M",
+        "M     M",
+        "  KKK  ",
+        "KKK KKK",
+        " K   K ",
+        "KKK KKK",
+        "  KKK  ",
+        "M     M",
+        "M     M"
+      ],
+      [
+        "M     M",
+        "M     M",
+        "  KKK  ",
+        "KKK KKK",
+        " K   K ",
+        "KKK KKK",
+        "  KKK  ",
+        "M     M",
+        "M     M"
+      ],
+      [
+        "M     M",
+        "MM   MM",
+        "MMKKKMM",
+        "KKK KKK",
+        "MK   KM",
+        "KKK KKK",
+        "MMKKKMM",
+        "MM   MM",
+        "M     M"
+      ],
+      [
+        "M     M",
+        "M     M",
+        "  KKK  ",
+        "KKK KKK",
+        " K   K ",
+        "KKK KKK",
+        "  KKK  ",
+        "M     M",
+        "M     M"
+      ],
+      [
+        "M     M",
+        "M     M",
+        "  KKK  ",
+        "KKK KKK",
+        " K   K ",
+        "KKK KKK",
+        "  KKK  ",
+        "M     M",
+        "M     M"
+      ],
+      [
+        "MM   MM",
+        "MM   MM",
+        "  KKK  ",
+        "KKK KKK",
+        " K   K ",
+        "KKK KKK",
+        "  KKK  ",
+        "MM   MM",
+        "MM   MM"
+      ],
+      [
+        "MM   MM",
+        "MM   MM",
+        "  KKK  ",
+        "KKK KKK",
+        " K   K ",
+        "KKK KKK",
+        "  KKK  ",
+        "MM   MM",
+        "MM   MM"
+      ],
+      [
+        "MMM MMM",
+        "MMM MMM",
+        "  KKK  ",
+        " KKKKK ",
+        " KKSKK ",
+        " KKKKK ",
+        "  KKK  ",
+        "MMM MMM",
+        "MMM MMM"
+      ],
+      [
+        " MMMMM ",
+        " MMMMM ",
+        "       ",
+        " K   K ",
+        "       ",
+        " K   K ",
+        "       ",
+        " MMMMM ",
+        " MMMMM "
+      ],
+      [
+        " MMMMM ",
+        " MMMMM ",
+        "       ",
+        " KK KK ",
+        "       ",
+        " KK KK ",
+        "       ",
+        " MMMMM ",
+        " MMMMM "
+      ],
+      [
+        "  MMM  ",
+        "  MMM  ",
+        "       ",
+        "  KKK  ",
+        "       ",
+        "  KKK  ",
+        "       ",
+        "  MMM  ",
+        "  MMM  "
+      ]
+    ],
+    [
+      [
+        " PMCMP ",
+        "MMMMMMM",
+        "MMMMMMM",
+        "MMMMMMM",
+        "MMMMMMM",
+        "MMMMMMM",
+        "MMMMMMM",
+        "MMMMMMM",
+        "MMMMMMM"
+      ],
+      [
+        "       ",
+        "       ",
+        "  KKK  ",
+        "KKKKKKK",
+        " KKKKK ",
+        "KKKKKKK",
+        "  KKK  ",
+        "K     K",
+        "       "
+      ],
+      [
+        "       ",
+        "       ",
+        "  KKK  ",
+        "KKK KKK",
+        " K   K ",
+        "KKK KKK",
+        "  KKK  ",
+        "K     K",
+        "       "
+      ],
+      [
+        "       ",
+        "       ",
+        "  KKK  ",
+        "KKK KKK",
+        " K   K ",
+        "KKK KKK",
+        "  KKK  ",
+        "K     K",
+        "       "
+      ],
+      [
+        "       ",
+        "       ",
+        "  KKK  ",
+        "KKK KKK",
+        " K   K ",
+        "KKK KKK",
+        "  KKK  ",
+        "       ",
+        "       "
+      ],
+      [
+        "       ",
+        "       ",
+        "  KKK  ",
+        "KKK KKK",
+        " K   K ",
+        "KKK KKK",
+        "  KKK  ",
+        "       ",
+        "       "
+      ],
+      [
+        "       ",
+        "       ",
+        "  KKK  ",
+        "KKK KKK",
+        " K   K ",
+        "KKK KKK",
+        "  KKK  ",
+        "       ",
+        "       "
+      ],
+      [
+        "       ",
+        "       ",
+        "  KKK  ",
+        "KKK KKK",
+        " K   K ",
+        "KKK KKK",
+        "  KKK  ",
+        "       ",
+        "       "
+      ],
+      [
+        "       ",
+        "       ",
+        "  KKK  ",
+        "KKK KKK",
+        " K   K ",
+        "KKK KKK",
+        "  KKK  ",
+        "       ",
+        "       "
+      ],
+      [
+        "       ",
+        "       ",
+        "  KKK  ",
+        "KKK KKK",
+        " K   K ",
+        "KKK KKK",
+        "  KKK  ",
+        "       ",
+        "       "
+      ],
+      [
+        "       ",
+        "       ",
+        "  KKK  ",
+        "KKK KKK",
+        " K   K ",
+        "KKK KKK",
+        "  KKK  ",
+        "       ",
+        "       "
+      ],
+      [
+        "       ",
+        "       ",
+        "  KKK  ",
+        " KKKKK ",
+        " KKSKK ",
+        " KKKKK ",
+        "  KKK  ",
+        "       ",
+        "       "
+      ],
+      [
+        "       ",
+        "       ",
+        "       ",
+        " K   K ",
+        "       ",
+        " K   K ",
+        "       ",
+        "       ",
+        "       "
+      ],
+      [
+        "       ",
+        "       ",
+        "       ",
+        " KK KK ",
+        "       ",
+        " KK KK ",
+        "       ",
+        "       ",
+        "       "
+      ],
+      [
+        "       ",
+        "       ",
+        "       ",
+        "  KKK  ",
+        "       ",
+        "  KKK  ",
+        "       ",
+        "       ",
+        "       "
+      ]
+    ],
+    [
+      [
+        " PMCMP ",
+        "MMMMMMM",
+        "MMMMMMM",
+        "MMMMMMM",
+        "MMMMMMM",
+        "MMMMMMM",
+        "MMMMMMM",
+        "MMMMMMM",
+        "MMMMMMM"
+      ],
+      [
+        "       ",
+        "       ",
+        "  KKK  ",
+        " KKKKK ",
+        " KKKKK ",
+        " KKKKK ",
+        "  KKK  ",
+        "K     K",
+        "       "
+      ],
+      [
+        "       ",
+        "       ",
+        "  KKK  ",
+        " KK KK ",
+        " K   K ",
+        " KK KK ",
+        "  KKK  ",
+        "K     K",
+        "       "
+      ],
+      [
+        "       ",
+        "       ",
+        "  KKK  ",
+        " KK KK ",
+        " K   K ",
+        " KK KK ",
+        "  KKK  ",
+        "K     K",
+        "       "
+      ],
+      [
+        "       ",
+        "       ",
+        "  KKK  ",
+        " KK KK ",
+        " K   K ",
+        " KK KK ",
+        "  KKK  ",
+        "       ",
+        "       "
+      ],
+      [
+        "       ",
+        "       ",
+        "  KKK  ",
+        " KK KK ",
+        " K   K ",
+        " KK KK ",
+        "  KKK  ",
+        "       ",
+        "       "
+      ],
+      [
+        "       ",
+        "       ",
+        "  KKK  ",
+        " KK KK ",
+        " K   K ",
+        " KK KK ",
+        "  KKK  ",
+        "       ",
+        "       "
+      ],
+      [
+        "       ",
+        "       ",
+        "  KKK  ",
+        " KK KK ",
+        " K   K ",
+        " KK KK ",
+        "  KKK  ",
+        "       ",
+        "       "
+      ],
+      [
+        "       ",
+        "       ",
+        "  KKK  ",
+        " KK KK ",
+        " K   K ",
+        " KK KK ",
+        "  KKK  ",
+        "       ",
+        "       "
+      ],
+      [
+        "       ",
+        "       ",
+        "  KKK  ",
+        " KK KK ",
+        " K   K ",
+        " KK KK ",
+        "  KKK  ",
+        "       ",
+        "       "
+      ],
+      [
+        "       ",
+        "       ",
+        "  KKK  ",
+        " KK KK ",
+        " K   K ",
+        " KK KK ",
+        "  KKK  ",
+        "       ",
+        "       "
+      ],
+      [
+        "       ",
+        "       ",
+        "  KKK  ",
+        " KKKKK ",
+        " KKSKK ",
+        " KKKKK ",
+        "  KKK  ",
+        "       ",
+        "       "
+      ]
+    ]
   ]
 }

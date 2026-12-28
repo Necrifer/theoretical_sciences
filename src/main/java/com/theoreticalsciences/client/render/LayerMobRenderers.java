@@ -1,178 +1,235 @@
+// 1.4.3: recovered from the released 1.4.3 jar, because the source of the artwork pass (V2 to V37) was lost.
+// It was turned back into Java by a decompiler, so its comments are gone and local names are placeholders (var1, var2...).
 package com.theoreticalsciences.client.render;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
+import com.mojang.blaze3d.vertex.PoseStack.Pose;
 import com.mojang.math.Axis;
-import com.theoreticalsciences.math.LayerMobs;
+import com.theoreticalsciences.math.LayerMobs.FourierWisp;
+import com.theoreticalsciences.math.LayerMobs.ParadoxShade;
+import com.theoreticalsciences.math.LayerMobs.Tessellate;
+import java.util.Objects;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.entity.EntityRenderer;
-import net.minecraft.client.renderer.entity.EntityRendererProvider;
+import net.minecraft.client.renderer.entity.EntityRendererProvider.Context;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.LivingEntity;
 
-import static com.theoreticalsciences.client.render.MathMobRenderers.cbox;
-
-/** 1.2.0: procedural models for the creatures of the Platonic Realm's new layers. */
 public final class LayerMobRenderers {
-    private static final int FULL = 0xF000F0, NO = OverlayTexture.NO_OVERLAY;
-    static final int[] PALE = {0xFFF6F4EE, 0xFFC8C4BC}, DARK = {0xFF2A2A30, 0xFF0C0C10}, TILE = {0xFF5A90C0, 0xFF203858},
-            TILE_EDGE = {0xFFA0E0FF, 0xFF5090C0}, GLOW = {0xFFB0FFE0, 0xFF60E0A0};
+    private static final int FULL = 15728880;
+    private static final int NO = OverlayTexture.NO_OVERLAY;
+    static final int[] PALE = new int[]{-592658, -3619652};
+    static final int[] DARK = new int[]{-14013904, -15987696};
+    static final int[] TILE = new int[]{-10841920, -14665640};
+    static final int[] TILE_EDGE = new int[]{-6233857, -11497280};
+    static final int[] GLOW = new int[]{-5177376, -10428256};
+
+    static void shade(
+        PoseStack var0,
+        VertexConsumer var1,
+        VertexConsumer var2,
+        VertexConsumer var3,
+        float var4,
+        float var5,
+        float var6,
+        boolean var7,
+        float var8,
+        int var9,
+        int var10
+    ) {
+        var0.pushPose();
+        var0.scale(0.0625F, 0.0625F, 0.0625F);
+        var0.mulPose(Axis.YP.rotation((float) Math.PI));
+        Rig14 var11 = new Rig14(var0, var7 ? var1 : var2, var3, var2, var9, var10, var4, var5, var6);
+        var11.opacity = 1.0F;
+        var11.shade(var7, (double)var8);
+        var0.popPose();
+    }
+
+    static void tessellate(PoseStack var0, VertexConsumer var1, VertexConsumer var2, float var3, float var4, float var5, float var6, int var7, int var8) {
+        var0.translate(0.0F, 0.55F * var6, 0.0F);
+        var0.scale(var6, var6, var6);
+        var0.mulPose(Axis.XP.rotation(var4 * 0.6F));
+        var0.mulPose(Axis.YP.rotation(var3 * 0.02F));
+        heptagon(var0, var1, var2, 0.34F, 0.08F, var7, var8);
+
+        for (int var9 = 0; var9 < 7; var9++) {
+            float var10 = (float)var9 * (float) (Math.PI * 2) / 7.0F;
+            var0.pushPose();
+            var0.mulPose(Axis.YP.rotation(var10));
+            var0.translate(0.5F, 0.0F, 0.0F);
+            var0.mulPose(Axis.ZP.rotation(0.9F + 0.08F * Mth.sin(var3 * 0.1F + (float)var9)));
+            heptagon(var0, var1, var2, 0.22F, 0.06F, var7, var8);
+            var0.popPose();
+        }
+    }
+
+    static void heptagon(PoseStack var0, VertexConsumer var1, VertexConsumer var2, float var3, float var4, int var5, int var6) {
+        Pose var7 = var0.last();
+
+        for (int var8 = 0; var8 < 7; var8++) {
+            float var9 = (float)var8 * (float) (Math.PI * 2) / 7.0F;
+            float var10 = (float)(var8 + 1) * (float) (Math.PI * 2) / 7.0F;
+            float var11 = Mth.cos(var9) * var3;
+            float var12 = Mth.sin(var9) * var3;
+            float var13 = Mth.cos(var10) * var3;
+            float var14 = Mth.sin(var10) * var3;
+            q(var7, var1, 0.0F, var4, 0.0F, var13, var4, var14, var11, var4, var12, 0.0F, var4, 0.0F, 0.0F, 1.0F, 0.0F, TILE[0], 1.0F, var5, var6);
+            q(var7, var1, 0.0F, -var4, 0.0F, var11, -var4, var12, var13, -var4, var14, 0.0F, -var4, 0.0F, 0.0F, -1.0F, 0.0F, TILE[1], 0.6F, var5, var6);
+            float var15 = Mth.cos((var9 + var10) / 2.0F);
+            float var16 = Mth.sin((var9 + var10) / 2.0F);
+            q(
+                var7,
+                var2,
+                var11,
+                var4,
+                var12,
+                var13,
+                var4,
+                var14,
+                var13,
+                -var4,
+                var14,
+                var11,
+                -var4,
+                var12,
+                var15,
+                0.0F,
+                var16,
+                TILE_EDGE[0],
+                1.0F,
+                15728880,
+                NO
+            );
+        }
+    }
+
+    private static void q(
+        Pose var0,
+        VertexConsumer var1,
+        float var2,
+        float var3,
+        float var4,
+        float var5,
+        float var6,
+        float var7,
+        float var8,
+        float var9,
+        float var10,
+        float var11,
+        float var12,
+        float var13,
+        float var14,
+        float var15,
+        float var16,
+        int var17,
+        float var18,
+        int var19,
+        int var20
+    ) {
+        float var21 = (float)(var17 >> 16 & 0xFF) / 255.0F * var18;
+        float var22 = (float)(var17 >> 8 & 0xFF) / 255.0F * var18;
+        float var23 = (float)(var17 & 0xFF) / 255.0F * var18;
+        float var24 = (float)(var17 >>> 24 & 0xFF) / 255.0F;
+        var1.addVertex(var0, var2, var3, var4)
+            .setColor(var21, var22, var23, var24)
+            .setUv(0.0F, 0.0F)
+            .setOverlay(var20)
+            .setLight(var19)
+            .setNormal(var0, var14, var15, var16);
+        var1.addVertex(var0, var5, var6, var7)
+            .setColor(var21, var22, var23, var24)
+            .setUv(0.0F, 0.0F)
+            .setOverlay(var20)
+            .setLight(var19)
+            .setNormal(var0, var14, var15, var16);
+        var1.addVertex(var0, var8, var9, var10)
+            .setColor(var21, var22, var23, var24)
+            .setUv(0.0F, 0.0F)
+            .setOverlay(var20)
+            .setLight(var19)
+            .setNormal(var0, var14, var15, var16);
+        var1.addVertex(var0, var11, var12, var13)
+            .setColor(var21, var22, var23, var24)
+            .setUv(0.0F, 0.0F)
+            .setOverlay(var20)
+            .setLight(var19)
+            .setNormal(var0, var14, var15, var16);
+    }
+
+    static void wisp(PoseStack var0, VertexConsumer var1, VertexConsumer var2, float var3, int var4) {
+        var0.pushPose();
+        var0.scale(0.0625F, 0.0625F, 0.0625F);
+        var0.mulPose(Axis.YP.rotation((float) Math.PI));
+        Rig14 var5 = new Rig14(var0, var1, var2, var1, var4, OverlayTexture.NO_OVERLAY, var3, 0.0F, 0.0F);
+        var5.opacity = 1.0F;
+        var5.fourier();
+        var0.popPose();
+    }
+
+    private LayerMobRenderers() {
+    }
 
     public static class Mob<T extends LivingEntity> extends EntityRenderer<T> {
-        public Mob(EntityRendererProvider.Context ctx) {
-            super(ctx);
+        public Mob(Context var1) {
+            super(var1);
             this.shadowRadius = 0.4F;
         }
 
-        @Override
-        public void render(T e, float yaw, float partial, PoseStack ps, MultiBufferSource buf, int light) {
-            String id = BuiltInRegistries.ENTITY_TYPE.getKey(e.getType()).getPath();
-            float t = e.tickCount + partial;
-            int ov = OverlayTexture.pack(0, e.hurtTime > 0);
-            VertexConsumer solid = SafeBuffer.of(buf, RenderType.entitySolid(QHEntityRenderers.WHITE));
-            VertexConsumer trans = SafeBuffer.of(buf, RenderType.entityTranslucent(QHEntityRenderers.WHITE));
-            VertexConsumer glow = SafeBuffer.of(buf, RenderType.eyes(QHEntityRenderers.WHITE));
-            float limb = e.walkAnimation.position(partial), amt = Math.min(1F, e.walkAnimation.speed(partial));
-            ps.pushPose();
-            ps.mulPose(Axis.YP.rotationDegrees(180F - Mth.rotLerp(partial, e.yBodyRotO, e.yBodyRot)));
-            if (!DeathAnim.apply(ps, e, partial, id)) {
-                ps.popPose();
-                super.render(e, yaw, partial, ps, buf, light);
-                return;
+        public void render(T var1, float var2, float var3, PoseStack var4, MultiBufferSource var5, int var6) {
+            String var7 = BuiltInRegistries.ENTITY_TYPE.getKey(var1.getType()).getPath();
+            float var8 = (float)((LivingEntity)var1).tickCount + var3;
+            int var9 = OverlayTexture.pack(0.0F, ((LivingEntity)var1).hurtTime > 0);
+            byte var12 = -1;
+            switch (var7.hashCode()) {
+                case 1347995550:
+                    if (var7.equals("tessellate")) {
+                        var12 = 0;
+                    }
+                default:
+                    ResourceLocation var10 = switch (var12) {
+                        case 0 -> QHEntityRenderers.WHITE;
+                        default -> Skin14.mob(var7, "layermob");
+                    };
+                    VertexConsumer var11 = SafeBuffer.of(var5, RenderType.entitySolid(var10));
+                    VertexConsumer var21 = SafeBuffer.of(var5, RenderType.entityTranslucent(var10));
+                    VertexConsumer var13 = SafeBuffer.of(var5, RenderType.eyes(var10));
+                    float var14 = ((LivingEntity)var1).walkAnimation.position(var3);
+                    float var15 = Math.min(1.0F, ((LivingEntity)var1).walkAnimation.speed(var3));
+                    var4.pushPose();
+                    var4.mulPose(Axis.YP.rotationDegrees(180.0F - Mth.rotLerp(var3, ((LivingEntity)var1).yBodyRotO, ((LivingEntity)var1).yBodyRot)));
+                    if (!DeathAnim.apply(var4, (LivingEntity)var1, var3, var7)) {
+                        var4.popPose();
+                        super.render((T)var1, var2, var3, var4, var5, var6);
+                    } else {
+                        Objects.requireNonNull(var1);
+                        switch (var1) {
+                            case ParadoxShade var18:
+                                LayerMobRenderers.shade(var4, var11, var21, var13, var8, var14, var15, var18.isTrue(), var18.flipping(var3), var6, var9);
+                                break;
+                            case Tessellate var19:
+                                LayerMobRenderers.tessellate(var4, var11, var13, var8, var14, var15, var19.scale(), var6, var9);
+                                break;
+                            case FourierWisp var20:
+                                LayerMobRenderers.wisp(var4, var21, var13, var8, var6);
+                                break;
+                            default:
+                                break;
+                        }
+
+                        var4.popPose();
+                        super.render((T)var1, var2, var3, var4, var5, var6);
+                    }
             }
-            switch (e) {
-                case LayerMobs.ParadoxShade s -> shade(ps, solid, trans, glow, t, limb, amt, s.isTrue(), s.flipping(partial), light, ov);
-                case LayerMobs.Tessellate s -> tessellate(ps, solid, glow, t, limb, amt, s.scale(), light, ov);
-                case LayerMobs.FourierWisp w -> wisp(ps, trans, glow, t, light);
-                default -> {}
-            }
-            ps.popPose();
-            super.render(e, yaw, partial, ps, buf, light);
         }
 
-        @Override
-        public ResourceLocation getTextureLocation(T e) {
+        public ResourceLocation getTextureLocation(T var1) {
             return QHEntityRenderers.WHITE;
         }
     }
-
-    /**
-     * The Paradox Shade: a tall hooded figure, one side pale and one dark. True, it is solid, pale side forward, the dark
-     * half a thin seam down its back; false, it is a dark see-through outline with a pale glowing edge. Each time it
-     * changes it turns about, as if the statement had been turned over.
-     */
-    static void shade(PoseStack ps, VertexConsumer solid, VertexConsumer trans, VertexConsumer glow, float t, float limb, float amt,
-                      boolean isTrue, float flip, int light, int ov) {
-        ps.translate(0, 0.05F * Mth.sin(t * 0.08F), 0);
-        ps.mulPose(Axis.YP.rotation(Mth.PI * (1 - MathMobRenderers.smooth(flip))));          // turning over
-        float sway = 0.25F * amt * Mth.sin(limb * 0.7F);
-        VertexConsumer body = isTrue ? solid : trans;
-        int[] front = isTrue ? PALE : new int[]{0x60202028, 0x40101014};
-        int[] back = isTrue ? DARK : new int[]{0x50101014, 0x30080808};
-        // the robe: a stack of slabs widening to the hem, pale in front and dark behind
-        for (int i = 0; i < 6; i++) {
-            float y0 = 0.1F + i * 0.22F, w = 0.32F - i * 0.025F, d = 0.2F - i * 0.012F;
-            float sw = sway * (1 - i / 6F) * 0.3F;
-            cbox(ps, body, sw, y0 + 0.11F, -d * 0.5F, w, 0.11F, d * 0.5F, front, light, ov);
-            cbox(ps, body, sw, y0 + 0.11F, d * 0.5F, w, 0.11F, d * 0.5F, back, light, ov);
-        }
-        // the hood, and its face: a slit of light, pale on the dark side or dark on the pale
-        cbox(ps, body, 0, 1.62F, -0.06F, 0.17F, 0.18F, 0.1F, front, light, ov);
-        cbox(ps, body, 0, 1.62F, 0.1F, 0.17F, 0.18F, 0.07F, back, light, ov);
-        cbox(ps, glow, 0, 1.6F, -0.163F, 0.09F, 0.02F, 0.003F, isTrue ? new int[]{0xFF202020, 0xFF202020} : new int[]{0xFFF0F0FF, 0xFFF0F0FF}, FULL, NO);
-        // arms, held out a little, swinging
-        for (int side = -1; side <= 1; side += 2) {
-            ps.pushPose();
-            ps.translate(side * 0.36F, 1.35F, 0);
-            ps.mulPose(Axis.XP.rotation(side * sway + 0.2F));
-            ps.mulPose(Axis.ZP.rotation(side * 0.12F));
-            MathMobRenderers.sbox(ps, body, -0.06F, -0.6F, -0.06F, 0.06F, 0, 0.06F, side < 0 ? front : back, light, ov);
-            ps.popPose();
-        }
-        if (!isTrue) {                                                                         // false: only an edge of light
-            for (int i = 0; i <= 12; i++) {
-                float y = 0.1F + i * 0.13F, w = 0.33F - Math.min(i, 9) * 0.02F;
-                cbox(ps, glow, -w, y, 0, 0.008F, 0.06F, 0.008F, new int[]{0xFFE0E0F0, 0xFFE0E0F0}, FULL, NO);
-                cbox(ps, glow, w, y, 0, 0.008F, 0.06F, 0.008F, new int[]{0xFFE0E0F0, 0xFFE0E0F0}, FULL, NO);
-            }
-        }
-    }
-
-    /**
-     * The Tessellate: tiles of the hyperbolic plane, a heptagon at its heart and seven smaller heptagons round it,
-     * turning slowly; it rolls toward you. Each tile is one heptagonal prism (35 quads in all for a tile), so a crowd of
-     * them stays cheap to draw.
-     */
-    static void tessellate(PoseStack ps, VertexConsumer solid, VertexConsumer glow, float t, float limb, float amt, float scale, int light, int ov) {
-        ps.translate(0, 0.55F * scale, 0);
-        ps.scale(scale, scale, scale);
-        ps.mulPose(Axis.XP.rotation(limb * 0.6F));
-        ps.mulPose(Axis.YP.rotation(t * 0.02F));
-        heptagon(ps, solid, glow, 0.34F, 0.08F, light, ov);
-        for (int k = 0; k < 7; k++) {
-            float a = k * Mth.TWO_PI / 7;
-            ps.pushPose();
-            ps.mulPose(Axis.YP.rotation(a));
-            ps.translate(0.5F, 0, 0);
-            ps.mulPose(Axis.ZP.rotation(0.9F + 0.08F * Mth.sin(t * 0.1F + k)));
-            heptagon(ps, solid, glow, 0.22F, 0.06F, light, ov);
-            ps.popPose();
-        }
-    }
-
-    /** A heptagonal tile of radius r and half-thickness h: a lit top and a darker underside, and a glowing rim. */
-    static void heptagon(PoseStack ps, VertexConsumer solid, VertexConsumer glow, float r, float h, int light, int ov) {
-        PoseStack.Pose p = ps.last();
-        for (int k = 0; k < 7; k++) {
-            float a0 = k * Mth.TWO_PI / 7, a1 = (k + 1) * Mth.TWO_PI / 7;
-            float x0 = Mth.cos(a0) * r, z0 = Mth.sin(a0) * r, x1 = Mth.cos(a1) * r, z1 = Mth.sin(a1) * r;
-            // a wedge of the top and of the bottom (a quad with two corners at the centre)
-            q(p, solid, 0, h, 0, x1, h, z1, x0, h, z0, 0, h, 0, 0, 1, 0, TILE[0], 1F, light, ov);
-            q(p, solid, 0, -h, 0, x0, -h, z0, x1, -h, z1, 0, -h, 0, 0, -1, 0, TILE[1], 0.6F, light, ov);
-            // the rim
-            float nx = Mth.cos((a0 + a1) / 2), nz = Mth.sin((a0 + a1) / 2);
-            q(p, glow, x0, h, z0, x1, h, z1, x1, -h, z1, x0, -h, z0, nx, 0, nz, TILE_EDGE[0], 1F, FULL, NO);
-        }
-    }
-
-    private static void q(PoseStack.Pose p, VertexConsumer vc, float ax, float ay, float az, float bx, float by, float bz, float cx, float cy, float cz,
-                          float dx, float dy, float dz, float nx, float ny, float nz, int argb, float shade, int light, int ov) {
-        float rr = ((argb >> 16) & 255) / 255F * shade, gg = ((argb >> 8) & 255) / 255F * shade, bb = (argb & 255) / 255F * shade, aa = ((argb >>> 24) & 255) / 255F;
-        vc.addVertex(p, ax, ay, az).setColor(rr, gg, bb, aa).setUv(0, 0).setOverlay(ov).setLight(light).setNormal(p, nx, ny, nz);
-        vc.addVertex(p, bx, by, bz).setColor(rr, gg, bb, aa).setUv(0, 0).setOverlay(ov).setLight(light).setNormal(p, nx, ny, nz);
-        vc.addVertex(p, cx, cy, cz).setColor(rr, gg, bb, aa).setUv(0, 0).setOverlay(ov).setLight(light).setNormal(p, nx, ny, nz);
-        vc.addVertex(p, dx, dy, dz).setColor(rr, gg, bb, aa).setUv(0, 0).setOverlay(ov).setLight(light).setNormal(p, nx, ny, nz);
-    }
-
-    /**
-     * The Fourier Wisp: a glowing core and a chain of three circles, each turning on the rim of the one before at one,
-     * three and five times its speed, a third and a fifth its size; the last one's point traces a square wave.
-     */
-    static void wisp(PoseStack ps, VertexConsumer trans, VertexConsumer glow, float t, int light) {
-        ps.translate(0, 0.7F + 0.08F * Mth.sin(t * 0.07F), 0);
-        ps.scale(1.9F, 1.9F, 1.9F);                                                            // 1.2.0: big enough to see and hit
-        cbox(ps, glow, 0, 0, 0, 0.08F, 0.08F, 0.08F, GLOW, FULL, NO);
-        cbox(ps, trans, 0, 0, 0, 0.16F, 0.16F, 0.16F, new int[]{0x4060FFC0, 0x2040C090}, FULL, NO);
-        float base = t * 0.08F;
-        float cx = 0, cy = 0, r = 0.35F;
-        for (int k = 0; k < 3; k++) {
-            int m = 2 * k + 1;
-            float rr = r / m, a = m * base;
-            for (int i = 0; i < 24; i++) {                                                     // the circle
-                float u = i * Mth.TWO_PI / 24;
-                cbox(ps, glow, cx + Mth.cos(u) * rr, cy + Mth.sin(u) * rr, 0, 0.008F, 0.008F, 0.008F, new int[]{0xA080FFD0, 0xA080FFD0}, FULL, NO);
-            }
-            float nx = cx + Mth.cos(a) * rr, ny = cy + Mth.sin(a) * rr;
-            TitanMobRenderers.seg(ps, glow, cx, cy, 0, nx, ny, 0, 0.006F, 0xFFC0FFE8, FULL, NO);  // its radius
-            cx = nx;
-            cy = ny;
-        }
-        cbox(ps, glow, cx, cy, 0, 0.03F, 0.03F, 0.03F, new int[]{0xFFFFFFFF, 0xFFFFFFFF}, FULL, NO);  // the drawing point
-    }
-
-    private LayerMobRenderers() {}
 }

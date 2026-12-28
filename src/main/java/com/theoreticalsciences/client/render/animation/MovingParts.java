@@ -181,6 +181,13 @@ public final class MovingParts {
                 JsonArray mo = new JsonArray();
                 for (JsonElement m : s.motion()) {
                     JsonObject mm = m.getAsJsonObject().deepCopy();
+                    // a piece whose centre sits above max_center_y keeps still (a spin of nothing)
+                    if (mm.has("max_center_y") && sy / n + def.cy > mm.get("max_center_y").getAsDouble()) {
+                        mm = new JsonObject();
+                        mm.addProperty("type", "spin");
+                        mm.addProperty("axis", "up");
+                        mm.addProperty("deg_per_sec", 0);
+                    }
                     if (s.alternate() && (k & 1) == 1) {
                         for (String key : new String[]{"deg_per_sec", "amplitude"})
                             if (mm.has(key)) mm.addProperty(key, -mm.get(key).getAsFloat());
